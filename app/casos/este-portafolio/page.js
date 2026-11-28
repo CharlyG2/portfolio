@@ -74,6 +74,25 @@ export default function PortfolioCase() {
         </p>
       </CaseSection>
 
+      <div id="medicion" className="scroll-mt-20">
+        <CaseSection tag="medición" title="Si lo diseño, lo mido: también mi portafolio">
+          <p>
+            El sitio está medido como cualquier producto: Google Analytics 4 y
+            Vercel Web Analytics registran visitas, países, tiempo de atención y
+            qué casos se leen más. Además mido eventos propios, que son el
+            funnel real del portafolio: qué obras del museo se abren, cuántas
+            veces se descarga el CV y cuándo alguien me contacta por correo,
+            WhatsApp o LinkedIn.
+          </p>
+          <p>
+            Las cifras de la portada salen en vivo de GA4 y se actualizan cada
+            hora. Mientras el tráfico es bajo no muestro el conteo de visitas,
+            sino la calidad de la atención (tiempo por visita y países), que es
+            lo que de verdad dice si el contenido funciona.
+          </p>
+        </CaseSection>
+      </div>
+
       <CaseSection tag="aprendizajes" title="Dirigir bien también es una habilidad de producto">
         <p>
           Construir este sitio confirmó algo que ya sabía por experiencia

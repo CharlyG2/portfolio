@@ -1,0 +1,108 @@
+import { createSign } from "crypto";
+import { CASE_ORDER } from "@/lib/cases";
+
+// Métricas públicas del portafolio, leídas de Google Analytics 4 (Data API)
+// con una cuenta de servicio de solo lectura. Se recalcula como máximo una
+// vez por hora, así que no hay una llamada a Google por cada visita.
+//
+// Variables en Vercel:
+//   GA4_PROPERTY_ID       número de la propiedad (ej. 512345678)
+//   GA4_SERVICE_ACCOUNT   el JSON completo de la clave de la cuenta de servicio
+export const revalidate = 3600;
+
+const SCOPE = "https://www.googleapis.com/auth/analytics.readonly";
+
+function credentials() {
+  try {
+    const raw = process.env.GA4_SERVICE_ACCOUNT;
+    if (!raw || !process.env.GA4_PROPERTY_ID) return null;
+    const json = JSON.parse(raw.trim().startsWith("{") ? raw : Buffer.from(raw, "base64").toString("utf8"));
+    return { email: json.client_email, key: json.private_key.replace(/\\n/g, "\n") };
+  } catch {
+    return null;
+  }
+}
+
+async function accessToken({ email, key }) {
+  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const now = Math.floor(Date.now() / 1000);
+  const unsigned = `${b64({ alg: "RS256", typ: "JWT" })}.${b64({
+    iss: email,
+    scope: SCOPE,
+    aud: "https://oauth2.googleapis.com/token",
+    iat: now,
+    exp: now + 3600,
+  })}`;
+  const sig = createSign("RSA-SHA256").update(unsigned).sign(key, "base64url");
+  const res = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+      assertion: `${unsigned}.${sig}`,
+    }),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`token ${res.status}`);
+  return (await res.json()).access_token;
+}
+
+const range = [{ startDate: "30daysAgo", endDate: "today" }];
+const num = (row, i = 0) => Number(row?.metricValues?.[i]?.value || 0);
+
+export async function GET() {
+  const creds = credentials();
+  if (!creds) return Response.json({ configured: false });
+
+  try {
+    const token = await accessToken(creds);
+    const res = await fetch(
+      `https://analyticsdata.googleapis.com/v1beta/properties/${process.env.GA4_PROPERTY_ID}:batchRunReports`,
+      {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          requests: [
+            {
+              dateRanges: range,
+              metrics: [{ name: "activeUsers" }, { name: "sessions" }, { name: "userEngagementDuration" }],
+            },
+            { dateRanges: range, dimensions: [{ name: "country" }], metrics: [{ name: "activeUsers" }], limit: 250 },
+            {
+              dateRanges: range,
+              dimensions: [{ name: "pagePath" }],
+              metrics: [{ name: "screenPageViews" }],
+              dimensionFilter: { filter: { fieldName: "pagePath", stringFilter: { matchType: "BEGINS_WITH", value: "/casos/" } } },
+              orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
+              limit: 1,
+            },
+          ],
+        }),
+        cache: "no-store",
+      }
+    );
+    if (!res.ok) throw new Error(`ga4 ${res.status}`);
+    const [totals, countries, pages] = (await res.json()).reports || [];
+
+    const t = totals?.rows?.[0];
+    const visitors = num(t, 0);
+    const sessions = num(t, 1);
+    const slug = pages?.rows?.[0]?.dimensionValues?.[0]?.value?.split("/")[2];
+    const top = CASE_ORDER.find((c) => c.slug === slug);
+
+    return Response.json({
+      configured: true,
+      days: 30,
+      visitors,
+      sessions,
+      // tiempo de atención promedio por visita, en segundos
+      avgSeconds: sessions ? Math.round(num(t, 2) / sessions) : 0,
+      countries: (countries?.rows || []).filter((r) => r.dimensionValues[0].value !== "(not set)").length,
+      topCase: top ? { slug: top.slug, title: top.title } : null,
+      updatedAt: new Date().toISOString(),
+    });
+  } catch (e) {
+    console.error("[metricas]", e.message);
+    return Response.json({ configured: true, error: true });
+  }
+}
