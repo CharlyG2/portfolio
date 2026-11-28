@@ -9,6 +9,8 @@ import { CameraControls, useProgress } from "@react-three/drei";
 import Scene from "./Scene";
 import { OVERVIEW, OVERVIEW_MOBILE, STATIONS, UI } from "@/lib/museum";
 import { PROFILE } from "@/lib/profile";
+import SiteMetrics from "@/components/SiteMetrics";
+import { track } from "@/lib/track";
 
 const CV_HREF = "/files/charly-gourves-cv-diseno.pdf";
 
@@ -186,6 +188,11 @@ export default function Museum() {
   useEffect(() => {
     flyTo(selected);
   }, [selected, flyTo]);
+
+  // qué obras se abren de verdad: el "funnel" del propio portafolio
+  useEffect(() => {
+    if (selected) track("abrir_obra", { obra: selected });
+  }, [selected]);
 
   // Entrada de cámara: mientras el telón de carga todavía tapa todo, la
   // cámara se acerca un poco a la sala sin animar; al irse el telón se aleja
@@ -370,6 +377,10 @@ export default function Museum() {
         {/* en celular el degradé sube más y es más denso: el texto quedaba
             encima del muro iluminado y el pedestal, con poco contraste */}
         <div className="bg-[linear-gradient(to_top,#14110e_0%,#14110e_45%,rgba(20,17,14,0.88)_72%,transparent_100%)] md:bg-none md:bg-gradient-to-t md:from-[#14110e] md:via-[#14110e]/80 md:to-transparent pt-24 md:pt-32 pb-24 md:pb-28 px-5 md:px-12 [text-shadow:0_1px_10px_rgba(10,8,6,0.55)] md:[text-shadow:none]">
+          {/* sello de medición: el portafolio también se mide (GA4) */}
+          <div className={`${enterCls} pointer-events-auto mb-4 md:mb-5`} style={d(330)}>
+            <SiteMetrics lang={lang} />
+          </div>
           <p className={`${enterCls} font-mono text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#E08A74]`} style={d(400)}>{t.kicker}</p>
           <p className="font-serif text-paper leading-[0.95] mt-3 text-[38px] sm:text-5xl md:text-6xl xl:text-7xl">
             <span className={`${enterCls} block`} style={d(490)}>{t.heroTitle}</span>

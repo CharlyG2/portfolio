@@ -2,6 +2,7 @@ import { Space_Grotesk, Inter, IBM_Plex_Mono, Anton, Fraunces } from "next/font/
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import MotionProvider from "@/components/MotionProvider";
+import Analytics from "@/components/Analytics";
 
 const serif = Fraunces({
   subsets: ["latin"],
@@ -66,6 +67,7 @@ export default function RootLayout({ children }) {
       <body className="font-body antialiased">
         <CustomCursor />
         <MotionProvider>{children}</MotionProvider>
+        <Analytics />
       </body>
     </html>
   );
