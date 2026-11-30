@@ -67,3 +67,12 @@ components/
 - **Movimiento:** Framer Motion para reveals al hacer scroll y para el
   gráfico animado del hero. Nada decorativo — cada animación construye el
   gráfico de átomo→página o revela contenido, no hay efectos sueltos.
+
+## Medición
+
+- **Vercel Web Analytics**: `@vercel/analytics` en `app/layout.js` (se activa en Vercel → Analytics).
+- **Google Analytics 4**: propiedad `G-G3W7CR1VSL` (`components/Analytics.jsx`). Eventos propios: `abrir_obra` y `contacto`.
+- **Sello "En vivo"** (`components/SiteMetrics.jsx`): lee `/api/metricas`, que consulta la GA4 Data API con una cuenta de servicio de solo lectura.
+  - `GA4_SERVICE_ACCOUNT`: el JSON completo de la clave (variable de entorno en Vercel; nunca en el repo).
+  - `GA4_PROPERTY_ID`: opcional, por defecto `566311923`.
+  - Si la ruta responde `{"configured":false,"reason":"missing"|"invalid"}`, falta la variable o su contenido no es el JSON de la clave.
