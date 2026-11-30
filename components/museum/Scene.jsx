@@ -585,6 +585,8 @@ const VISITOR_PATHS = [
     path: [
       { p: [5.0, -5.6], look: PI, wait: 5 },
       { p: [5.6, -2.4], look: PI / 2, wait: 4 },
+      // rodea el caballete del taller por el lado del muro
+      { p: [6.4, -0.6] },
       { p: [5.2, 2.6], look: PI / 2, wait: 4 },
       { p: [1.7, 4.4] },
       { p: [1.8, -4.4], look: PI, wait: 3 },
@@ -1422,15 +1424,15 @@ export default function Scene({ lang, hoveredId, selectedId, setHoveredId, onSel
 
       {/* Taller: PidoHora, proyecto personal en proceso */}
       <Easel
-        position={[6.0, 0, 7.6]}
-        rotY={-1.0}
+        position={[4.4, 0, -0.9]}
+        rotY={-0.35}
         hovered={hoveredId === "pidohora"}
         active={on("pidohora")}
         lang={lang}
         plaque={plaque("pidohora", { stat: null, note: texts.pidohora.technique })}
         {...bind("pidohora")}
       />
-      <Spot position={[4.9, 5.8, 8.6]} target={[5.9, 1.6, 7.5]} intensity={2.4} angle={0.42} />
+      <Spot position={[3.7, 5.8, 1.0]} target={[4.4, 1.6, -0.9]} intensity={2.4} angle={0.42} />
 
       {/* Sala 4: manifiesto */}
       <ManifestoWall lang={lang} hovered={hoveredId === "manifiesto"} {...bind("manifiesto")} />
