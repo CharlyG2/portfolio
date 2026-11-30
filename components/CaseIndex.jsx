@@ -73,6 +73,17 @@ const cases = [
   },
 ];
 
+// Proyecto personal: va aparte de los casos con resultados porque todavía
+// no tiene métricas (no se inventan).
+const personalCase = {
+  slug: "pidohora",
+  title: "PidoHora: una app para pedir hora sin llamar ni esperar",
+  description:
+    "Mi proyecto personal. La diseño y la construyo con IA: design system en Figma por MCP, agentes de diseño y una agenda para el negocio.",
+  tags: ["Producto propio", "Figma MCP", "Agentes de IA"],
+  thumb: "/images/pidohora/app-inicio.jpg",
+};
+
 const bonusCase = {
   slug: "este-portafolio",
   color: "amber",
@@ -231,6 +242,42 @@ export default function CaseIndex() {
             );
           })}
         </RevealGroup>
+
+        {/* proyecto personal en progreso */}
+        <Reveal delay={0.15}>
+          <Link
+            href={`/casos/${personalCase.slug}`}
+            className="press group mt-10 grid sm:grid-cols-[1fr_auto] items-center gap-6 rounded-2xl border border-line bg-surface p-6 md:p-8 hover:border-ink/30 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-18px_rgba(34,29,24,0.35)]"
+          >
+            <div>
+              <p className="inline-flex items-center gap-2 font-mono text-xs text-amberInk">
+                <span className="relative flex h-2 w-2" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-amber opacity-60 motion-safe:animate-ping" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-amber" />
+                </span>
+                Proyecto personal · en progreso
+              </p>
+              <h3 className="font-display text-xl md:text-2xl text-ink mt-3 transition-colors duration-base group-hover:text-amberInk">
+                {personalCase.title}
+              </h3>
+              <p className="text-sm text-muted mt-2 max-w-xl leading-relaxed">{personalCase.description}</p>
+              <div className="flex flex-wrap gap-2 mt-4">
+                {personalCase.tags.map((t) => (
+                  <span key={t} className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-amber/10 text-amberInk">
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <span className="inline-flex items-center gap-1.5 mt-4 font-mono text-xs text-amberInk">
+                Ver proyecto
+                <span aria-hidden="true" className="inline-block transition-transform duration-base group-hover:translate-x-1.5">→</span>
+              </span>
+            </div>
+            <div className="hidden sm:block relative w-20 h-36 rounded-xl overflow-hidden border-2 border-white shadow-lg shrink-0 transition-[transform,box-shadow] duration-slow ease-out-expo group-hover:-translate-y-1 group-hover:rotate-[-3deg] group-hover:shadow-xl">
+              <Image src={personalCase.thumb} alt="" fill className="object-cover object-top" sizes="80px" />
+            </div>
+          </Link>
+        </Reveal>
 
         {/* bonus card — separada del grid principal, peso visual menor a propósito */}
         <Reveal delay={0.3}>
