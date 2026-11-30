@@ -1064,34 +1064,57 @@ function Stick({ from, to, r = 0.035, color = EASEL_WOOD }) {
   );
 }
 
+// Letrero sobre el caballete: el mismo papel y tipografía de las cartelas,
+// derecho y centrado, con un punto ámbar que indica "en proceso".
 function WorkInProgressSign({ lang }) {
+  const W = 1024;
+  const H = 176;
   const tex = useTextTexture(
     (ctx, w, h, f) => {
-      ctx.fillStyle = "#221D18";
+      ctx.fillStyle = "#F7F2E9";
       ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = "#FFB020";
-      ctx.beginPath();
-      ctx.arc(70, h / 2, 16, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.font = `600 50px ${f.mono}`;
-      if ("letterSpacing" in ctx) ctx.letterSpacing = "6px";
       const label = lang === "en" ? "WORK IN PROGRESS" : "OBRA EN PROCESO";
-      const maxW = w - 116 - 50;
-      const tw = ctx.measureText(label).width;
-      if (tw > maxW) ctx.font = `600 ${Math.floor((50 * maxW) / tw)}px ${f.mono}`;
-      ctx.fillText(label, 116, h / 2 + 18);
+      let size = 54;
+      ctx.font = `600 ${size}px ${f.sans}`;
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "10px";
+      const dot = 15;
+      const gap = 30;
+      let tw = ctx.measureText(label).width;
+      const maxW = w - 140 - dot * 2 - gap;
+      if (tw > maxW) {
+        size = Math.floor((size * maxW) / tw);
+        ctx.font = `600 ${size}px ${f.sans}`;
+        tw = ctx.measureText(label).width;
+      }
+      const total = dot * 2 + gap + tw;
+      const x0 = (w - total) / 2;
+      ctx.fillStyle = "#E39A10";
+      ctx.beginPath();
+      ctx.arc(x0 + dot, h / 2, dot, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#1A1511";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, x0 + dot * 2 + gap, h / 2 + 3);
       if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
     },
     [lang],
-    1024,
-    150
+    W,
+    H
   );
-  const dim = useDimmed(0.35);
+  const dim = useDimmed(0.07);
+  const pw = 0.82;
+  const ph = (pw * H) / W;
   return (
-    <mesh ref={dim}>
-      <planeGeometry args={[0.86, 0.126]} />
-      <meshBasicMaterial map={tex} toneMapped={false} />
-    </mesh>
+    <group>
+      <mesh position={[0, 0, -0.008]}>
+        <boxGeometry args={[pw + 0.035, ph + 0.035, 0.012]} />
+        <meshStandardMaterial color={EASEL_WOOD} roughness={0.6} />
+      </mesh>
+      <mesh ref={dim}>
+        <planeGeometry args={[pw, ph]} />
+        <meshBasicMaterial map={tex} toneMapped={false} />
+      </mesh>
+    </group>
   );
 }
 
@@ -1136,20 +1159,29 @@ function Easel({ position, rotY = 0, hovered, active, lang, plaque, ...handlers 
               hovered={hovered}
             />
           </group>
-          <group position={[-0.42, 2.38, 0.075]} rotation={[0, 0, 0.025]}>
+          {/* letrero derecho y centrado, apoyado sobre el borde de la tela */}
+          <group position={[0, 2.575, 0.065]}>
             <WorkInProgressSign lang={lang} />
           </group>
         </group>
       </group>
       {/* atril con la cartela, al lado del caballete */}
-      <group position={[-1.45, 0, 0.35]} rotation={[0, 0.25, 0]}>
-        <Stick from={[0, 0, 0]} to={[0, 1.02, 0]} r={0.025} color="#1c1712" />
-        <mesh position={[0, 0.004, 0]}>
-          <cylinderGeometry args={[0.2, 0.2, 0.012, 24]} />
-          <meshStandardMaterial color="#1c1712" />
+      <group position={[-1.5, 0, 0.45]} rotation={[0, 0.3, 0]}>
+        <mesh position={[0, 0.5, 0]} castShadow>
+          <cylinderGeometry args={[0.022, 0.022, 1.0, 16]} />
+          <meshStandardMaterial color="#1c1712" metalness={0.3} roughness={0.5} />
         </mesh>
-        <group position={[0, 1.12, 0.02]} rotation={[-0.55, 0, 0]}>
-          <Plaque position={[0, 0, 0]} scale={0.62} {...plaque} />
+        <mesh position={[0, 0.006, 0]}>
+          <cylinderGeometry args={[0.18, 0.2, 0.012, 32]} />
+          <meshStandardMaterial color="#1c1712" metalness={0.3} roughness={0.5} />
+        </mesh>
+        {/* atril inclinado: placa oscura con la cartela encima, sin bordes al aire */}
+        <group position={[0, 1.04, 0]} rotation={[-0.42, 0, 0]}>
+          <mesh position={[0, 0, -0.012]} castShadow>
+            <boxGeometry args={[0.8, 0.36, 0.02]} />
+            <meshStandardMaterial color="#1c1712" metalness={0.3} roughness={0.5} />
+          </mesh>
+          <Plaque position={[0, 0, 0.002]} scale={0.7} {...plaque} />
         </group>
       </group>
     </group>
