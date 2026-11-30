@@ -19,6 +19,7 @@ export default function Home() {
           <li><Link href="/casos/funnel-csi">Funnel del seguro de salud: −12% de abandono, con variantes comparadas por usuarios sintéticos con IA</Link></li>
           <li><Link href="/casos/beliv">Beliv: app de bienestar en un Design Sprint de 3 días</Link></li>
           <li><Link href="/casos/chatbot">Chatbot con IA: 1.058 conversaciones en un mes, el 90% resueltas por el bot</Link></li>
+          <li><Link href="/casos/pidohora">PidoHora, proyecto personal en progreso: app para pedir hora, con design system en Figma por MCP y agentes de IA</Link></li>
           <li><Link href="/express">Portafolio en versión rápida</Link></li>
           <li><a href="mailto:gourvestoro@gmail.com">gourvestoro@gmail.com</a></li>
           <li><a href="https://wa.me/56948530754">+56 9 4853 0754</a></li>

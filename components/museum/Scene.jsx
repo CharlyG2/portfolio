@@ -1042,6 +1042,120 @@ function Skylight({ z }) {
   );
 }
 
+// Taller: PidoHora está en un caballete, no colgada en el muro, porque es
+// una obra en proceso. La tela muestra la web real; al lado, la agenda del
+// negocio en el celular, y arriba un letrero que lo dice sin rodeos.
+const EASEL_WOOD = "#7A5A3C";
+
+function Stick({ from, to, r = 0.035, color = EASEL_WOOD }) {
+  const { pos, quat, len } = useMemo(() => {
+    const a = new THREE.Vector3(...from);
+    const b = new THREE.Vector3(...to);
+    const dir = b.clone().sub(a);
+    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+    return { pos: a.clone().add(b).multiplyScalar(0.5), quat: q, len: dir.length() };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [from.join(), to.join()]);
+  return (
+    <mesh position={pos} quaternion={quat} castShadow>
+      <boxGeometry args={[r * 2, len, r * 1.4]} />
+      <meshStandardMaterial color={color} roughness={0.75} />
+    </mesh>
+  );
+}
+
+function WorkInProgressSign({ lang }) {
+  const tex = useTextTexture(
+    (ctx, w, h, f) => {
+      ctx.fillStyle = "#221D18";
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#FFB020";
+      ctx.beginPath();
+      ctx.arc(70, h / 2, 16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = `600 50px ${f.mono}`;
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "6px";
+      const label = lang === "en" ? "WORK IN PROGRESS" : "OBRA EN PROCESO";
+      const maxW = w - 116 - 50;
+      const tw = ctx.measureText(label).width;
+      if (tw > maxW) ctx.font = `600 ${Math.floor((50 * maxW) / tw)}px ${f.mono}`;
+      ctx.fillText(label, 116, h / 2 + 18);
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+    },
+    [lang],
+    1024,
+    150
+  );
+  const dim = useDimmed(0.35);
+  return (
+    <mesh ref={dim}>
+      <planeGeometry args={[0.86, 0.126]} />
+      <meshBasicMaterial map={tex} toneMapped={false} />
+    </mesh>
+  );
+}
+
+function Easel({ position, rotY = 0, hovered, active, lang, plaque, ...handlers }) {
+  return (
+    <group position={position} rotation={[0, rotY, 0]}>
+      {/* tela protectora en el piso: es el taller, no la sala */}
+      <mesh rotation={[-Math.PI / 2, 0, 0.05]} position={[0.1, 0.008, 0.25]} receiveShadow>
+        <planeGeometry args={[2.5, 1.6]} />
+        <meshStandardMaterial color="#8C7F6B" roughness={1} />
+      </mesh>
+      <group {...handlers}>
+        <Stick from={[-0.62, 0, 0.32]} to={[-0.12, 2.75, 0.02]} />
+        <Stick from={[0.62, 0, 0.32]} to={[0.12, 2.75, 0.02]} />
+        <Stick from={[0, 0, -0.8]} to={[0, 2.45, -0.04]} />
+        {/* repisa donde se apoya la tela */}
+        <mesh position={[0, 0.98, 0.46]} castShadow>
+          <boxGeometry args={[1.5, 0.05, 0.16]} />
+          <meshStandardMaterial color={EASEL_WOOD} roughness={0.75} />
+        </mesh>
+        <group position={[0, 0, 0.46]} rotation={[-0.11, 0, 0]}>
+          <Artwork
+            src="/images/museo/pidohora-web-scroll.jpg"
+            scroll
+            active={active}
+            w={2.0}
+            h={1.25}
+            mat={0.05}
+            frame="#EDE6DA"
+            position={[0, 1.74, 0]}
+            hovered={hovered}
+          />
+          {/* el celular con la agenda del negocio, apoyado en la tela */}
+          <group position={[0.98, 1.5, 0.1]} rotation={[0, 0, -0.06]}>
+            <Artwork
+              src="/images/museo/pidohora-agenda.jpg"
+              w={0.4}
+              h={0.86}
+              mat={0}
+              frame="#15132E"
+              position={[0, 0, 0]}
+              hovered={hovered}
+            />
+          </group>
+          <group position={[-0.42, 2.38, 0.075]} rotation={[0, 0, 0.025]}>
+            <WorkInProgressSign lang={lang} />
+          </group>
+        </group>
+      </group>
+      {/* atril con la cartela, al lado del caballete */}
+      <group position={[-1.45, 0, 0.35]} rotation={[0, 0.25, 0]}>
+        <Stick from={[0, 0, 0]} to={[0, 1.02, 0]} r={0.025} color="#1c1712" />
+        <mesh position={[0, 0.004, 0]}>
+          <cylinderGeometry args={[0.2, 0.2, 0.012, 24]} />
+          <meshStandardMaterial color="#1c1712" />
+        </mesh>
+        <group position={[0, 1.12, 0.02]} rotation={[-0.55, 0, 0]}>
+          <Plaque position={[0, 0, 0]} scale={0.62} {...plaque} />
+        </group>
+      </group>
+    </group>
+  );
+}
+
 function Room() {
   const wood = useWoodTexture();
   return (
@@ -1305,6 +1419,18 @@ export default function Scene({ lang, hoveredId, selectedId, setHoveredId, onSel
       ))}
       <Plaque position={[-5.85, 1.45, -7.95]} {...plaque("chatbot", { stat: null, note: texts.chatbot.technique })} />
       <Spot position={[-5.0, 5.8, -5.3]} target={[-5.0, 3.0, -8]} intensity={2.7} angle={0.48} />
+
+      {/* Taller: PidoHora, proyecto personal en proceso */}
+      <Easel
+        position={[6.0, 0, 7.6]}
+        rotY={-1.0}
+        hovered={hoveredId === "pidohora"}
+        active={on("pidohora")}
+        lang={lang}
+        plaque={plaque("pidohora", { stat: null, note: texts.pidohora.technique })}
+        {...bind("pidohora")}
+      />
+      <Spot position={[4.9, 5.8, 8.6]} target={[5.9, 1.6, 7.5]} intensity={2.4} angle={0.42} />
 
       {/* Sala 4: manifiesto */}
       <ManifestoWall lang={lang} hovered={hoveredId === "manifiesto"} {...bind("manifiesto")} />

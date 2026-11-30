@@ -489,7 +489,7 @@ export default function Museum() {
                   </div>
                 ))}
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{t.result}</dt>
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{shown[lang].story.resultLabel || t.result}</dt>
                   <dd className="mt-1.5 flex items-baseline gap-3">
                     {shown.stat && (
                       <span className="font-impact text-5xl leading-none shrink-0" style={{ color: shown.color }}>

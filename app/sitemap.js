@@ -7,6 +7,7 @@ const PATHS = [
   "/casos/funnel-csi",
   "/casos/beliv",
   "/casos/chatbot",
+  "/casos/pidohora",
   "/casos/este-portafolio",
 ];
 
