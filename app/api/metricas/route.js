@@ -8,7 +8,9 @@ import { CASE_ORDER } from "@/lib/cases";
 // Variables en Vercel:
 //   GA4_PROPERTY_ID       número de la propiedad (por defecto 566311923)
 //   GA4_SERVICE_ACCOUNT   el JSON completo de la clave de la cuenta de servicio
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
+
+const CACHE = { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" };
 
 const PROPERTY_ID = process.env.GA4_PROPERTY_ID || "566311923";
 const SCOPE = "https://www.googleapis.com/auth/analytics.readonly";
@@ -53,7 +55,7 @@ const num = (row, i = 0) => Number(row?.metricValues?.[i]?.value || 0);
 
 export async function GET() {
   const creds = credentials();
-  if (!creds) return Response.json({ configured: false });
+  if (!creds) return Response.json({ configured: false }, { headers: { "Cache-Control": "public, s-maxage=300" } });
 
   try {
     const token = await accessToken(creds);
@@ -101,9 +103,9 @@ export async function GET() {
       countries: (countries?.rows || []).filter((r) => r.dimensionValues[0].value !== "(not set)").length,
       topCase: top ? { slug: top.slug, title: top.title } : null,
       updatedAt: new Date().toISOString(),
-    });
+    }, { headers: CACHE });
   } catch (e) {
     console.error("[metricas]", e.message);
-    return Response.json({ configured: true, error: true });
+    return Response.json({ configured: true, error: true }, { headers: { "Cache-Control": "public, s-maxage=300" } });
   }
 }
