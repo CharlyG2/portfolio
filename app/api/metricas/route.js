@@ -15,14 +15,19 @@ const CACHE = { "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=
 const PROPERTY_ID = process.env.GA4_PROPERTY_ID || "566311923";
 const SCOPE = "https://www.googleapis.com/auth/analytics.readonly";
 
+// Devuelve las credenciales, o { reason } para saber qué falta sin exponer
+// nada de la clave: "missing" (no hay variable) o "invalid" (no se pudo leer).
 function credentials() {
+  const raw = (process.env.GA4_SERVICE_ACCOUNT || "").trim();
+  if (!raw) return { reason: "missing" };
   try {
-    const raw = process.env.GA4_SERVICE_ACCOUNT;
-    if (!raw) return null;
-    const json = JSON.parse(raw.trim().startsWith("{") ? raw : Buffer.from(raw, "base64").toString("utf8"));
+    let text = raw.includes("{") ? raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1) : Buffer.from(raw, "base64").toString("utf8");
+    let json = JSON.parse(text);
+    if (typeof json === "string") json = JSON.parse(json);
+    if (!json.client_email || !json.private_key) return { reason: "invalid" };
     return { email: json.client_email, key: json.private_key.replace(/\\n/g, "\n") };
   } catch {
-    return null;
+    return { reason: "invalid" };
   }
 }
 
@@ -55,7 +60,7 @@ const num = (row, i = 0) => Number(row?.metricValues?.[i]?.value || 0);
 
 export async function GET() {
   const creds = credentials();
-  if (!creds) return Response.json({ configured: false }, { headers: { "Cache-Control": "public, s-maxage=300" } });
+  if (creds.reason) return Response.json({ configured: false, reason: creds.reason }, { headers: { "Cache-Control": "public, s-maxage=300" } });
 
   try {
     const token = await accessToken(creds);
@@ -106,6 +111,6 @@ export async function GET() {
     }, { headers: CACHE });
   } catch (e) {
     console.error("[metricas]", e.message);
-    return Response.json({ configured: true, error: true }, { headers: { "Cache-Control": "public, s-maxage=300" } });
+    return Response.json({ configured: true, error: true, step: String(e.message).split(" ").slice(0, 2).join(" ") }, { headers: { "Cache-Control": "public, s-maxage=300" } });
   }
 }
