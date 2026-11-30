@@ -6,16 +6,17 @@ import { CASE_ORDER } from "@/lib/cases";
 // vez por hora, así que no hay una llamada a Google por cada visita.
 //
 // Variables en Vercel:
-//   GA4_PROPERTY_ID       número de la propiedad (ej. 512345678)
+//   GA4_PROPERTY_ID       número de la propiedad (por defecto 566311923)
 //   GA4_SERVICE_ACCOUNT   el JSON completo de la clave de la cuenta de servicio
 export const revalidate = 3600;
 
+const PROPERTY_ID = process.env.GA4_PROPERTY_ID || "566311923";
 const SCOPE = "https://www.googleapis.com/auth/analytics.readonly";
 
 function credentials() {
   try {
     const raw = process.env.GA4_SERVICE_ACCOUNT;
-    if (!raw || !process.env.GA4_PROPERTY_ID) return null;
+    if (!raw) return null;
     const json = JSON.parse(raw.trim().startsWith("{") ? raw : Buffer.from(raw, "base64").toString("utf8"));
     return { email: json.client_email, key: json.private_key.replace(/\\n/g, "\n") };
   } catch {
@@ -57,7 +58,7 @@ export async function GET() {
   try {
     const token = await accessToken(creds);
     const res = await fetch(
-      `https://analyticsdata.googleapis.com/v1beta/properties/${process.env.GA4_PROPERTY_ID}:batchRunReports`,
+      `https://analyticsdata.googleapis.com/v1beta/properties/${PROPERTY_ID}:batchRunReports`,
       {
         method: "POST",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
