@@ -3,8 +3,9 @@ import { Analytics as VercelAnalytics } from "@vercel/analytics/react";
 import TrackContacts from "./TrackContacts";
 
 // Medición del sitio: Vercel Web Analytics (siempre) y Google Analytics 4
-// (solo si existe NEXT_PUBLIC_GA_ID, ej. "G-XXXXXXX", en Vercel).
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+// (propiedad G-G3W7CR1VSL; se puede cambiar con NEXT_PUBLIC_GA_ID en Vercel).
+// El ID de medición es público (va en el HTML de todas formas).
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-G3W7CR1VSL";
 
 export default function Analytics() {
   return (
