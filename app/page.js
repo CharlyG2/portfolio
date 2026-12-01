@@ -9,7 +9,7 @@ export default function Home() {
       <div className="sr-only">
         <h1>Charly Gourves — AI Product Designer</h1>
         <p>
-          AI Product Designer y especialista en Design Systems, con más de 8 años diseñando
+          AI Product Designer y especialista en Design Systems, con más de 6 años desarrollando
           productos digitales. Disponible para trabajar en Chile (presencial, híbrido o remoto) y
           en remoto desde otros países.
         </p>
