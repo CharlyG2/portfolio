@@ -35,7 +35,7 @@ const next = [
 function Status() {
   return (
     <div className="not-prose my-2 rounded-2xl border border-line bg-surface p-5 md:p-6">
-      <p className="inline-flex items-center gap-2 font-mono text-xs text-amberInk">
+      <p className="inline-flex items-center gap-2 font-sans tabular-nums text-xs text-amberInk">
         <span className="relative flex h-2 w-2" aria-hidden="true">
           <span className="absolute inline-flex h-full w-full rounded-full bg-amber opacity-60 motion-safe:animate-ping" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-amber" />

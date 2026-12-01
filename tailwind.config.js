@@ -29,11 +29,8 @@ module.exports = {
         mutedLight: "#6E6457",
       },
       fontFamily: {
-        display: ["var(--font-display)", "sans-serif"],
-        impact: ["var(--font-impact)", "sans-serif"],
-        serif: ["var(--font-serif)", "serif"],
-        body: ["var(--font-body)", "sans-serif"],
-        mono: ["var(--font-mono)", "monospace"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       maxWidth: {
         content: "1180px",

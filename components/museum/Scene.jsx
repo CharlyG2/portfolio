@@ -33,10 +33,10 @@ function useCroppedTexture(src, aspect) {
   }, [tex, aspect]);
 }
 
-// Las cartelas usan las mismas fuentes del sitio (Fraunces e IBM Plex Mono,
+// Las cartelas usan las mismas fuentes del sitio (Fraunces e Inter,
 // cargadas por next/font). Se leen de las variables CSS y se espera a que
-// estén listas antes de dibujar; mientras tanto se usa Georgia / Courier.
-const FALLBACK_FONTS = { serif: "Georgia, 'Times New Roman', serif", mono: "'Courier New', monospace", sans: "Helvetica, Arial, sans-serif", ready: false };
+// estén listas antes de dibujar; mientras tanto se usa Georgia / Helvetica.
+const FALLBACK_FONTS = { serif: "Georgia, 'Times New Roman', serif", mono: "Helvetica, Arial, sans-serif", sans: "Helvetica, Arial, sans-serif", ready: false };
 const FontContext = createContext(FALLBACK_FONTS);
 
 function useSiteFonts() {
@@ -44,8 +44,8 @@ function useSiteFonts() {
   useEffect(() => {
     const css = getComputedStyle(document.documentElement);
     const serif = css.getPropertyValue("--font-serif").trim();
-    const mono = css.getPropertyValue("--font-mono").trim();
-    const sans = css.getPropertyValue("--font-body").trim() || FALLBACK_FONTS.sans;
+    const mono = css.getPropertyValue("--font-sans").trim(); // etiquetas: Inter (antes mono)
+    const sans = css.getPropertyValue("--font-sans").trim() || FALLBACK_FONTS.sans;
     if (!serif || !mono || !document.fonts) return;
     let alive = true;
     Promise.all([

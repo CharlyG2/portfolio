@@ -315,7 +315,7 @@ export default function Museum() {
           <span className="font-serif text-sm md:text-base leading-none">Charly Gourves</span>
           {/* el cargo se muestra recién al visitar una obra: en la portada ya
               está en grande y se leía tres veces */}
-          <span className={`${selected ? "hidden sm:inline" : "hidden"} font-mono text-[10px] md:text-[11px] uppercase tracking-[0.16em] text-[#8FE9DA] leading-none`}>
+          <span className={`${selected ? "hidden sm:inline" : "hidden"} font-sans tabular-nums text-[10px] md:text-[11px] uppercase tracking-[0.16em] text-[#8FE9DA] leading-none`}>
             {PROFILE.role[lang]}
           </span>
         </div>
@@ -381,7 +381,7 @@ export default function Museum() {
           <div className={`${enterCls} pointer-events-auto mb-4 md:mb-5`} style={d(330)}>
             <SiteMetrics lang={lang} />
           </div>
-          <p className={`${enterCls} font-mono text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#E08A74]`} style={d(400)}>{t.kicker}</p>
+          <p className={`${enterCls} font-sans tabular-nums text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#E08A74]`} style={d(400)}>{t.kicker}</p>
           <p className="font-serif text-paper leading-[0.95] mt-3 text-[38px] sm:text-5xl md:text-6xl xl:text-7xl">
             <span className={`${enterCls} block`} style={d(490)}>{t.heroTitle}</span>
             <span className={`${enterCls} block italic`} style={{ color: MINT, ...d(590) }}>{t.heroAccent}</span>
@@ -463,7 +463,7 @@ export default function Museum() {
         {shown && (
           <div key={shown.id} className={`p-6 md:p-7 ${station ? "animate-swap [animation-delay:80ms]" : ""}`}>
             <div className="flex items-start justify-between gap-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-rust">{shown[lang].room}</p>
+              <p className="font-sans tabular-nums text-[10px] uppercase tracking-[0.18em] text-rust">{shown[lang].room}</p>
               <button
                 type="button"
                 onClick={() => setSelected(null)}
@@ -484,15 +484,15 @@ export default function Museum() {
                   [t.did, shown[lang].story.did],
                 ].map(([k, v]) => (
                   <div key={k}>
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{k}</dt>
+                    <dt className="font-sans tabular-nums text-[10px] uppercase tracking-[0.18em] text-muted">{k}</dt>
                     <dd className="mt-1 text-[15px] leading-snug text-ink/85">{v}</dd>
                   </div>
                 ))}
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{shown[lang].story.resultLabel || t.result}</dt>
+                  <dt className="font-sans tabular-nums text-[10px] uppercase tracking-[0.18em] text-muted">{shown[lang].story.resultLabel || t.result}</dt>
                   <dd className="mt-1.5 flex items-baseline gap-3">
                     {shown.stat && (
-                      <span className="font-impact text-5xl leading-none shrink-0" style={{ color: shown.color }}>
+                      <span className="font-serif font-semibold text-5xl leading-none tracking-[-0.02em] shrink-0" style={{ color: shown.color }}>
                         {shown.stat}
                       </span>
                     )}
@@ -534,7 +534,7 @@ export default function Museum() {
           </span>
         )}
         {station && (
-          <span className={`animate-pop-in rounded-full border ${GLASS} px-3 py-2 min-h-[38px] inline-flex items-center font-mono text-xs tabular-nums`} aria-live="polite">
+          <span className={`animate-pop-in rounded-full border ${GLASS} px-3 py-2 min-h-[38px] inline-flex items-center font-sans tabular-nums text-xs tabular-nums`} aria-live="polite">
             <span key={index} className="inline-block animate-swap">{index + 1}</span>
             &nbsp;/ {STATIONS.length}
           </span>
@@ -547,7 +547,7 @@ export default function Museum() {
       </div>
 
       {!selected && (
-        <p className={`${enterCls} hidden md:block absolute right-6 bottom-10 z-10 max-w-[240px] text-right font-mono text-[11px] leading-relaxed text-paper/70 pointer-events-none`} style={d(1010)}>
+        <p className={`${enterCls} hidden md:block absolute right-6 bottom-10 z-10 max-w-[240px] text-right font-sans tabular-nums text-[11px] leading-relaxed text-paper/70 pointer-events-none`} style={d(1010)}>
           {t.hint}
         </p>
       )}

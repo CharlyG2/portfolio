@@ -1,38 +1,24 @@
-import { Space_Grotesk, Inter, IBM_Plex_Mono, Anton, Fraunces } from "next/font/google";
+import { Inter, Fraunces } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import MotionProvider from "@/components/MotionProvider";
 import Analytics from "@/components/Analytics";
 
+// Sistema tipográfico de dos familias, como en un producto real:
+// Fraunces (serif variable con eje óptico) para títulos, cifras y la
+// identidad del museo; Inter para todo lo demás (cuerpo, interfaz,
+// etiquetas y datos con cifras tabulares). La jerarquía sale del peso,
+// el tamaño y el tracking, no de sumar familias.
 const serif = Fraunces({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
+  axes: ["opsz"],
   variable: "--font-serif",
 });
 
-const display = Space_Grotesk({
+const sans = Inter({
   subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-display",
-});
-
-const impact = Anton({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-impact",
-});
-
-const body = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body",
-});
-
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
+  variable: "--font-sans",
 });
 
 const TITLE = "Charly Gourves — AI Product Designer";
@@ -63,8 +49,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es" className={`${display.variable} ${body.variable} ${mono.variable} ${impact.variable} ${serif.variable}`}>
-      <body className="font-body antialiased">
+    <html lang="es" className={`${sans.variable} ${serif.variable}`}>
+      <body className="font-sans antialiased">
         <CustomCursor />
         <MotionProvider>{children}</MotionProvider>
         <Analytics />

@@ -81,7 +81,7 @@ export default function SiteMetrics({ lang = "es", className = "" }) {
       </span>
       {live ? (
         <span className="min-w-0 truncate">
-          <span className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.1em] text-[#8FE9DA]">{t.live}</span>
+          <span className="font-sans tabular-nums text-[10px] md:text-[11px] uppercase tracking-[0.1em] text-[#8FE9DA]">{t.live}</span>
           <span className="text-paper/40"> · </span>
           {parts.map((p, i) => (
             // en celular caben dos datos; el tercero se ve desde sm

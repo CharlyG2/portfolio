@@ -55,7 +55,7 @@ export default function HowIThink() {
       <div className="max-w-content mx-auto px-6 md:px-10">
         <Reveal>
           <p className="eyebrow text-rust mb-4">cómo pienso</p>
-          <h2 className="font-display text-2xl md:text-3xl text-ink max-w-lg mb-12">
+          <h2 className="font-serif font-medium text-2xl md:text-3xl text-ink max-w-lg mb-12">
             Seis principios que guían mi trabajo.
           </h2>
         </Reveal>
@@ -71,12 +71,12 @@ export default function HowIThink() {
                 }}
               >
                 <span
-                  className="inline-block font-impact text-4xl transition-transform duration-slow ease-out-expo origin-bottom-left group-hover:scale-110"
+                  className="inline-block font-serif font-semibold text-4xl transition-transform duration-slow ease-out-expo origin-bottom-left group-hover:scale-110"
                   style={{ color: s.color }}
                 >
                   {s.n}
                 </span>
-                <h3 className="font-display text-xl text-ink mt-3 mb-2">
+                <h3 className="font-serif font-medium text-xl text-ink mt-3 mb-2">
                   {s.title}
                 </h3>
                 <p className="text-sm text-muted leading-relaxed">

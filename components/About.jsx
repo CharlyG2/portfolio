@@ -19,7 +19,7 @@ export default function About() {
 
         <Reveal delay={0.1}>
           <p className="eyebrow text-rust mb-4">sobre mí</p>
-          <h2 className="font-display text-2xl md:text-4xl text-ink leading-snug mb-8">
+          <h2 className="font-serif font-medium text-2xl md:text-4xl text-ink leading-snug mb-8">
             No siempre quise ser Product Designer.
           </h2>
           <div className="space-y-5 text-base md:text-lg text-muted leading-relaxed">

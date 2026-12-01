@@ -47,7 +47,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1, ease: EASE_OUT }}
-          className="mb-7 flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#E08A74] md:text-[13px]"
+          className="mb-7 flex items-center gap-2.5 font-sans tabular-nums text-[11px] uppercase tracking-[0.14em] text-[#E08A74] md:text-[13px]"
         >
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#5FE3D0]" aria-hidden="true" />
           Portafolio · +6 años desarrollando productos digitales
@@ -55,9 +55,9 @@ export default function Hero() {
 
         {/* Cada línea del nombre sube desde detrás de una máscara, como un
             telón: más editorial que un simple fundido. */}
-        <h1 className="m-0 font-impact text-[clamp(56px,11vw,168px)] font-normal leading-[1.04] tracking-[-0.01em] text-paper">
+        <h1 className="m-0 font-serif text-[clamp(56px,11vw,168px)] font-semibold leading-[0.96] tracking-[-0.025em] text-paper">
           {["Charly", "Gourves"].map((line, i) => (
-            <span key={line} className="block overflow-hidden pb-[0.04em] -mb-[0.04em]">
+            <span key={line} className="block overflow-hidden pb-[0.16em] -mb-[0.16em]">
               <motion.span
                 className="block"
                 initial={{ y: reduce ? 0 : "105%", opacity: reduce ? 0 : 1 }}
@@ -70,7 +70,7 @@ export default function Hero() {
           ))}
         </h1>
 
-        <p className="mt-10 max-w-[820px] font-display text-[clamp(20px,3vw,34px)] font-medium leading-[1.35] text-paper md:mt-11">
+        <p className="mt-10 max-w-[820px] font-serif text-[clamp(20px,3vw,34px)] font-medium leading-[1.35] text-paper md:mt-11">
           {HEADLINE_WORDS.map((word, i) => (
             <span key={i} className="inline-block">
               <motion.span
@@ -93,7 +93,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: reduce ? 0 : 10, scale: reduce ? 1 : 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.6, delay: 1.05 + i * STAGGER, ease: EASE_OUT }}
-              className={`rounded-full border px-3.5 py-1.5 font-mono text-xs tracking-[0.04em] transition-colors duration-slow ${
+              className={`rounded-full border px-3.5 py-1.5 font-sans tabular-nums text-xs tracking-[0.04em] transition-colors duration-slow ${
                 i === activeTag
                   ? "border-[#5FE3D0]/60 bg-[#5FE3D0]/10 text-[#8FE9DA]"
                   : "border-paper/20 text-paper/70"
@@ -109,7 +109,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 1.3, ease: EASE_OUT }}
-        className="px-6 pb-10 font-mono text-xs tracking-[0.03em] text-paper/65 md:px-16"
+        className="px-6 pb-10 font-sans tabular-nums text-xs tracking-[0.03em] text-paper/65 md:px-16"
       >
         Santiago, Chile — <span className="text-[#8FE9DA]">disponible para trabajar</span> ·{" "}
         <a

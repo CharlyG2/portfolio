@@ -57,8 +57,8 @@ export default function HowIBuiltThis() {
           key={s.n}
           className={`rounded-2xl border ${s.border} ${s.bg} p-5`}
         >
-          <span className={`font-mono text-2xl ${s.color}`}>{s.n}</span>
-          <h4 className="font-display text-base text-ink mt-2 mb-1.5">
+          <span className={`font-sans tabular-nums text-2xl ${s.color}`}>{s.n}</span>
+          <h4 className="font-serif font-medium text-base text-ink mt-2 mb-1.5">
             {s.title}
           </h4>
           <p className="text-sm text-muted leading-relaxed">{s.text}</p>
