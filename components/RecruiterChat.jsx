@@ -1,7 +1,7 @@
 "use client";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { PROFILE } from "@/lib/profile";
 import { CASE_ORDER } from "@/lib/cases";
 import { track } from "@/lib/track";
@@ -18,6 +18,7 @@ const COPY = {
     inviteTitle: "¿Eres reclutador?",
     inviteText: "Pregúntame por Charly: experiencia, casos y disponibilidad.",
     inviteCta: "Preguntar",
+    hover: "Pregúntale a la IA por Charly",
     dismiss: "Cerrar invitación",
     open: "Abrir asistente para reclutadores",
     close: "Cerrar asistente",
@@ -47,6 +48,7 @@ const COPY = {
     inviteTitle: "Are you a recruiter?",
     inviteText: "Ask me about Charly: experience, case studies and availability.",
     inviteCta: "Ask",
+    hover: "Ask the AI about Charly",
     dismiss: "Dismiss",
     open: "Open recruiter assistant",
     close: "Close assistant",
@@ -162,6 +164,94 @@ function ChatIcon() {
   );
 }
 
+// Ícono de IA: dos destellos, el mismo lenguaje del punto menta del museo
+function SparkIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M10 3.5c.5 3.6 2.4 5.5 6 6-3.6.5-5.5 2.4-6 6-.5-3.6-2.4-5.5-6-6 3.6-.5 5.5-2.4 6-6Z" fill="currentColor" />
+      <path d="M18 14c.25 1.8 1.2 2.75 3 3-1.8.25-2.75 1.2-3 3-.25-1.8-1.2-2.75-3-3 1.8-.25 2.75-1.2 3-3Z" fill="currentColor" opacity=".7" />
+    </svg>
+  );
+}
+
+// La invitación "se escribe" como un mensaje de chat: primero los puntos de
+// escribiendo, después el título y el texto letra a letra, al final el botón.
+// El texto completo va oculto debajo para que la burbuja no cambie de tamaño
+// mientras se escribe, y los lectores de pantalla leen el texto de una vez.
+function TypedInvite({ title, text, cta, showText }) {
+  const reduce = useReducedMotion();
+  const full = showText ? title.length + text.length : title.length;
+  const [n, setN] = useState(reduce ? full : -1); // -1 = puntos
+  useEffect(() => {
+    if (reduce) {
+      setN(full);
+      return;
+    }
+    // se calcula por tiempo transcurrido (no por cantidad de ticks): si el
+    // navegador está ocupado con el 3D, el texto igual llega a tiempo
+    const DOTS = 600;
+    const TITLE_MS = 32;
+    const TEXT_MS = 14;
+    const start = performance.now();
+    let raf;
+    const step = (now) => {
+      const t = now - start - DOTS;
+      let next;
+      if (t < 0) next = -1;
+      else if (t < title.length * TITLE_MS) next = Math.floor(t / TITLE_MS);
+      else next = Math.min(full, title.length + Math.floor((t - title.length * TITLE_MS) / TEXT_MS));
+      setN(next);
+      if (next < full) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [reduce, full, title.length]);
+
+  const typedTitle = title.slice(0, Math.max(0, n));
+  const typedText = text.slice(0, Math.max(0, n - title.length));
+  const done = n >= full;
+  const caret = (
+    <span aria-hidden="true" className="inline-block w-[2px] h-[0.95em] -mb-[0.12em] ml-[1px] bg-mintInk animate-[chat-caret_0.9s_steps(1)_infinite]" />
+  );
+
+  return (
+    <span className="block">
+      <span className="sr-only">{title} {showText ? text : ""}</span>
+      {/* crece mientras escribe, como un mensaje de chat */}
+      <span aria-hidden="true" className="block">
+        {n < 0 ? (
+          <span className="inline-flex items-center gap-1 h-[21px]">
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="w-1.5 h-1.5 rounded-full bg-ink/40 animate-[chat-dot_1.1s_ease-in-out_infinite]" style={{ animationDelay: `${i * 160}ms` }} />
+            ))}
+          </span>
+        ) : (
+          <>
+            <span className="block font-serif font-semibold text-[16px] md:text-[17px] leading-tight">
+              {typedTitle}
+              {n <= title.length && !done && caret}
+            </span>
+            {showText && n > title.length && (
+              <span className="block mt-1 text-[13.5px] leading-snug text-ink/75">
+                {typedText}
+                {!done && caret}
+              </span>
+            )}
+          </>
+        )}
+      </span>
+      <span
+        className={`overflow-hidden inline-flex items-center gap-1.5 text-[13px] font-medium text-mintInk transition-[opacity,transform,max-height,margin] duration-base ${
+          done ? "opacity-100 translate-y-0 max-h-6 mt-1.5 md:mt-2" : "opacity-0 translate-y-1 max-h-0 mt-0"
+        }`}
+      >
+        {cta}
+        <span aria-hidden="true" className="inline-block transition-transform duration-base group-hover/inv:translate-x-1">→</span>
+      </span>
+    </span>
+  );
+}
+
 function SendIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -195,6 +285,8 @@ export default function RecruiterChat() {
   const [ready, setReady] = useState(false); // el botón aparece después de la portada
   const [invite, setInvite] = useState(false);
   const [open, setOpen] = useState(false);
+  const [opened, setOpened] = useState(false); // ya se abrió alguna vez: se apaga el pulso
+  const [isDesktop, setIsDesktop] = useState(false);
   const [museumFocus, setMuseumFocus] = useState(false);
   const [configured, setConfigured] = useState(null);
   const [messages, setMessages] = useState([]); // { role, content, error? }
@@ -204,6 +296,14 @@ export default function RecruiterChat() {
   const inputRef = useRef(null);
   const launcherRef = useRef(null);
   const t = COPY[lang];
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const on = () => setIsDesktop(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
 
   // el museo avisa el idioma y si hay una obra abierta
   useEffect(() => {
@@ -260,6 +360,7 @@ export default function RecruiterChat() {
   const openChat = (from) => {
     markSeen();
     setOpen(true);
+    setOpened(true);
     track("chat_abrir", { origen: from });
   };
   const closeChat = useCallback(() => {
@@ -379,18 +480,20 @@ export default function RecruiterChat() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.97, transition: { duration: DUR.fast } }}
               transition={{ duration: DUR.base, ease: EASE }}
-              className="relative origin-bottom-right w-[216px] md:w-[272px] rounded-2xl bg-[#FBF8F2] text-ink border border-ink/10 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.55)]"
+              className="relative origin-bottom-right w-[min(272px,calc(100vw-24px))] md:w-[304px] rounded-2xl bg-[#FBF8F2] text-ink border border-ink/10 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.55)]"
             >
               <button
                 type="button"
                 onClick={() => openChat("invitacion")}
-                className="block w-full text-left pl-4 pr-10 py-3 md:py-3.5 rounded-2xl"
+                className="group/inv flex w-full items-start gap-2.5 md:gap-3 text-left pl-3 md:pl-3.5 pr-10 py-3 md:py-3.5 rounded-2xl"
               >
-                <span className="block font-serif font-semibold text-[17px] leading-tight">{t.inviteTitle}</span>
-                <span className="hidden md:block mt-1 text-[13.5px] leading-snug text-ink/75">{t.inviteText}</span>
-                <span className="mt-1.5 md:mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-medium text-mintInk">
-                  {t.inviteCta}
-                  <span aria-hidden="true">→</span>
+                <span className="relative shrink-0 mt-0.5 w-8 h-8 md:w-9 md:h-9 rounded-full bg-[#14110e] text-[#8FE9DA] inline-flex items-center justify-center shadow-[0_0_0_3px_rgba(95,227,208,0.18)]">
+                  <span className="animate-[chat-spark_3.2s_ease-in-out_infinite]">
+                    <SparkIcon />
+                  </span>
+                </span>
+                <span className="min-w-0 flex-1">
+                  <TypedInvite title={t.inviteTitle} text={t.inviteText} cta={t.inviteCta} showText={isDesktop} />
                 </span>
               </button>
               <button
@@ -409,6 +512,21 @@ export default function RecruiterChat() {
             </motion.div>
           )}
         </AnimatePresence>
+        <div className="group/launch relative flex items-center">
+        {/* al pasar el mouse: qué hace el botón (solo si no está la invitación) */}
+        {!invite && (
+          <span
+            aria-hidden="true"
+            className="hidden md:inline-flex pointer-events-none absolute right-full mr-3 items-center gap-2 whitespace-nowrap rounded-full bg-[#FBF8F2] text-ink border border-ink/10 pl-2.5 pr-3.5 py-2 text-[13.5px] font-medium shadow-[0_12px_32px_-10px_rgba(0,0,0,0.55)] opacity-0 translate-x-2 transition-[opacity,transform] duration-base group-hover/launch:opacity-100 group-hover/launch:translate-x-0 group-focus-within/launch:opacity-100 group-focus-within/launch:translate-x-0"
+          >
+            <span className="text-mintInk"><SparkIcon size={16} /></span>
+            {t.hover}
+          </span>
+        )}
+        {/* pulso suave hasta que se abre el chat por primera vez */}
+        {!opened && (
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#5FE3D0] animate-[chat-ping_4.5s_cubic-bezier(0.16,1,0.3,1)_infinite]" />
+        )}
         <button
           ref={launcherRef}
           type="button"
@@ -416,13 +534,16 @@ export default function RecruiterChat() {
           aria-label={t.open}
           className="press group relative w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#14110e]/90 backdrop-blur-md border border-white/20 text-[#8FE9DA] inline-flex items-center justify-center shadow-[0_12px_32px_-8px_rgba(0,0,0,0.6)] hover:border-white/40 hover:text-white"
         >
-          <ChatIcon />
+          <span className="transition-transform duration-base group-hover:-rotate-6 group-hover:scale-110">
+            <ChatIcon />
+          </span>
           <span
             aria-hidden="true"
             className="absolute top-2 right-2 md:top-2.5 md:right-2.5 w-2.5 h-2.5 rounded-full border-2 border-[#14110e]"
             style={{ background: MINT, boxShadow: `0 0 8px ${MINT}` }}
           />
         </button>
+        </div>
       </div>
 
       {/* Ventana del chat */}
