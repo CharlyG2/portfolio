@@ -83,7 +83,7 @@ export default function PidoHoraCase() {
       <CaseSection tag="estado" title="Dónde está hoy">
         <p>
           Lo muestro aunque no esté terminado porque es donde más se ve cómo
-          trabajo de punta a punta: defino el producto, lo diseño, armo el
+          trabajo de punta a punta: defino el producto, lo diseño, construyo el
           sistema y lo llevo a código con IA. No hay usuarios ni métricas
           todavía, así que aquí no vas a ver cifras de resultado.
         </p>
@@ -115,7 +115,7 @@ export default function PidoHoraCase() {
 
       <CaseSection tag="design system" title="Un sistema que leen las personas y la IA">
         <p>
-          Armé el design system en Figma <strong>a través de MCP</strong>,
+          Construí el design system en Figma <strong>a través de MCP</strong>,
           desde Claude: variables primitivas y semánticas (con su nombre en
           código), estilos de texto, sombras y componentes base como botón,
           chip, badge, campo y tarjeta. Cada componente tiene una descripción
@@ -140,7 +140,7 @@ export default function PidoHoraCase() {
 
       <CaseSection tag="agentes" title="Un equipo de agentes que propone, y yo decido">
         <p>
-          Con Claude Code armé dos agentes con un solo trabajo cada uno: un
+          Con Claude Code creé dos agentes con un solo trabajo cada uno: un
           <strong> diseñador</strong> que crea pantallas en Figma usando el
           design system, y uno que <strong>pasa a código</strong> un diseño
           aprobado reutilizando los componentes y tokens existentes. Un

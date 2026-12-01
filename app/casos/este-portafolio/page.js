@@ -15,7 +15,7 @@ export default function PortfolioCase() {
       <CaseHeader
         eyebrow="bonus · este portafolio"
         title="Este mismo portafolio, como caso de estudio"
-        tldr="Dirigí cada decisión de diseño (paleta, tipografía, estructura, copy e interacciones) e iteré con Claude para implementar el código, con Cursor para correrlo en local y GitHub Desktop + Vercel para publicarlo."
+        tldr="Dirigí cada decisión de diseño (paleta, tipografía, estructura, copy e interacciones) e iteré con Claude para implementar el código, con Cursor para probarlo en local y GitHub Desktop + Vercel para publicarlo."
         stats={[
           { n: "5", l: "secciones rediseñadas por feedback real" },
           { n: "3", l: "herramientas en el flujo: Claude, Cursor, GitHub Desktop" },
@@ -35,7 +35,7 @@ export default function PortfolioCase() {
       <CaseSection tag="proceso" title="Iterar de verdad, no aceptar la primera versión">
         <p>
           La portada pasó por más de ocho versiones: texto a dos columnas,
-          collage de capturas, fondo oscuro con blobs de color, un hero
+          collage de capturas, fondo oscuro con manchas de color, un hero
           tipográfico con paralaje. Ninguna mostraba el trabajo como yo
           quería, así que el sitio terminó convirtiéndose en un museo 3D
           que se recorre: cada caso de estudio es una obra, con su ficha y
@@ -54,23 +54,23 @@ export default function PortfolioCase() {
 
       <CaseSection tag="cómo lo hice" title="Diseñar y dirigir la implementación con IA">
         <p>
-          No vengo de programar, pero sabía exactamente qué quería que se
-          sintiera. En vez de aprender React desde cero, dirigí cada
+          No vengo del desarrollo, pero tenía claro cómo quería que se
+          sintiera la experiencia. En vez de aprender React desde cero, dirigí cada
           decisión de diseño y usé Claude para escribir el código,
           revisando cada resultado. Así fue el flujo, paso a paso:
         </p>
         <HowIBuiltThis />
       </CaseSection>
 
-      <CaseSection tag="sistema" title="Un Design System chico, pero real">
+      <CaseSection tag="sistema" title="Un Design System pequeño, pero real">
         <p>
           El sitio tiene su propio sistema de tokens: una paleta de color
           por caso de estudio (cada proyecto tiene su propia identidad
           visual), una jerarquía tipográfica de cinco familias con roles
           claros (Fraunces para el museo, Anton para impacto, Space Grotesk
           para títulos, Inter para el cuerpo e IBM Plex Mono para datos) y
-          componentes reutilizables para cada caso. Es el mismo principio que documenté en el caso del
-          Design System de BICE VIDA, aplicado acá a mi propio proyecto.
+          componentes reutilizables para cada caso. Es el mismo principio con el que he trabajado los Design Systems
+          a lo largo de mi trayectoria, aplicado ahora a un proyecto propio.
         </p>
       </CaseSection>
 
@@ -95,11 +95,11 @@ export default function PortfolioCase() {
 
       <CaseSection tag="aprendizajes" title="Dirigir bien también es una habilidad de producto">
         <p>
-          Construir este sitio confirmó algo que ya sabía en base a la
+          Construir este sitio confirmó algo que ya sabía gracias a la
           experiencia que he ido ganando durante años: la calidad de un producto no depende de quién
           escribe cada línea de código, depende de quién toma las
           decisiones correctas y sabe cuándo pedir un cambio. Ese fue mi
-          trabajo acá y es, en el fondo, el mismo trabajo que hago todos
+          trabajo aquí y es, en el fondo, el mismo trabajo que hago todos
           los días como Product Designer.
         </p>
       </CaseSection>

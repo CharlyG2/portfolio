@@ -45,7 +45,7 @@ export default function ChatbotCase() {
           La idea nació de un dolor concreto: para resolver una duda, el
           usuario tenía que llamar al call center o revisar la web completa
           hasta encontrar lo que buscaba. La pregunta fue cómo ayudarlo justo
-          donde estaba, sin mandarlo a otro lado.
+          donde estaba, sin derivarlo a otro canal.
         </p>
         <p>
           Revisamos las alternativas de siempre: preguntas frecuentes, foros,
@@ -65,7 +65,7 @@ export default function ChatbotCase() {
       <CaseSection tag="proceso" title="Del call center al mapa de caminos">
         <p>
           El asistente responde bien porque antes entendimos qué le iban a
-          preguntar. Así lo armé:
+          preguntar. Así lo construí:
         </p>
         <ol className="not-prose grid sm:grid-cols-3 gap-4">
           {[
@@ -168,7 +168,7 @@ export default function ChatbotCase() {
         </p>
       </CaseSection>
 
-      <CaseSection tag="aprendizajes" title="La IA es tan buena como lo que le das">
+      <CaseSection tag="aprendizajes" title="Una IA es tan buena como la información que recibe">
         <p>
           La calidad de las respuestas no dependió del modelo, sino de con
           qué lo alimentamos. Los dolores de los usuarios y las preguntas del
