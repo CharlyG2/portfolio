@@ -5,7 +5,7 @@ import Link from "next/link";
 
 // Navegación fija arriba, horizontal. Reemplaza a la antigua barra
 // vertical de la izquierda (textos girados, difíciles de leer). Mismos
-// colores y tipografía mono; la sección visible se marca en rust.
+// colores; etiquetas en Inter con tracking amplio. La sección visible se marca en rust.
 const LINKS = [
   { href: "#como-pienso", label: "Cómo pienso" },
   { href: "#casos", label: "Trabajo" },

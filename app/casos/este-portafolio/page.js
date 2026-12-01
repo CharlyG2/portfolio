@@ -19,7 +19,7 @@ export default function PortfolioCase() {
         stats={[
           { n: "5", l: "secciones rediseñadas por feedback real" },
           { n: "3", l: "herramientas en el flujo: Claude, Cursor, GitHub Desktop" },
-          { n: "1", l: "sistema de diseño propio, con tokens y componentes reutilizables" },
+          { n: "2", l: "tipografías en todo el sitio, dentro de un sistema de diseño propio" },
         ]}
       />
 

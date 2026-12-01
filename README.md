@@ -45,7 +45,7 @@ en `/components`.
 
 ```
 app/
-  layout.js          → fuentes + metadata global
+  layout.js          → fuentes (Fraunces + Inter) + metadata global
   page.js             → home
   globals.css         → tokens de color/tipografía
   casos/
@@ -62,8 +62,11 @@ components/
 - **Colores:** `ink` #0B0E14 (fondo), `signal` #3D5AFE (acento primario),
   `amber` #FFB020 (acento secundario, poco uso), `paper` texto claro,
   `muted` texto secundario. Definidos en `tailwind.config.js`.
-- **Tipografía:** Space Grotesk (títulos), Inter (cuerpo), IBM Plex Mono
-  (datos, etiquetas, números — el detalle "de sistema" en toda la UI).
+- **Tipografía:** dos familias, como en un producto real. Fraunces
+  (`font-serif`, variable con eje óptico) para títulos, cifras y el museo;
+  Inter (`font-sans`) para cuerpo, interfaz, etiquetas y datos, con cifras
+  tabulares (`tabular-nums`). La jerarquía sale del peso, el tamaño y el
+  tracking; no se agregan familias nuevas.
 - **Movimiento:** Framer Motion para reveals al hacer scroll y para el
   gráfico animado del hero. Nada decorativo — cada animación construye el
   gráfico de átomo→página o revela contenido, no hay efectos sueltos.
