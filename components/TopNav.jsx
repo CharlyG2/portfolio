@@ -51,7 +51,7 @@ export default function TopNav() {
       <div className="flex items-center justify-between px-5 md:px-10 h-[56px]">
         <Link
           href="/"
-          style={{ fontFamily: "var(--font-display), sans-serif", fontWeight: 700, fontSize: "15px", color: "#F7F1E4" }}
+          style={{ fontFamily: "var(--font-serif), serif", fontWeight: 600, fontSize: "15px", color: "#F7F1E4" }}
         >
           CG
         </Link>
@@ -65,7 +65,7 @@ export default function TopNav() {
                 href={l.href}
                 className={`inline-flex items-center min-h-[44px] px-2 text-[11px] md:text-[12px] transition-colors duration-300 ${isActive ? "text-paper" : "text-[#c9beac] hover:text-paper"}`}
                 style={{
-                  fontFamily: "var(--font-mono), monospace",
+                  fontFamily: "var(--font-sans), sans-serif",
                   letterSpacing: "0.06em",
                   textDecoration: "none",
                 }}

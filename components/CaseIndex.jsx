@@ -95,7 +95,7 @@ const bonusCase = {
 // el resultado del caso ocurriendo frente a tus ojos.
 function StepsProof({ hovered }) {
   return (
-    <p className="font-mono text-xs mt-1.5" aria-live="polite">
+    <p className="font-sans tabular-nums text-xs mt-1.5" aria-live="polite">
       <span
         className={`transition-colors duration-base ${hovered ? "line-through decoration-amberInk/60 text-mutedLight" : "text-muted"}`}
       >
@@ -128,7 +128,7 @@ function ComponentStatesProof({ hovered }) {
       {states.map((s, idx) => (
         <motion.span
           key={s}
-          className="font-mono text-[10px] px-2 py-1 rounded border"
+          className="font-sans tabular-nums text-[10px] px-2 py-1 rounded border"
           animate={
             hovered
               ? {
@@ -155,7 +155,7 @@ export default function CaseIndex() {
       <div className="max-w-content mx-auto px-6 md:px-10">
         <Reveal>
           <p className="eyebrow text-rust mb-4">trabajo</p>
-          <h2 className="font-display text-2xl md:text-3xl text-ink max-w-xl">
+          <h2 className="font-serif font-medium text-2xl md:text-3xl text-ink max-w-xl">
             Cinco proyectos reales: el problema de negocio, lo que hice y
             el resultado.
           </h2>
@@ -174,11 +174,11 @@ export default function CaseIndex() {
                   className="group grid md:grid-cols-[1fr_auto] items-center gap-6 py-8 md:py-10 cursor-pointer"
                 >
                   <div>
-                    <p className="font-mono text-xs text-mutedLight mb-2">
+                    <p className="font-sans tabular-nums text-xs text-mutedLight mb-2">
                       {c.role} <span className="mx-1">|</span> {c.industries}
                     </p>
                     <h3
-                      className={`font-display text-2xl md:text-3xl text-ink mb-4 transition-colors duration-base ${colors.groupHover}`}
+                      className={`font-serif font-medium text-2xl md:text-3xl text-ink mb-4 transition-colors duration-base ${colors.groupHover}`}
                     >
                       {c.title}
                     </h3>
@@ -187,13 +187,13 @@ export default function CaseIndex() {
                       {c.tags.map((t) => (
                         <span
                           key={t}
-                          className={`text-[11px] font-mono px-2.5 py-1 rounded-full ${colors.tag}`}
+                          className={`text-[11px] font-sans tabular-nums px-2.5 py-1 rounded-full ${colors.tag}`}
                         >
                           {t}
                         </span>
                       ))}
                     </div>
-                    <span className={`inline-flex items-center gap-1.5 mt-3 font-mono text-xs ${colors.text}`}>
+                    <span className={`inline-flex items-center gap-1.5 mt-3 font-sans tabular-nums text-xs ${colors.text}`}>
                       Ver caso
                       <span
                         aria-hidden="true"
@@ -218,7 +218,7 @@ export default function CaseIndex() {
                     )}
                     <div className="text-left md:text-right shrink-0">
                       <div
-                        className="font-impact transition-transform duration-slow ease-out-expo origin-left md:origin-right group-hover:scale-[1.04]"
+                        className="font-serif font-semibold tracking-[-0.02em] tabular-nums transition-transform duration-slow ease-out-expo origin-left md:origin-right group-hover:scale-[1.04]"
                         style={{ fontSize: "clamp(2.2rem, 5vw, 3.2rem)" }}
                       >
                         <span className={colors.text}>{c.impactStat}</span>
@@ -250,25 +250,25 @@ export default function CaseIndex() {
             className="press group mt-10 grid sm:grid-cols-[1fr_auto] items-center gap-6 rounded-2xl border border-line bg-surface p-6 md:p-8 hover:border-ink/30 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-18px_rgba(34,29,24,0.35)]"
           >
             <div>
-              <p className="inline-flex items-center gap-2 font-mono text-xs text-amberInk">
+              <p className="inline-flex items-center gap-2 font-sans tabular-nums text-xs text-amberInk">
                 <span className="relative flex h-2 w-2" aria-hidden="true">
                   <span className="absolute inline-flex h-full w-full rounded-full bg-amber opacity-60 motion-safe:animate-ping" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-amber" />
                 </span>
                 Proyecto personal · en progreso
               </p>
-              <h3 className="font-display text-xl md:text-2xl text-ink mt-3 transition-colors duration-base group-hover:text-amberInk">
+              <h3 className="font-serif font-medium text-xl md:text-2xl text-ink mt-3 transition-colors duration-base group-hover:text-amberInk">
                 {personalCase.title}
               </h3>
               <p className="text-sm text-muted mt-2 max-w-xl leading-relaxed">{personalCase.description}</p>
               <div className="flex flex-wrap gap-2 mt-4">
                 {personalCase.tags.map((t) => (
-                  <span key={t} className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-amber/10 text-amberInk">
+                  <span key={t} className="text-[11px] font-sans tabular-nums px-2.5 py-1 rounded-full bg-amber/10 text-amberInk">
                     {t}
                   </span>
                 ))}
               </div>
-              <span className="inline-flex items-center gap-1.5 mt-4 font-mono text-xs text-amberInk">
+              <span className="inline-flex items-center gap-1.5 mt-4 font-sans tabular-nums text-xs text-amberInk">
                 Ver proyecto
                 <span aria-hidden="true" className="inline-block transition-transform duration-base group-hover:translate-x-1.5">→</span>
               </span>
@@ -285,13 +285,13 @@ export default function CaseIndex() {
             href={`/casos/${bonusCase.slug}`}
             className="press mt-8 flex items-center gap-4 rounded-xl border border-line px-5 py-4 hover:border-amber/50 hover:bg-surface group max-w-xl"
           >
-            <span className="font-mono text-[10px] uppercase tracking-widest text-amberInk shrink-0">
+            <span className="font-sans tabular-nums text-[10px] uppercase tracking-widest text-amberInk shrink-0">
               Bonus
             </span>
             <span className="text-sm text-muted group-hover:text-ink transition-colors">
               {bonusCase.title.replace("Bonus: ", "")} — {bonusCase.description}
             </span>
-            <span className="ml-auto font-mono text-xs text-amberInk shrink-0 transition-transform duration-base group-hover:translate-x-1">→</span>
+            <span className="ml-auto font-sans tabular-nums text-xs text-amberInk shrink-0 transition-transform duration-base group-hover:translate-x-1">→</span>
           </Link>
         </Reveal>
       </div>

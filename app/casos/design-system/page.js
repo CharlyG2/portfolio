@@ -67,7 +67,7 @@ export default function DesignSystemCase() {
         </div>
         <div className="grid sm:grid-cols-2 gap-4 not-prose">
           <div className="rounded-xl border border-line p-5">
-            <p className="font-mono text-xs text-signalInk mb-3">
+            <p className="font-sans tabular-nums text-xs text-signalInk mb-3">
               DoR — listo para empezar
             </p>
             <ul className="text-sm space-y-2 text-muted">
@@ -78,7 +78,7 @@ export default function DesignSystemCase() {
             </ul>
           </div>
           <div className="rounded-xl border border-line p-5">
-            <p className="font-mono text-xs text-signalInk mb-3">
+            <p className="font-sans tabular-nums text-xs text-signalInk mb-3">
               DoD — listo para producción
             </p>
             <ul className="text-sm space-y-2 text-muted">
@@ -103,7 +103,7 @@ export default function DesignSystemCase() {
           color tienen dos capas. Los primitivos son la paleta (por ejemplo,
           "blue-500"). Los semánticos dicen para qué se usa cada color: en
           vez de poner "blue-500" directo en un botón, el componente usa{" "}
-          <code className="font-mono text-xs text-ink">
+          <code className="font-sans tabular-nums text-xs text-ink">
             color-bg-action-primary-default
           </code>
           , y ese token apunta al primitivo.
@@ -124,7 +124,7 @@ export default function DesignSystemCase() {
           ].map((g) => (
             <div key={g.l} className="rounded-xl border border-line p-5">
               <div className="stat-number text-2xl text-ink">{g.n}</div>
-              <p className="font-mono text-xs text-signalInk mt-1">{g.l}</p>
+              <p className="font-sans tabular-nums text-xs text-signalInk mt-1">{g.l}</p>
             </div>
           ))}
         </div>
@@ -233,7 +233,7 @@ export default function DesignSystemCase() {
             },
           ].map((c) => (
             <div key={c.k} className="rounded-xl border border-line p-5">
-              <p className="font-mono text-xs text-signalInk mb-3">{c.k}</p>
+              <p className="font-sans tabular-nums text-xs text-signalInk mb-3">{c.k}</p>
               <p className="text-sm text-muted">{c.t}</p>
             </div>
           ))}
@@ -275,14 +275,14 @@ export default function DesignSystemCase() {
         </p>
         <div className="grid sm:grid-cols-2 gap-4 not-prose">
           <div className="rounded-xl border border-line p-5">
-            <p className="font-mono text-xs text-signalInk mb-3">app</p>
+            <p className="font-sans tabular-nums text-xs text-signalInk mb-3">app</p>
             <p className="text-sm text-muted">
               8 fundamentos · 46 componentes diseñados · 31 en producción
               (Storybook)
             </p>
           </div>
           <div className="rounded-xl border border-line p-5">
-            <p className="font-mono text-xs text-signalInk mb-3">web</p>
+            <p className="font-sans tabular-nums text-xs text-signalInk mb-3">web</p>
             <p className="text-sm text-muted">
               14 fundamentos · 72 componentes diseñados · 58 en producción
               (Storybook)

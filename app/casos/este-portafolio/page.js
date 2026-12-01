@@ -66,11 +66,15 @@ export default function PortfolioCase() {
         <p>
           El sitio tiene su propio sistema de tokens: una paleta de color
           por caso de estudio (cada proyecto tiene su propia identidad
-          visual), una jerarquía tipográfica de cinco familias con roles
-          claros (Fraunces para el museo, Anton para impacto, Space Grotesk
-          para títulos, Inter para el cuerpo e IBM Plex Mono para datos) y
-          componentes reutilizables para cada caso. Es el mismo principio con el que he trabajado los Design Systems
-          a lo largo de mi trayectoria, aplicado ahora a un proyecto propio.
+          visual), tipografía y componentes reutilizables. La tipografía se
+          resuelve con solo dos familias, como en un producto real: Fraunces
+          para títulos, cifras y la identidad del museo, e Inter para todo lo
+          demás (lectura, interfaz, etiquetas y datos con cifras tabulares).
+          La jerarquía sale del peso, el tamaño y el espaciado, no de sumar
+          fuentes, lo que hace el sistema más consistente y más liviano de
+          cargar. Es el mismo principio con el que he trabajado los Design
+          Systems a lo largo de mi trayectoria, aplicado ahora a un proyecto
+          propio.
         </p>
       </CaseSection>
 

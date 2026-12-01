@@ -96,7 +96,7 @@ export default function SystemGraph() {
               y={t.cy - t.r - 10}
               textAnchor="middle"
               className="fill-muted"
-              style={{ fontFamily: "var(--font-mono)", fontSize: "10px", letterSpacing: "0.05em" }}
+              style={{ fontFamily: "var(--font-sans)", fontVariantNumeric: "tabular-nums", fontSize: "10px", letterSpacing: "0.05em" }}
               initial={{ opacity: 0 }}
               viewport={VIEW}
               whileInView={{ opacity: 1 }}

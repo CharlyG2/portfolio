@@ -60,18 +60,18 @@ function SynthFlow() {
                 }`}
               >
                 <span
-                  className={`flex h-11 w-11 items-center justify-center rounded-full font-mono text-xs ${
+                  className={`flex h-11 w-11 items-center justify-center rounded-full font-sans tabular-nums text-xs ${
                     dark ? "bg-[#5FE3D0] text-ink" : "border border-line bg-paper text-rust"
                   }`}
                 >
                   {s.n}
                 </span>
                 <div>
-                  <p className={`font-display text-base ${dark ? "text-paper" : "text-ink"}`}>{s.t}</p>
+                  <p className={`font-serif font-medium text-base ${dark ? "text-paper" : "text-ink"}`}>{s.t}</p>
                   <p className={`text-sm mt-1 leading-relaxed ${dark ? "text-[#D9D0C1]" : "text-muted"}`}>{s.d}</p>
                 </div>
                 {s.tool && (
-                  <p className="col-start-2 sm:col-start-3 justify-self-start rounded-full border border-[#5FE3D0]/50 px-3 py-1 font-mono text-[11px] text-[#5FE3D0] whitespace-nowrap">
+                  <p className="col-start-2 sm:col-start-3 justify-self-start rounded-full border border-[#5FE3D0]/50 px-3 py-1 font-sans tabular-nums text-[11px] text-[#5FE3D0] whitespace-nowrap">
                     {s.tool}
                   </p>
                 )}
@@ -87,7 +87,7 @@ function SynthFlow() {
           );
         })}
       </ol>
-      <p className="mt-3 px-1 font-mono text-[11px] leading-relaxed text-mutedLight">
+      <p className="mt-3 px-1 font-sans tabular-nums text-[11px] leading-relaxed text-mutedLight">
         Cada color es un arquetipo: el generador crea varios usuarios distintos por cada uno.
       </p>
     </div>
@@ -137,7 +137,7 @@ export default function FunnelCase() {
         </p>
         <div className="grid sm:grid-cols-2 gap-4 not-prose">
           <div className="rounded-xl border border-line p-5">
-            <p className="font-mono text-xs text-signalInk mb-3">
+            <p className="font-sans tabular-nums text-xs text-signalInk mb-3">
               Cuantitativo · GA4, Pendo y Hotjar
             </p>
             <p className="text-sm text-muted">
@@ -147,7 +147,7 @@ export default function FunnelCase() {
             </p>
           </div>
           <div className="rounded-xl border border-line p-5">
-            <p className="font-mono text-xs text-signalInk mb-3">
+            <p className="font-sans tabular-nums text-xs text-signalInk mb-3">
               Cualitativo · ~15 entrevistas
             </p>
             <p className="text-sm text-muted">
@@ -195,7 +195,7 @@ export default function FunnelCase() {
         </p>
         <div className="grid sm:grid-cols-2 gap-4 not-prose">
           <div className="rounded-xl border border-line p-5">
-            <p className="font-mono text-xs text-signalInk mb-3">
+            <p className="font-sans tabular-nums text-xs text-signalInk mb-3">
               Ley de Hick
             </p>
             <p className="text-sm text-muted">
@@ -205,7 +205,7 @@ export default function FunnelCase() {
             </p>
           </div>
           <div className="rounded-xl border border-line p-5">
-            <p className="font-mono text-xs text-signalInk mb-3">
+            <p className="font-sans tabular-nums text-xs text-signalInk mb-3">
               Ley de Miller
             </p>
             <p className="text-sm text-muted">

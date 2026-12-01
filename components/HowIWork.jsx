@@ -44,7 +44,7 @@ export default function HowIWork() {
       <div className="max-w-content mx-auto px-6 md:px-10">
         <Reveal>
           <p className="eyebrow text-rust mb-4">cómo trabajo</p>
-          <h2 className="font-display text-2xl md:text-3xl text-ink max-w-lg mb-12">
+          <h2 className="font-serif font-medium text-2xl md:text-3xl text-ink max-w-lg mb-12">
             De la investigación a la implementación, con datos en cada paso.
           </h2>
         </Reveal>
@@ -53,13 +53,13 @@ export default function HowIWork() {
           {stages.map((s) => (
             <Reveal key={s.title} className="h-full">
               <div className="rounded-2xl border border-line bg-white p-6 h-full flex flex-col hover:border-ink/25 transition-[transform,box-shadow,border-color] duration-slow ease-out-expo hover:-translate-y-1 hover:shadow-[0_18px_40px_-24px_rgba(34,29,24,0.35)]">
-                <h3 className="font-display text-xl text-ink mb-2">{s.title}</h3>
+                <h3 className="font-serif font-medium text-xl text-ink mb-2">{s.title}</h3>
                 <p className="text-sm text-muted leading-relaxed mb-4">{s.text}</p>
                 <div className="flex flex-wrap gap-1.5 mt-auto">
                   {s.tools.map((t) => (
                     <span
                       key={t}
-                      className="font-mono text-[10px] rounded-full border border-line px-2.5 py-1 text-muted"
+                      className="font-sans tabular-nums text-[10px] rounded-full border border-line px-2.5 py-1 text-muted"
                     >
                       {t}
                     </span>

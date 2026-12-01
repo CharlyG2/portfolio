@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="max-w-content mx-auto px-6 md:px-10">
         <RevealGroup>
         <Reveal as="p" className="eyebrow text-[#E08A74] mb-5">contacto</Reveal>
-        <Reveal as="p" className="font-display text-3xl md:text-5xl max-w-2xl leading-tight">
+        <Reveal as="p" className="font-serif font-medium text-3xl md:text-5xl max-w-2xl leading-tight">
           Busco mi próximo equipo de producto.
         </Reveal>
         <Reveal as="p" className="mt-5 text-base md:text-lg text-paper/75 max-w-xl leading-relaxed">
@@ -19,7 +19,7 @@ export default function Footer() {
           En Chile trabajo presencial, híbrido o remoto; desde otros países, en remoto.
           Escríbeme y conversemos.
         </Reveal>
-        <Reveal className="mt-10 flex flex-wrap gap-3 font-mono text-sm">
+        <Reveal className="mt-10 flex flex-wrap gap-3 font-sans tabular-nums text-sm">
           <MagneticLink
             href={`mailto:${PROFILE.email}`}
             className={`${LINK} group bg-[#5FE3D0] text-ink font-medium hover:bg-[#8FE9DA] hover:shadow-[0_10px_30px_-10px_rgba(95,227,208,0.55)]`}
@@ -52,7 +52,7 @@ export default function Footer() {
           </MagneticLink>
         </Reveal>
         </RevealGroup>
-        <div className="mt-16 pt-6 border-t border-paper/10 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-paper/60">
+        <div className="mt-16 pt-6 border-t border-paper/10 flex flex-wrap items-center justify-between gap-4 text-xs font-sans tabular-nums text-paper/60">
           <p>Santiago, Chile — {new Date().getFullYear()}</p>
           <div className="flex flex-wrap items-center gap-x-6">
             <a

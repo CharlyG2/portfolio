@@ -58,7 +58,7 @@ export default function Trajectory() {
       <div className="max-w-content mx-auto px-6 md:px-10 grid md:grid-cols-[0.9fr_1fr] gap-12 md:gap-16">
         <Reveal className="md:sticky md:top-24 self-start">
           <p className="eyebrow text-rust mb-4">trayectoria</p>
-          <h2 className="font-display text-2xl md:text-4xl text-ink leading-snug max-w-2xl">
+          <h2 className="font-serif font-medium text-2xl md:text-4xl text-ink leading-snug max-w-2xl">
             De construir interfaces a construir el sistema completo.
           </h2>
           <p className="text-sm md:text-base text-muted mt-4 leading-relaxed max-w-xl">
@@ -68,7 +68,7 @@ export default function Trajectory() {
             decisión de negocio y qué hace que un equipo adopte una
             herramienta.
           </p>
-          <p className="text-sm md:text-base text-rust mt-4 leading-relaxed max-w-xl font-display">
+          <p className="text-sm md:text-base text-rust mt-4 leading-relaxed max-w-xl font-serif font-medium">
             Cada rol sumó una pieza: lo visual, la interfaz, la
             investigación y, hoy, sistemas completos diseñados con IA.
           </p>
@@ -92,12 +92,12 @@ export default function Trajectory() {
                       i === 0 ? "bg-rust" : "bg-paper border-2 border-rust"
                     }`}
                   />
-                  <p className="font-mono text-xs text-muted mb-1.5">
+                  <p className="font-sans tabular-nums text-xs text-muted mb-1.5">
                     {r.period}
                   </p>
-                  <h3 className="font-display text-xl md:text-2xl text-ink">
+                  <h3 className="font-serif font-medium text-xl md:text-2xl text-ink">
                     {r.role}{" "}
-                    <span className="text-muted font-body text-base md:text-lg">
+                    <span className="text-muted font-sans text-base md:text-lg">
                       — {r.place}
                     </span>
                   </h3>

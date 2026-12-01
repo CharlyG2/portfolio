@@ -15,7 +15,7 @@ export default function MobileGallery({ images }) {
             />
           </div>
           {img.caption && (
-            <figcaption className="text-[10px] font-mono text-mutedLight text-center py-2 px-1">
+            <figcaption className="text-[10px] font-sans tabular-nums text-mutedLight text-center py-2 px-1">
               {img.caption}
             </figcaption>
           )}

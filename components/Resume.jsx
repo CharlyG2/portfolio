@@ -6,7 +6,7 @@ export default function Resume() {
       <div className="max-w-content mx-auto px-6 md:px-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
         <Reveal>
           <p className="eyebrow text-rust mb-2">cv</p>
-          <p className="font-display text-xl md:text-2xl text-ink max-w-md leading-snug">
+          <p className="font-serif font-medium text-xl md:text-2xl text-ink max-w-md leading-snug">
             Mi experiencia, resultados y formación en una página. Con diseño, o resumido para sistemas ATS.
           </p>
         </Reveal>

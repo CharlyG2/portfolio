@@ -14,7 +14,7 @@ export default function Screenshot({ src, alt, caption, width = 1400, height = 9
         />
       </div>
       {caption && (
-        <figcaption className="mt-3 text-xs text-mutedLight font-mono">
+        <figcaption className="mt-3 text-xs text-mutedLight font-sans tabular-nums">
           {caption}
         </figcaption>
       )}

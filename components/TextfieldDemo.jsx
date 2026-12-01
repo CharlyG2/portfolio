@@ -30,7 +30,7 @@ export default function TextfieldDemo() {
           <button
             key={s}
             onClick={() => setActive(s)}
-            className={`font-mono text-[11px] uppercase tracking-widest px-3 py-1.5 rounded-full border transition-colors ${
+            className={`font-sans tabular-nums text-[11px] uppercase tracking-widest px-3 py-1.5 rounded-full border transition-colors ${
               active === s
                 ? "border-signal text-signalInk bg-signal/10"
                 : "border-line text-muted hover:text-ink"

@@ -71,17 +71,17 @@ function Block({ type }) {
 export default function WireframeFlow() {
   return (
     <div className="not-prose rounded-2xl border border-line bg-paperSoft p-6 md:p-8 my-6">
-      <p className="font-mono text-[10px] uppercase tracking-widest text-mutedLight mb-4">
+      <p className="font-sans tabular-nums text-[10px] uppercase tracking-widest text-mutedLight mb-4">
         wireframes · flujo de 8 pasos
       </p>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {screens.map((s) => (
           <div key={s.step} className="flex flex-col">
-            <p className="font-mono text-[10px] text-muted mb-2 leading-tight min-h-[2.5em]">{s.title}</p>
+            <p className="font-sans tabular-nums text-[10px] text-muted mb-2 leading-tight min-h-[2.5em]">{s.title}</p>
             <div className="h-full min-h-[240px] rounded-xl border border-mutedLight/70 bg-paper p-2.5 flex flex-col gap-2">
               <div className="flex items-center justify-between">
                 <div className="h-1.5 w-6 rounded bg-mutedLight/60" />
-                <div className="font-mono text-[8px] text-mutedLight">{s.step}</div>
+                <div className="font-sans tabular-nums text-[8px] text-mutedLight">{s.step}</div>
               </div>
               <div className="h-1 rounded bg-line overflow-hidden">
                 <div
