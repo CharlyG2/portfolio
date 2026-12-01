@@ -108,3 +108,9 @@ body {
   outline: 2px solid #AC5142;
   outline-offset: 3px;
 }
+
+/* Puntos de "escribiendo" del asistente */
+@keyframes chat-dot {
+  0%, 80%, 100% { opacity: 0.35; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
