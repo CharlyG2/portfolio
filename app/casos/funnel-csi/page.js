@@ -88,7 +88,7 @@ function SynthFlow() {
         })}
       </ol>
       <p className="mt-3 px-1 font-mono text-[11px] leading-relaxed text-mutedLight">
-        Cada color es un arquetipo: el generador arma varios usuarios distintos por cada uno.
+        Cada color es un arquetipo: el generador crea varios usuarios distintos por cada uno.
       </p>
     </div>
   );
@@ -132,7 +132,7 @@ export default function FunnelCase() {
 
       <CaseSection tag="research" title="Datos para ver dónde, entrevistas para entender por qué">
         <p>
-          La analítica decía en qué paso se caía la gente, pero no por qué.
+          La analítica decía en qué paso abandonaban las personas, pero no por qué.
           Para eso combiné dos tipos de datos:
         </p>
         <div className="grid sm:grid-cols-2 gap-4 not-prose">
@@ -164,14 +164,14 @@ export default function FunnelCase() {
         </p>
       </CaseSection>
 
-      <CaseSection tag="ia · usuarios sintéticos" title="Un generador de usuarios sintéticos hecho por mí">
+      <CaseSection tag="ia · usuarios sintéticos" title="Un generador de usuarios sintéticos creado por mí">
         <p>
           Entrevistar toma tiempo, y conseguir personas que no conozcan el
           producto toma todavía más. Para tener una primera lectura rápida,
           creé con Claude y Cursor un programa que genera{" "}
           <strong className="text-ink font-medium">usuarios sintéticos</strong> a
           partir de los arquetipos de usuario del producto y sus rangos de
-          edad. Por eso puedo armar usuarios distintos para cada producto, en
+          edad. Por eso puedo generar usuarios distintos para cada producto, en
           vez de usar siempre los mismos.
         </p>
         <SynthFlow />

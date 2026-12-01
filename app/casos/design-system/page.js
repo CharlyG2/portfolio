@@ -239,7 +239,7 @@ export default function DesignSystemCase() {
           ))}
         </div>
         <p>
-          Lo que estábamos haciendo al final era alinear los nombres de Figma con los de código, para
+          En la etapa final trabajamos en alinear los nombres de Figma con los de código, para
           que una IA o un desarrollador encuentre el mismo componente con el
           mismo nombre en los dos lados.
         </p>
@@ -255,7 +255,7 @@ export default function DesignSystemCase() {
         <Screenshot
           src="/images/csi-landing.png"
           alt="Landing del Seguro Complementario de Salud con comparador de 4 planes"
-          caption="Landing del seguro de salud: comparador de planes armado con los componentes del sistema"
+          caption="Landing del seguro de salud: comparador de planes construido con los componentes del sistema"
           width={1200}
           height={2400}
         />
