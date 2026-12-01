@@ -95,8 +95,8 @@ export default function PortfolioCase() {
 
       <CaseSection tag="aprendizajes" title="Dirigir bien también es una habilidad de producto">
         <p>
-          Construir este sitio confirmó algo que ya sabía por experiencia
-          en BICE VIDA: la calidad de un producto no depende de quién
+          Construir este sitio confirmó algo que ya sabía en base a la
+          experiencia que he ido ganando durante años: la calidad de un producto no depende de quién
           escribe cada línea de código, depende de quién toma las
           decisiones correctas y sabe cuándo pedir un cambio. Ese fue mi
           trabajo acá y es, en el fondo, el mismo trabajo que hago todos
