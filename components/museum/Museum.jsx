@@ -144,6 +144,24 @@ export default function Museum() {
   const isMobile = useIsMobile();
   const t = UI[lang];
 
+  // el asistente para reclutadores (fuera del museo) sigue el idioma y se
+  // esconde en celular mientras hay una obra abierta
+  useEffect(() => {
+    if (!ready) return;
+    window.__museumReady = true;
+    window.dispatchEvent(new Event("museum:ready"));
+    return () => {
+      window.__museumReady = false;
+    };
+  }, [ready]);
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("museum:lang", { detail: lang }));
+  }, [lang]);
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("museum:focus", { detail: !!selected }));
+    return () => window.dispatchEvent(new CustomEvent("museum:focus", { detail: false }));
+  }, [selected]);
+
   const texts = useMemo(
     () => Object.fromEntries(STATIONS.map((s) => [s.id, s[lang]])),
     [lang]
@@ -547,7 +565,7 @@ export default function Museum() {
       </div>
 
       {!selected && (
-        <p className={`${enterCls} hidden md:block absolute right-6 bottom-10 z-10 max-w-[240px] text-right font-sans tabular-nums text-[11px] leading-relaxed text-paper/70 pointer-events-none`} style={d(1010)}>
+        <p className={`${enterCls} hidden lg:block absolute right-[104px] bottom-10 z-10 max-w-[240px] text-right font-sans tabular-nums text-[11px] leading-relaxed text-paper/70 pointer-events-none`} style={d(1010)}>
           {t.hint}
         </p>
       )}

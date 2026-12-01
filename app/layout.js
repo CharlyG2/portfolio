@@ -3,6 +3,7 @@ import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
 import MotionProvider from "@/components/MotionProvider";
 import Analytics from "@/components/Analytics";
+import RecruiterChat from "@/components/RecruiterChat";
 
 // Sistema tipográfico de dos familias, como en un producto real:
 // Fraunces (serif variable con eje óptico) para títulos, cifras y la
@@ -53,6 +54,7 @@ export default function RootLayout({ children }) {
       <body className="font-sans antialiased">
         <CustomCursor />
         <MotionProvider>{children}</MotionProvider>
+        <RecruiterChat />
         <Analytics />
       </body>
     </html>
