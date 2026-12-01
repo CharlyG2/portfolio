@@ -79,3 +79,11 @@ components/
   - `GA4_SERVICE_ACCOUNT`: el JSON completo de la clave (variable de entorno en Vercel; nunca en el repo).
   - `GA4_PROPERTY_ID`: opcional, por defecto `566311923`.
   - Si la ruta responde `{"configured":false,"reason":"missing"|"invalid"}`, falta la variable o su contenido no es el JSON de la clave.
+
+## Asistente para reclutadores
+
+- **Chat** (`components/RecruiterChat.jsx`): burbuja "¿Eres reclutador?" en la portada y botón en todo el sitio. Eventos GA4: `chat_abrir` y `chat_pregunta`.
+- **`/api/chat`**: responde con Claude Haiku 5.5 usando solo el texto publicado de `/express` y los casos (`lib/chat-knowledge.js`).
+  - `ANTHROPIC_API_KEY`: variable de entorno en Vercel (nunca en el repo). Al agregarla o cambiarla hay que volver a publicar.
+  - `GET /api/chat` responde `{"configured":true|false}`. Sin llave, el chat muestra correo, WhatsApp y LinkedIn.
+  - El tope de gasto real es el límite mensual en la consola de Anthropic; la ruta además frena por IP (15 preguntas cada 10 min, 60 al día).
