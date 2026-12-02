@@ -410,10 +410,12 @@ export default function Museum() {
           selected ? "opacity-0 translate-y-4" : "opacity-100"
         }`}
       >
-        {/* en celular el degradé sube más y es más denso: el texto quedaba
-            encima del muro iluminado y el pedestal, con poco contraste */}
-        <div className="bg-[linear-gradient(to_top,#14110e_0%,#14110e_45%,rgba(20,17,14,0.88)_72%,transparent_100%)] md:bg-none md:bg-gradient-to-t md:from-[#14110e] md:via-[#14110e]/80 md:to-transparent pt-24 md:pt-32 pb-24 md:pb-28 px-5 md:px-12 [text-shadow:0_1px_10px_rgba(10,8,6,0.55)] md:[text-shadow:none]">
-          <p className={`${enterCls} font-sans tabular-nums text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#E08A74] md:[text-shadow:0_1px_3px_rgba(10,8,6,0.9),0_0_14px_rgba(10,8,6,0.8)]`} style={d(400)}>{t.kicker}</p>
+        {/* el degradé oscurece donde está el texto: en celular sube más y es
+            más denso; en escritorio se concentra en la esquina izquierda (donde
+            vive el título) y deja la sala del centro y la derecha a la vista.
+            Así el título pasa WCAG AA aunque detrás esté el muro iluminado. */}
+        <div className="bg-[linear-gradient(to_top,#14110e_0%,#14110e_45%,rgba(20,17,14,0.92)_74%,rgba(20,17,14,0.8)_86%,transparent_100%)] md:bg-[radial-gradient(ellipse_75%_100%_at_0%_100%,rgba(20,17,14,0.9)_0%,rgba(20,17,14,0.8)_60%,transparent_100%),linear-gradient(to_top,#14110e_0%,rgba(20,17,14,0.8)_40%,transparent_100%)] pt-24 md:pt-40 pb-24 md:pb-28 px-5 md:px-12 [text-shadow:0_1px_10px_rgba(10,8,6,0.55)]">
+          <p className={`${enterCls} font-sans tabular-nums text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#F6B4A0]`} style={d(400)}>{t.kicker}</p>
           <p className="font-serif text-paper leading-[0.95] mt-3 text-[38px] sm:text-5xl md:text-6xl xl:text-7xl">
             <span className={`${enterCls} block`} style={d(490)}>{t.heroTitle}</span>
             <span className={`${enterCls} block italic`} style={{ color: MINT, ...d(590) }}>{t.heroAccent}</span>
