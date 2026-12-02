@@ -64,7 +64,7 @@ export function metricParts(data, lang = "es") {
 }
 
 // tone "dark": vidrio oscuro del museo / portada de /express
-export default function SiteMetrics({ lang = "es", className = "" }) {
+export default function SiteMetrics({ lang = "es", className = "", plain = false }) {
   const t = COPY[lang];
   const data = useSiteMetrics();
   const parts = metricParts(data, lang);
@@ -73,7 +73,10 @@ export default function SiteMetrics({ lang = "es", className = "" }) {
   return (
     <Link
       href="/casos/este-portafolio#medicion"
-      className={`press group inline-flex max-w-full items-center gap-2.5 rounded-full border border-white/15 bg-[#14110e]/70 backdrop-blur-md pl-3 pr-3.5 py-1.5 min-h-[34px] text-[11px] md:text-xs text-paper/85 hover:border-white/40 hover:bg-[#14110e]/90 ${className}`}
+      className={`press group inline-flex max-w-full items-center gap-2.5 text-[11px] md:text-xs text-paper/85 ${
+        // plain: sin cápsula, como una línea de texto (portada del museo)
+        plain ? "min-h-[28px] hover:text-paper" : "rounded-full border border-white/15 bg-[#14110e]/70 backdrop-blur-md pl-3 pr-3.5 py-1.5 min-h-[34px] hover:border-white/40 hover:bg-[#14110e]/90"
+      } ${className}`}
     >
       <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
         <span className="absolute inset-0 rounded-full bg-[#5FE3D0] opacity-60 motion-safe:animate-ping" />
