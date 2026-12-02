@@ -3,9 +3,9 @@ import CaseLayout, { CaseHeader, CaseSection } from "@/components/CaseLayout";
 import Screenshot from "@/components/Screenshot";
 
 export const metadata = pageMetadata({
-  title: "Unificar dos seguros de viaje en una sola landing — Charly Gourves",
+  title: "Dos seguros de viaje en una sola landing — Charly Gourves",
   description:
-    "Dos seguros de viaje que competían entre sí, unificados en una landing con comparador: +16% de visitas y +2% de contratación.",
+    "Dos seguros de viaje que competían entre sí, unificados en una landing con comparador: +2% de contratación (relativo) y +16% de visitas.",
   path: "/casos/landing-viajes",
   image: "/images/museo/viaje-landing-unificada.jpg",
 });
@@ -15,12 +15,12 @@ export default function ViajesCase() {
     <CaseLayout slug="landing-viajes">
       <CaseHeader
         eyebrow="caso 02 · landing viajes"
-        title="Unificar dos seguros de viaje en una sola experiencia"
+        title="Dos seguros de viaje en una sola landing"
         tldr="BICE VIDA vendía Viajero Protegido (cobertura por viaje puntual) y Viajero Frecuente (cobertura anual) como productos separados. Rediseñé la landing para que el usuario compare ambos lado a lado desde una sola cotización, en vez de tener que saber de antemano qué producto buscar."
         stats={[
           { n: "2", l: "productos unificados en una sola landing" },
-          { n: "+16%", l: "de visitas a la landing" },
-          { n: "+2%", l: "en contratación (relativo, corto plazo)" },
+          { n: "+16%", l: "de visitas a la landing (jun.–ago.)" },
+          { n: "+2%", l: "en contratación (relativo, jun.–ago.)" },
         ]}
         meta="Rol: Product Designer · Equipo: desarrolladores, PO, agilistas y leads · Trabajo por sprints según el roadmap del PO"
       />
@@ -48,9 +48,7 @@ export default function ViajesCase() {
         <p>
           Antes de diseñar, hice un benchmark de la competencia: qué
           funcionalidades ofrecía cada seguro de viaje, cómo explicaba su
-          propósito y cómo guiaba a la persona hasta elegir un plan. Lo
-          complementé con research sobre cómo las personas entendían la
-          diferencia entre un seguro por viaje y uno anual.
+          propósito y cómo guiaba a la persona hasta elegir un plan. Lo complementé con evaluaciones de las alternativas antes de elegir una.
         </p>
         <p>
           Con eso descarté las alternativas que repetían patrones que ya
@@ -91,8 +89,7 @@ export default function ViajesCase() {
 
       <CaseSection tag="impacto" title="Más visitas, más contratación">
         <p>
-          Tras el lanzamiento de la landing unificada, las visitas subieron
-          16% y la tasa de contratación, 2% (relativo) en el corto plazo. El
+          Entre junio y fines de agosto, tras el lanzamiento, la tasa de contratación subió 2% (relativo) y las visitas a la landing, 16%. Las visitas también dependen de campañas; la contratación es la que mejor muestra el efecto del rediseño. El
           feedback cualitativo también fue positivo: los usuarios entendieron
           la comparación y eligieron entre los dos productos sin ayuda
           adicional.
