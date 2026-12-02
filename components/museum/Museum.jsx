@@ -68,8 +68,10 @@ function useIsMobile() {
 const MINT = "#5FE3D0";
 const GLASS = "bg-[#14110e]/70 backdrop-blur-md border-white/15 text-paper";
 
-function PillButton({ children, onClick, href, download, active, accent, label }) {
-  const cls = `press shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 md:px-4 py-2 min-h-[40px] text-xs md:text-sm font-medium border ${
+function PillButton({ children, onClick, href, download, active, accent, label, round }) {
+  const cls = `press shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1.5 rounded-full ${
+    round ? "w-10 h-10 md:w-11 md:h-11" : "px-3.5 md:px-4 py-2 min-h-[40px]"
+  } text-xs md:text-sm font-medium border ${
     accent
       ? "bg-[#5FE3D0] text-[#10201d] border-[#5FE3D0] hover:bg-[#8FE9DA] hover:border-[#8FE9DA]"
       : active
@@ -102,6 +104,38 @@ function PillButton({ children, onClick, href, download, active, accent, label }
     </button>
   );
 }
+
+// Ítems de la barra de arriba: todos viven dentro de una sola cápsula, sin
+// borde propio, para que se lean como un menú y no como seis botones sueltos.
+const NAV_ITEM =
+  "press shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1.5 min-h-[36px] text-paper/80 hover:text-paper hover:bg-white/10 transition-colors duration-base";
+
+function NavItem({ children, onClick, href, download, active, label, icon }) {
+  const cls = `${NAV_ITEM} ${icon ? "w-9 px-0" : ""} ${active ? "bg-white/15 text-paper" : ""}`;
+  const a11y = label ? { "aria-label": label, title: label } : {};
+  if (href?.startsWith("mailto:") || href?.endsWith(".pdf")) {
+    const ext = href.endsWith(".pdf") ? { target: "_blank", rel: "noopener noreferrer", download } : {};
+    return (
+      <a href={href} className={cls} {...ext} {...a11y}>
+        {children}
+      </a>
+    );
+  }
+  if (href) {
+    return (
+      <Link href={href} className={cls} {...a11y}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <button type="button" onClick={onClick} className={cls} aria-pressed={active} {...a11y}>
+      {children}
+    </button>
+  );
+}
+
+const Divider = () => <span className="w-px h-4 bg-white/15 mx-0.5 shrink-0" aria-hidden="true" />;
 
 // Ampolleta del interruptor: rellena y con brillo cuando la sala está prendida.
 function BulbIcon({ on }) {
@@ -253,13 +287,13 @@ export default function Museum() {
   const hovered = STATIONS.find((s) => s.id === hoveredId);
 
   const langToggle = (pillId) => (
-          <div className={`shrink-0 inline-flex rounded-full border ${GLASS} p-0.5 text-xs md:text-sm font-medium`} role="group" aria-label="Idioma">
+          <div className="shrink-0 inline-flex rounded-full" role="group" aria-label="Idioma">
             {["es", "en"].map((l) => (
               <button
                 key={l}
                 type="button"
                 onClick={() => setLang(l)}
-                className={`relative rounded-full px-2.5 md:px-3 py-1.5 min-h-[34px] uppercase transition-colors duration-base ${lang === l ? "text-ink" : "text-paper/70 hover:text-paper"}`}
+                className={`relative rounded-full px-2.5 md:px-3 py-1.5 min-h-[36px] uppercase transition-colors duration-base ${lang === l ? "text-ink" : "text-paper/70 hover:text-paper"}`}
                 aria-pressed={lang === l}
               >
                 {/* la pastilla clara se desliza entre ES y EN */}
@@ -277,15 +311,14 @@ export default function Museum() {
           </div>
   );
   const lightsBtn = (
-    <PillButton onClick={() => setLightsOn((v) => !v)} active={!lightsOn} label={lightsOn ? t.lightsOff : t.lightsOn}>
+    <NavItem icon onClick={() => setLightsOn((v) => !v)} active={!lightsOn} label={lightsOn ? t.lightsOff : t.lightsOn}>
       <BulbIcon on={lightsOn} />
-      <span className="hidden md:inline">{lightsOn ? t.lightsOff : t.lightsOn}</span>
-    </PillButton>
+    </NavItem>
   );
   const helpBtn = (
-    <PillButton onClick={() => setShowHelp((v) => !v)} active={showHelp} label={t.helpLabel}>
+    <NavItem icon onClick={() => setShowHelp((v) => !v)} active={showHelp} label={t.helpLabel}>
       ?
-    </PillButton>
+    </NavItem>
   );
 
   return (
@@ -323,52 +356,37 @@ export default function Museum() {
 
       <Loader text={t.loading} fastLabel={t.express} onDone={onLoaded} />
 
-      {/* Cabecera: marca a la izquierda, controles en una sola fila */}
-      <header className="absolute top-0 left-0 right-0 z-20 p-3 md:p-6 flex flex-col md:flex-row md:items-start md:justify-between gap-2 md:gap-4 pointer-events-none">
-        {/* en celular la ampolleta y la ayuda suben a la fila de la marca: abajo
-            no cabían y quedaban escondidas fuera de la pantalla */}
-        <div className="flex items-center justify-between gap-1.5 md:contents">
-        <div className={`${enterCls} pointer-events-auto self-start flex items-center gap-2 md:gap-2.5 whitespace-nowrap rounded-full border ${GLASS} pl-3 pr-3.5 md:pr-4 py-2 min-h-[40px]`} style={d(250)}>
-          <span className="w-2 h-2 rounded-full" style={{ background: MINT, boxShadow: `0 0 10px ${MINT}` }} aria-hidden="true" />
-          <span className="font-serif text-sm md:text-base leading-none">Charly Gourves</span>
-          {/* el cargo se muestra recién al visitar una obra: en la portada ya
-              está en grande y se leía tres veces */}
-          <span className={`${selected ? "hidden sm:inline" : "hidden"} font-sans tabular-nums text-[10px] md:text-[11px] uppercase tracking-[0.16em] text-[#8FE9DA] leading-none`}>
-            {PROFILE.role[lang]}
-          </span>
-        </div>
-        <div className={`${enterCls} pointer-events-auto flex gap-1.5 md:hidden`} style={d(300)}>
-          {langToggle("lang-pill-m")}
-          {lightsBtn}
-          {helpBtn}
-        </div>
-        </div>
+      {/* Cabecera: una sola cápsula a la derecha. La marca se sacó: el nombre
+          ya está en grande en el muro del museo y en la pestaña. */}
+      <header className="absolute top-0 left-0 right-0 z-20 p-3 md:p-6 flex flex-col items-end gap-2 pointer-events-none">
         <nav
-          className={`${enterCls} pointer-events-auto flex flex-nowrap md:flex-wrap md:justify-end gap-2 overflow-x-auto -mx-3 px-3 md:mx-0 md:px-0 pb-1 md:pb-0 [scrollbar-width:none]`}
-          style={d(370)}
+          className={`${enterCls} pointer-events-auto flex items-center gap-0.5 rounded-full border ${GLASS} p-1 text-xs md:text-sm font-medium`}
+          style={d(300)}
           aria-label="Controles del museo"
         >
-          <span className="hidden md:contents">{langToggle("lang-pill")}</span>
           {selected && (
-            <span className="shrink-0 hidden md:inline-flex animate-pop-in">
-              <PillButton onClick={() => setSelected(null)}>
-                {t.overview}
-              </PillButton>
+            <span className="hidden md:contents">
+              <NavItem onClick={() => setSelected(null)}>
+                <span aria-hidden="true">←</span> {t.overview}
+              </NavItem>
+              <Divider />
             </span>
           )}
-          <PillButton href="/express">
-            {t.express}
-          </PillButton>
-          <PillButton href={CV_HREF} download>
-            ↓ {t.cv}
-          </PillButton>
-          <PillButton href={`mailto:${PROFILE.email}`} accent>
-            {t.contact}
-          </PillButton>
-          <span className="hidden md:contents">
-            {lightsBtn}
-            {helpBtn}
+          {langToggle("lang-pill")}
+          <Divider />
+          {/* en celular, con una obra abierta, el contacto ocupa este lugar */}
+          <span className={selected ? "hidden md:contents" : "contents"}>
+            <NavItem href="/express">{t.express}</NavItem>
           </span>
+          <NavItem href={CV_HREF} download>
+            <span aria-hidden="true">↓</span> {t.cv}
+          </NavItem>
+          {/* con la portada visible el contacto ya está abajo; al visitar
+              una obra la portada se esconde y el contacto sube acá */}
+          {selected && <NavItem href={`mailto:${PROFILE.email}`}>{t.contact}</NavItem>}
+          <Divider />
+          {lightsBtn}
+          {helpBtn}
         </nav>
         <AnimatePresence>
           {showHelp && (
@@ -378,7 +396,7 @@ export default function Museum() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -4, scale: 0.98, transition: { duration: DUR.fast } }}
               transition={{ duration: DUR.base, ease: EASE }}
-              className="pointer-events-auto max-w-sm origin-top-right rounded-xl bg-[#14110e]/90 backdrop-blur-md border border-white/15 text-paper text-sm leading-relaxed px-4 py-3 shadow-lg md:absolute md:right-6 md:top-20"
+              className="pointer-events-auto max-w-sm origin-top-right rounded-xl bg-[#14110e]/90 backdrop-blur-md border border-white/15 text-paper text-sm leading-relaxed px-4 py-3 shadow-lg md:absolute md:right-6 md:top-[76px]"
             >
               {t.help}
             </motion.p>
@@ -392,14 +410,12 @@ export default function Museum() {
           selected ? "opacity-0 translate-y-4" : "opacity-100"
         }`}
       >
-        {/* en celular el degradé sube más y es más denso: el texto quedaba
-            encima del muro iluminado y el pedestal, con poco contraste */}
-        <div className="bg-[linear-gradient(to_top,#14110e_0%,#14110e_45%,rgba(20,17,14,0.88)_72%,transparent_100%)] md:bg-none md:bg-gradient-to-t md:from-[#14110e] md:via-[#14110e]/80 md:to-transparent pt-24 md:pt-32 pb-24 md:pb-28 px-5 md:px-12 [text-shadow:0_1px_10px_rgba(10,8,6,0.55)] md:[text-shadow:none]">
-          {/* sello de medición: el portafolio también se mide (GA4) */}
-          <div className={`${enterCls} pointer-events-auto mb-4 md:mb-5`} style={d(330)}>
-            <SiteMetrics lang={lang} />
-          </div>
-          <p className={`${enterCls} font-sans tabular-nums text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#E08A74]`} style={d(400)}>{t.kicker}</p>
+        {/* el degradé oscurece donde está el texto: en celular sube más y es
+            más denso; en escritorio se concentra en la esquina izquierda (donde
+            vive el título) y deja la sala del centro y la derecha a la vista.
+            Así el título pasa WCAG AA aunque detrás esté el muro iluminado. */}
+        <div className="bg-[linear-gradient(to_top,#14110e_0%,#14110e_45%,rgba(20,17,14,0.92)_74%,rgba(20,17,14,0.8)_86%,transparent_100%)] md:bg-[radial-gradient(ellipse_75%_100%_at_0%_100%,rgba(20,17,14,0.9)_0%,rgba(20,17,14,0.8)_60%,transparent_100%),linear-gradient(to_top,#14110e_0%,rgba(20,17,14,0.8)_40%,transparent_100%)] pt-24 md:pt-40 pb-24 md:pb-28 px-5 md:px-12 [text-shadow:0_1px_10px_rgba(10,8,6,0.55)]">
+          <p className={`${enterCls} font-sans tabular-nums text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#F6B4A0]`} style={d(400)}>{t.kicker}</p>
           <p className="font-serif text-paper leading-[0.95] mt-3 text-[38px] sm:text-5xl md:text-6xl xl:text-7xl">
             <span className={`${enterCls} block`} style={d(490)}>{t.heroTitle}</span>
             <span className={`${enterCls} block italic`} style={{ color: MINT, ...d(590) }}>{t.heroAccent}</span>
@@ -410,7 +426,7 @@ export default function Museum() {
             {PROFILE.availability[lang]} · {PROFILE.location[lang]}
           </p>
           {/* contacto a la vista: correo, teléfono y LinkedIn sin tener que buscarlos */}
-          <ul className={`${enterCls} pointer-events-auto mt-4 flex flex-wrap gap-2`} style={d(840)} aria-label={t.contact}>
+          <ul className={`${enterCls} pointer-events-auto mt-3 md:mt-4 flex flex-wrap gap-x-5 gap-y-0`} style={d(840)} aria-label={t.contact}>
             {[
               { href: `mailto:${PROFILE.email}`, text: PROFILE.email, icon: <MailIcon /> },
               { href: PROFILE.whatsapp, text: PROFILE.phone, icon: <PhoneIcon />, ext: true },
@@ -420,14 +436,18 @@ export default function Museum() {
                 <a
                   href={c.href}
                   {...(c.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className={`press inline-flex items-center gap-2 rounded-full border ${GLASS} px-3.5 py-2 min-h-[38px] text-xs md:text-sm hover:bg-[#14110e]/90 hover:border-white/40`}
+                  className="group inline-flex items-center gap-2 min-h-[40px] text-[13px] md:text-sm text-paper/90 hover:text-paper"
                 >
                   <span className="text-[#8FE9DA]">{c.icon}</span>
-                  {c.text}
+                  <span className="underline decoration-white/25 underline-offset-4 group-hover:decoration-[#8FE9DA] transition-colors duration-base">{c.text}</span>
                 </a>
               </li>
             ))}
           </ul>
+          {/* sello de medición (GA4), al pie: sobre el degradé oscuro se lee bien y no compite con el título */}
+          <div className={`${enterCls} pointer-events-auto mt-2 md:mt-3`} style={d(330)}>
+            <SiteMetrics lang={lang} plain />
+          </div>
         </div>
       </div>
 
@@ -540,9 +560,8 @@ export default function Museum() {
         }`}
       >
         <div className={`${enterCls} flex items-center gap-2`} style={d(890)}>
-        <PillButton onClick={() => go(-1)} label={t.prev}>
+        <PillButton round onClick={() => go(-1)} label={t.prev}>
           <span aria-hidden="true">←</span>
-          <span className="hidden md:inline">{t.prev}</span>
         </PillButton>
         {!station && (
           <span className="inline-flex animate-pop-in">
@@ -557,18 +576,12 @@ export default function Museum() {
             &nbsp;/ {STATIONS.length}
           </span>
         )}
-        <PillButton onClick={() => go(1)} label={t.next}>
-          <span className="hidden md:inline">{t.next}</span>
+        <PillButton round onClick={() => go(1)} label={t.next}>
           <span aria-hidden="true">→</span>
         </PillButton>
         </div>
       </div>
 
-      {!selected && (
-        <p className={`${enterCls} hidden lg:block absolute right-[104px] bottom-10 z-10 max-w-[240px] text-right font-sans tabular-nums text-[11px] leading-relaxed text-paper/70 pointer-events-none`} style={d(1010)}>
-          {t.hint}
-        </p>
-      )}
     </div>
   );
 }

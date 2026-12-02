@@ -462,25 +462,19 @@ export default function RecruiterChat() {
   // en el museo, en celular, el botón va sobre la fila del recorrido
   const pos = isHome ? "right-3 bottom-[76px] md:right-6 md:bottom-8" : "right-4 bottom-4 md:right-6 md:bottom-6";
 
-  return (
-    <>
-      {/* Botón + invitación */}
-      <div
-        className={`fixed z-40 ${pos} flex flex-col items-end gap-3 transition-[opacity,transform] duration-base ${
-          ready && !open && !hideLauncher ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
-        }`}
-        aria-hidden={!ready || open || hideLauncher}
-        {...(!ready || open || hideLauncher ? { inert: "" } : {})}
-      >
+  // En el museo, en celular, la invitación aparece arriba, sobre la sala:
+  // abajo tapaba el correo y el teléfono de la portada.
+  const inviteTop = isHome && !isDesktop;
+  const inviteNode = (
         <AnimatePresence>
           {invite && !open && !hideLauncher && (
             <motion.div
               key="invite"
-              initial={{ opacity: 0, y: 10, scale: 0.96 }}
+              initial={{ opacity: 0, y: inviteTop ? -10 : 10, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 6, scale: 0.97, transition: { duration: DUR.fast } }}
+              exit={{ opacity: 0, y: inviteTop ? -6 : 6, scale: 0.97, transition: { duration: DUR.fast } }}
               transition={{ duration: DUR.base, ease: EASE }}
-              className="relative origin-bottom-right w-[min(272px,calc(100vw-24px))] md:w-[304px] rounded-2xl bg-[#FBF8F2] text-ink border border-ink/10 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.55)]"
+              className={`relative ${inviteTop ? "origin-top-right" : "origin-bottom-right"} w-[min(272px,calc(100vw-24px))] md:w-[304px] rounded-2xl bg-[#FBF8F2] text-ink border border-ink/10 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.55)]`}
             >
               <button
                 type="button"
@@ -500,18 +494,34 @@ export default function RecruiterChat() {
                 type="button"
                 onClick={markSeen}
                 aria-label={t.dismiss}
-                className="absolute top-1.5 right-1.5 w-8 h-8 inline-flex items-center justify-center rounded-full text-ink/50 hover:text-ink hover:bg-ink/5 text-lg leading-none"
+                className="absolute top-1.5 right-1.5 w-8 h-8 inline-flex items-center justify-center rounded-full text-ink/70 hover:text-ink hover:bg-ink/5 text-lg leading-none"
               >
                 ×
               </button>
-              {/* colita que apunta al botón */}
-              <span
+              {/* colita que apunta al botón (arriba no hay botón al que apuntar) */}
+              {!inviteTop && <span
                 aria-hidden="true"
                 className="absolute -bottom-[7px] right-[17px] md:right-[22px] w-3.5 h-3.5 rotate-45 bg-[#FBF8F2] border-r border-b border-ink/10"
-              />
+              />}
             </motion.div>
           )}
         </AnimatePresence>
+  );
+
+  return (
+    <>
+      {inviteTop && (
+        <div className="fixed z-40 right-3 top-[64px] flex flex-col items-end">{inviteNode}</div>
+      )}
+      {/* Botón + invitación */}
+      <div
+        className={`fixed z-40 ${pos} flex flex-col items-end gap-3 transition-[opacity,transform] duration-base ${
+          ready && !open && !hideLauncher ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
+        }`}
+        aria-hidden={!ready || open || hideLauncher}
+        {...(!ready || open || hideLauncher ? { inert: "" } : {})}
+      >
+        {!inviteTop && inviteNode}
         <div className="group/launch relative flex items-center">
         {/* al pasar el mouse: qué hace el botón (solo si no está la invitación) */}
         {!invite && (
