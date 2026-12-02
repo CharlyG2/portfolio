@@ -12,11 +12,14 @@ import { DUR, EASE } from "@/lib/motion";
 
 const MINT = "#5FE3D0";
 const SEEN_KEY = "chat-invite-visto";
+// Invitación grande al entrar a la portada: apagada a pedido de Charles
+// (dic. 2026). Queda solo la burbuja; cambia a true para volver a mostrarla.
+const SHOW_INVITE = false;
 
 const COPY = {
   es: {
-    inviteTitle: "¿Eres reclutador?",
-    inviteText: "Pregúntame por Charly: experiencia, casos y disponibilidad.",
+    inviteTitle: "¿Buscas a alguien para tu equipo?",
+    inviteText: "Pregúntame por la experiencia, los casos o la disponibilidad de Charly.",
     inviteCta: "Preguntar",
     hover: "Pregúntale a la IA por Charly",
     dismiss: "Cerrar invitación",
@@ -25,7 +28,7 @@ const COPY = {
     title: "Asistente de Charly",
     subtitle: "Con IA · basado en este portafolio",
     hello:
-      "Hola. Soy el asistente con IA del portafolio de Charly. Pregúntame por su experiencia, sus casos o su disponibilidad, y te respondo con lo que está en el sitio.",
+      "Hola, soy el asistente del portafolio de Charly. Respondo con lo que está en este sitio: experiencia, casos y disponibilidad. Para algo puntual, escríbele directo.",
     suggestions: [
       "¿Qué experiencia tiene?",
       "¿Está disponible?",
@@ -335,7 +338,7 @@ export default function RecruiterChat() {
       } catch {}
       // la invitación es para quien llega a la portada; en los casos solo
       // queda el botón, para no tapar el contenido que están leyendo
-      if (!seen && isHome) {
+      if (SHOW_INVITE && !seen && isHome) {
         const at = 2600;
         timers.push(setTimeout(() => setInvite(true), at));
         // en celular la invitación tapa parte de la portada: se va sola

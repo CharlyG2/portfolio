@@ -5,11 +5,6 @@ import MotionProvider from "@/components/MotionProvider";
 import Analytics from "@/components/Analytics";
 import RecruiterChat from "@/components/RecruiterChat";
 
-// Asistente para reclutadores: oculto por ahora. Para volver a mostrarlo,
-// agrega NEXT_PUBLIC_RECRUITER_CHAT=on en las variables de Vercel y
-// vuelve a publicar (no hay que tocar código).
-const SHOW_RECRUITER_CHAT = process.env.NEXT_PUBLIC_RECRUITER_CHAT === "on";
-
 // Sistema tipográfico de dos familias, como en un producto real:
 // Fraunces (serif variable con eje óptico) para títulos, cifras y la
 // identidad del museo; Inter para todo lo demás (cuerpo, interfaz,
@@ -59,7 +54,7 @@ export default function RootLayout({ children }) {
       <body className="font-sans antialiased">
         <CustomCursor />
         <MotionProvider>{children}</MotionProvider>
-        {SHOW_RECRUITER_CHAT && <RecruiterChat />}
+        <RecruiterChat />
         <Analytics />
       </body>
     </html>
