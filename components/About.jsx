@@ -20,26 +20,25 @@ export default function About() {
         <Reveal delay={0.1}>
           <p className="eyebrow text-rust mb-4">sobre mí</p>
           <h2 className="font-serif font-medium text-2xl md:text-4xl text-ink leading-snug mb-8">
-            De la gráfica al producto.
+            No siempre quise ser Product Designer.
           </h2>
           <div className="space-y-5 text-base md:text-lg text-muted leading-relaxed">
             <p>
-              Empecé en diseño gráfico y después pasé por experiencia de
-              cliente. Del gráfico me quedó el ojo para el detalle; de CX,
-              entender que una pantalla es solo una parte del servicio. Hoy
-              diseño productos y los sistemas que los sostienen.
+              Empecé en diseño gráfico. El ojo para el detalle visual sigue
+              ahí, solo que ahora lo aplico a productos y sistemas completos,
+              no a piezas sueltas.
             </p>
             <p>
-              Me interesa el cruce entre negocio y experiencia: entender por
-              qué una empresa toma una decisión y convertirla en algo que la
-              gente use sin trabarse. Donde más rindo es en los Design
-              Systems, porque ahí el criterio de una persona se vuelve algo
+              Me interesa el cruce entre negocio y experiencia: entender
+              por qué una empresa toma una decisión y traducirla en algo que
+              la gente use sin fricción. Donde más cómodo me siento es en los
+              Design Systems: ahí el criterio individual se convierte en algo
               que todo un equipo puede sostener.
             </p>
             <p>
               Trabajo mejor cuando hablo tanto con quien define el negocio
-              como con quien escribe el código. Las mejores decisiones de
-              diseño que he tomado salieron de esa conversación.
+              como con quien escribe el código. El diseño que importa vive en
+              esa conversación, no en una pantalla aislada.
             </p>
           </div>
         </Reveal>

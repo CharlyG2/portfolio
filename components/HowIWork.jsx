@@ -8,7 +8,7 @@ import Reveal, { RevealGroup } from "./Reveal";
 const stages = [
   {
     title: "Discovery e investigación",
-    text: "Entrevistas moderadas, encuestas y sesiones con stakeholders para entender el problema de negocio y lo que le duele a la gente antes de diseñar.",
+    text: "Entrevistas moderadas, encuestas y sesiones con stakeholders para entender el problema de negocio y los dolores de las personas antes de diseñar.",
     tools: ["Entrevistas", "Encuestas", "Workshops"],
   },
   {
@@ -23,7 +23,7 @@ const stages = [
   },
   {
     title: "Validación",
-    text: "Tests de usabilidad y de prototipos. Uso usuarios sintéticos con IA como primer filtro, para llegar a las personas reales con mejores preguntas.",
+    text: "Tests de usabilidad y de prototipos, más usuarios sintéticos con IA para descartar ideas débiles antes de pasar a desarrollo.",
     tools: ["Maze", "Lyssna", "Test moderado", "Usuarios sintéticos"],
   },
   {

@@ -9,6 +9,7 @@ import { CameraControls, useProgress } from "@react-three/drei";
 import Scene from "./Scene";
 import { OVERVIEW, OVERVIEW_MOBILE, STATIONS, UI } from "@/lib/museum";
 import { PROFILE } from "@/lib/profile";
+import SiteMetrics from "@/components/SiteMetrics";
 import { track } from "@/lib/track";
 
 const CV_HREF = "/files/charly-gourves-cv-diseno.pdf";
@@ -419,10 +420,7 @@ export default function Museum() {
             <span className={`${enterCls} block`} style={d(490)}>{t.heroTitle}</span>
             <span className={`${enterCls} block italic`} style={{ color: MINT, ...d(590) }}>{t.heroAccent}</span>
           </p>
-          <p className={`${enterCls} mt-4 md:mt-5 max-w-xl text-sm md:text-base text-paper/75 leading-relaxed`} style={d(710)}>
-            {t.heroSub}
-            {t.heroWalk && <span className="block mt-2">{t.heroWalk}</span>}
-          </p>
+          <p className={`${enterCls} mt-4 md:mt-5 max-w-xl text-sm md:text-base text-paper/75 leading-relaxed`} style={d(710)}>{t.heroSub}</p>
           <p className={`${enterCls} mt-3 inline-flex items-center gap-2 text-xs md:text-sm text-paper/80`} style={d(790)}>
             <span className="w-1.5 h-1.5 rounded-full" style={{ background: MINT }} aria-hidden="true" />
             {PROFILE.availability[lang]} · {PROFILE.location[lang]}
@@ -446,6 +444,10 @@ export default function Museum() {
               </li>
             ))}
           </ul>
+          {/* sello de medición (GA4), al pie: sobre el degradé oscuro se lee bien y no compite con el título */}
+          <div className={`${enterCls} pointer-events-auto mt-2 md:mt-3`} style={d(330)}>
+            <SiteMetrics lang={lang} plain />
+          </div>
         </div>
       </div>
 
@@ -527,9 +529,9 @@ export default function Museum() {
                 <div>
                   <dt className="font-sans tabular-nums text-[10px] uppercase tracking-[0.18em] text-muted">{shown[lang].story.resultLabel || t.result}</dt>
                   <dd className="mt-1.5 flex items-baseline gap-3">
-                    {(shown[lang].stat || shown.stat) && (
+                    {shown.stat && (
                       <span className="font-serif font-semibold text-5xl leading-none tracking-[-0.02em] shrink-0" style={{ color: shown.color }}>
-                        {shown[lang].stat || shown.stat}
+                        {shown.stat}
                       </span>
                     )}
                     <span className="text-[15px] leading-snug text-ink/85">{shown[lang].story.result}</span>

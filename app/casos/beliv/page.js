@@ -3,7 +3,7 @@ import CaseLayout, { CaseHeader, CaseSection } from "@/components/CaseLayout";
 import MobileGallery from "@/components/MobileGallery";
 
 export const metadata = pageMetadata({
-  title: "Beliv: una app de bienestar diseñada en 3 días — Charly Gourves",
+  title: "Beliv: una app completa en un sprint de 3 días — Charly Gourves",
   description:
     "Diseño de Beliv, app de bienestar de BICE VIDA, en un Design Sprint de 3 días donde lideré el diseño: 8+ pantallas, prueba con usuarios y paso a desarrollo.",
   path: "/casos/beliv",
@@ -26,13 +26,13 @@ export default function BelivCase() {
     <CaseLayout slug="beliv">
       <CaseHeader
         eyebrow="caso 04 · beliv"
-        title="Beliv: una app de bienestar diseñada en 3 días"
+        title="Beliv: de un sprint de 3 días a una app validada y desarrollada"
         tldr="BICE VIDA necesitaba una app de bienestar propia, rápido y con el menor costo posible. Lideré el equipo de diseño en un Design Sprint de 3 días: de la idea a las pantallas completas de onboarding, home, salud, social, gamificación y telesalud."
         stats={[
           { n: "3", l: "días de sprint" },
           { n: "8+", l: "pantallas de producto diseñadas" },
         ]}
-        meta="Rol: Design Lead del sprint, a cargo de 3 diseñadores · Equipo: desarrolladores, PO, agilistas y leads"
+        meta="Rol: Design Lead del sprint · Equipo: desarrolladores, PO, agilistas y leads"
       />
 
       <CaseSection tag="contexto" title="Bienestar, no solo seguros">

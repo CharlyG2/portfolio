@@ -76,7 +76,7 @@ export default function PidoHoraCase() {
       <CaseHeader
         eyebrow="proyecto personal · en progreso"
         title="PidoHora: pedir hora sin llamar ni esperar"
-        tldr="Mi proyecto personal: una app para reservar hora en barberías, peluquerías, estética, salud o mascotas, y una agenda para el negocio que atiende. La diseño y la construyo yo, con Claude como apoyo y un design system en Figma conectado al código por MCP. Todavía no está lanzada: hoy es un prototipo navegable con datos de ejemplo."
+        tldr="Mi proyecto personal: una app para reservar hora en barberías, peluquerías, estética, salud o mascotas, y una agenda para el negocio que atiende. La diseño y la construyo yo, con Claude como equipo y un design system en Figma conectado al código por MCP. Todavía no está lanzada: hoy es un prototipo navegable con datos de ejemplo."
         meta="Rol: producto, diseño y construcción con IA · Herramientas: Figma MCP, Claude Code, Expo, Supabase · Estado: prototipo, camino al MVP"
       />
 
