@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { EASE_EXPO, STAGGER } from "@/lib/motion";
-import SiteMetrics from "@/components/SiteMetrics";
 
 // Portada de la versión rápida. Usa las mismas fuentes que carga
 // next/font en el layout (variables --font-*), así no se descargan dos
@@ -35,14 +34,6 @@ export default function Hero() {
   return (
     <section className="relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-ink text-paper">
       <div className="flex flex-1 flex-col justify-center px-6 pb-16 pt-28 md:px-16 md:pb-20 md:pt-32">
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.05, ease: EASE_OUT }}
-          className="mb-6"
-        >
-          <SiteMetrics />
-        </motion.div>
         <motion.p
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}

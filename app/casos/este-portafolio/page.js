@@ -3,7 +3,7 @@ import CaseLayout, { CaseHeader, CaseSection } from "@/components/CaseLayout";
 import HowIBuiltThis from "@/components/HowIBuiltThis";
 
 export const metadata = pageMetadata({
-  title: "Este portafolio: proceso y sistema — Charly Gourves",
+  title: "Así construí este portafolio — Charly Gourves",
   description:
     "Cómo diseñé y construí este portafolio en forma de museo 3D: decisiones, sistema visual y lo que aprendí en el proceso.",
   path: "/casos/este-portafolio",
@@ -14,12 +14,12 @@ export default function PortfolioCase() {
     <CaseLayout slug="este-portafolio">
       <CaseHeader
         eyebrow="bonus · este portafolio"
-        title="Este mismo portafolio, como caso de estudio"
+        title="Así construí este portafolio"
         tldr="Dirigí cada decisión de diseño (paleta, tipografía, estructura, copy e interacciones) e iteré con Claude para implementar el código, con Cursor para probarlo en local y GitHub Desktop + Vercel para publicarlo."
         stats={[
           { n: "5", l: "secciones rediseñadas por feedback real" },
-          { n: "3", l: "herramientas en el flujo: Claude, Cursor, GitHub Desktop" },
-          { n: "2", l: "tipografías en todo el sitio, dentro de un sistema de diseño propio" },
+          { n: "8+", l: "versiones de la portada antes de llegar al museo" },
+          
         ]}
       />
 
@@ -99,12 +99,7 @@ export default function PortfolioCase() {
 
       <CaseSection tag="aprendizajes" title="Dirigir bien también es una habilidad de producto">
         <p>
-          Construir este sitio confirmó algo que ya sabía gracias a la
-          experiencia que he ido ganando durante años: la calidad de un producto no depende de quién
-          escribe cada línea de código, depende de quién toma las
-          decisiones correctas y sabe cuándo pedir un cambio. Ese fue mi
-          trabajo aquí y es, en el fondo, el mismo trabajo que hago todos
-          los días como Product Designer.
+          Construir este sitio me dejó algo claro: la calidad de un producto depende de quién toma las decisiones, no de quién escribe cada línea de código. Mi trabajo aquí fue decidir qué mostrar, qué cortar y cuándo pedir un cambio. Es el mismo trabajo que hago como Product Designer.
         </p>
       </CaseSection>
     </CaseLayout>

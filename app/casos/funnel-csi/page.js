@@ -4,7 +4,7 @@ import FunnelDiagram from "@/components/FunnelDiagram";
 import WireframeFlow from "@/components/WireframeFlow";
 
 export const metadata = pageMetadata({
-  title: "Reducir el funnel de contratación CSI — Charly Gourves",
+  title: "De 10 a 8 pasos en la contratación del seguro de salud — Charly Gourves",
   description:
     "De 10 a 8 pasos en el funnel de contratación de un seguro de salud: analítica, entrevistas y un generador propio de usuarios sintéticos hecho con Claude y Cursor. −12% de abandono.",
   path: "/casos/funnel-csi",
@@ -99,8 +99,8 @@ export default function FunnelCase() {
     <CaseLayout slug="funnel-csi">
       <CaseHeader
         eyebrow="caso 03 · funnel csi"
-        title="De 10 a 8 pasos: menos fricción, más contratación"
-        tldr="El flujo de contratación del Seguro Complementario de Salud (CSI) tenía 10 pasos. Con analítica de abandono, entrevistas a unas 15 personas, un generador propio de usuarios sintéticos (hecho con Claude y Cursor) para comparar variantes y dos leyes de UX como marco de decisión, lo reduje a 8: eliminé un paso, fusioné dos pantallas y reubiqué otra. Un mes después de implementado: −12% de abandono y +2% de contratación."
+        title="De 10 a 8 pasos en la contratación del seguro de salud"
+        tldr="El flujo de contratación del Seguro Complementario de Salud (CSI) tenía 10 pasos. Con analítica de abandono, entrevistas a unas 15 personas y un generador propio de usuarios sintéticos (hecho con Claude y Cursor) para comparar variantes, lo reduje a 8: eliminé un paso, fusioné dos pantallas y reubiqué otra. Un mes después de implementado: −12% de abandono y +2% de contratación."
         stats={[
           { n: "10 → 8", l: "pasos en el flujo de contratación" },
           { n: "~15", l: "personas entrevistadas" },
@@ -182,44 +182,19 @@ export default function FunnelCase() {
           las ideas débiles antes de diseñarlas en alta fidelidad.
         </p>
         <p>
-          Hoy lo complemento con entrevistas moderadas: los usuarios
-          sintéticos me ayudan a llegar con mejores preguntas, y las personas
-          reales confirman o corrigen lo que encontré.
+          Los usuarios sintéticos no reemplazan a las entrevistas: en este caso trabajaron juntos. Los sintéticos me ayudaron a llegar con mejores preguntas, y las personas reales confirmaron o corrigieron lo que encontré.
         </p>
       </CaseSection>
 
-      <CaseSection tag="decisión" title="Dos leyes de UX como marco, no como excusa">
+      <CaseSection tag="decisión" title="Pedir solo lo necesario para avanzar">
         <p>
-          En vez de rediseñar por intuición, usé dos principios como
-          criterio de priorización:
+          Usé un criterio simple para cada paso: ¿la persona lo necesita
+          para decidir si contrata? Si no, se elimina, se fusiona o se mueve
+          a después de elegir el plan, cuando ya está comprometida con la
+          compra.
         </p>
-        <div className="grid sm:grid-cols-2 gap-4 not-prose">
-          <div className="rounded-xl border border-line p-5">
-            <p className="font-sans tabular-nums text-xs text-signalInk mb-3">
-              Ley de Hick
-            </p>
-            <p className="text-sm text-muted">
-              Más opciones o pasos visibles a la vez aumentan el tiempo y el
-              esfuerzo de decisión. Cada paso que no aporta a la decisión de
-              contratar es candidato a eliminarse o moverse.
-            </p>
-          </div>
-          <div className="rounded-xl border border-line p-5">
-            <p className="font-sans tabular-nums text-xs text-signalInk mb-3">
-              Ley de Miller
-            </p>
-            <p className="text-sm text-muted">
-              Las personas retienen un número limitado de piezas de
-              información a la vez. Pantallas que pedían datos de contacto y
-              datos personales por separado, sin necesidad, se fusionaron en
-              una.
-            </p>
-          </div>
-        </div>
         <p>
-          Con ese criterio, se eliminó el paso de cuenta bancaria como
-          pantalla propia (se movió a un punto posterior, solo si era
-          necesario), se fusionaron las pantallas de contacto y datos
+          Con ese criterio, se sacó la cuenta bancaria del flujo (para contratar no hace falta: se pide en el primer reembolso, o la persona puede agregarla antes si quiere), se fusionaron las pantallas de contacto y datos
           personales, y se reubicó el ingreso de dirección más cerca del
           pago, donde el usuario ya está comprometido con la compra.
         </p>
@@ -257,8 +232,7 @@ export default function FunnelCase() {
         <p>
           Los usuarios sintéticos fueron un acelerador, no un oráculo: son
           muy buenos para encontrar fricción obvia y comparar variantes
-          rápido, y débiles para predecir emociones o confianza. Por eso hoy
-          los complemento con entrevistas moderadas a personas reales.
+          rápido, y débiles para predecir emociones o confianza. Por eso siempre los complemento con entrevistas a personas reales.
         </p>
       </CaseSection>
     </CaseLayout>

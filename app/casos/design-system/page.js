@@ -5,9 +5,9 @@ import Screenshot from "@/components/Screenshot";
 import SystemGraph from "@/components/SystemGraph";
 
 export const metadata = pageMetadata({
-  title: "El Design System de BICE VIDA — Charly Gourves",
+  title: "Un solo lenguaje para 10 equipos: el primer Design System de BICE VIDA — Charly Gourves",
   description:
-    "El primer Design System de BICE VIDA y Vida Security: tokens primitivos y semánticos, componentes documentados para personas y para IA (Figma MCP) y reglas de gobernanza. Hoy lo consumen 10 células de producto en app y web.",
+    "El primer Design System de BICE VIDA y Vida Security: tokens primitivos y semánticos, componentes documentados para personas y para IA (Figma MCP) y reglas de gobernanza. Al cierre de mi etapa, en octubre de 2026, lo usaban 10 células de producto en app y web.",
   path: "/casos/design-system",
 });
 
@@ -17,10 +17,10 @@ export default function DesignSystemCase() {
       <CaseHeader
         eyebrow="caso 01 · design system"
         title="Un solo lenguaje para 10 equipos: el primer Design System de BICE VIDA"
-        tldr="BICE VIDA nunca había tenido un lenguaje de diseño compartido entre equipos. Propuse la metodología (diseño atómico), definí las reglas de entrada y salida junto al equipo de desarrollo y lo construí desde la base: tokens de color, componentes primitivos y los componentes compuestos que se arman con ellos, en Figma y Storybook. Lo preparé para dos marcas (BICE VIDA y Vida Security) y para que lo pueda leer una IA, no solo una persona. Hoy lo consumen 10 células de producto, en app y web."
+        tldr="BICE VIDA nunca había tenido un lenguaje de diseño compartido entre equipos. Propuse la metodología (diseño atómico), definí las reglas de entrada y salida junto al equipo de desarrollo y lo construí desde la base: tokens de color, componentes primitivos y los componentes compuestos que se arman con ellos, en Figma y Storybook. Lo preparé para dos marcas (BICE VIDA y Vida Security) y para que lo pueda leer una IA, no solo una persona. Al cierre de mi etapa, en octubre de 2026, lo usaban las 10 células de producto, en app y web."
         stats={[
-          { n: "10", l: "células de producto consumen el sistema" },
-          { n: "~90%", l: "de lo que construyen se apoya en el DS" },
+          { n: "10", l: "células de producto usaban el sistema (oct. 2026)" },
+          { n: "~90%", l: "de los componentes que usaban las células eran del DS" },
           { n: "2", l: "canales, app y web, con el mismo lenguaje" },
         ]}
         meta="Rol: Product Designer, lideré el Design System hasta la llegada de un líder UI · Equipo: 10 células con desarrolladores, PO, agilistas y leads"
@@ -290,16 +290,14 @@ export default function DesignSystemCase() {
           </div>
         </div>
         <p>
-          Hoy las 10 células de producto trabajan con el sistema, y cerca
-          del 90% de lo que construyen se apoya en él. El efecto más
+          Al cierre de mi etapa (oct. 2026), las 10 células de producto trabajaban con el sistema, y cerca del 90% de los componentes que usaban venían del sistema. El efecto más
           concreto se vio en las historias de usuario: como los componentes
           ya estaban resueltos, el alcance de frontend de cada historia se
           redujo, y ese tiempo se liberó para tareas de backend.
         </p>
         <p>
           La brecha entre lo diseñado y lo que ya está en producción no es un
-          problema: es la señal de que el sistema sigue vivo. Se siguen
-          publicando componentes; no se hizo una vez y se abandonó.
+          problema: es la señal de que el sistema sigue vivo. Mientras estuve, se siguieron publicando componentes: no se hizo una vez y se abandonó.
         </p>
       </CaseSection>
 
