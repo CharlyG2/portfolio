@@ -15,25 +15,37 @@ const steps = [
     n: "01",
     color: RUST,
     title: "Entiendo antes de diseñar",
-    text: "Los datos me dicen dónde se rompe algo y las personas, por qué. En el funnel de salud, la analítica mostró el paso donde se caía la gente y las entrevistas explicaron la causa.",
+    text: "Antes de proponer soluciones, me aseguro de entender bien el problema junto al equipo. Hacer las preguntas correctas al inicio ahorra tiempo después.",
   },
   {
     n: "02",
     color: SAGE,
-    title: "Diseño con las restricciones del negocio",
-    text: "Negocio, tecnología y plazos entran desde el día uno. Beliv tuvo 3 días y el menor costo posible, y eso definió cómo lo diseñamos.",
+    title: "Busco la fricción",
+    text: "Me enfoco en los puntos donde la experiencia se complica para las personas, más allá de lo visual.",
   },
   {
     n: "03",
-    color: SAGE,
-    title: "Valido antes de defender",
-    text: "Pongo a prueba mis ideas antes de enamorarme de ellas: con usuarios sintéticos para descartar rápido y con personas reales para confirmar.",
+    color: RUST,
+    title: "Diseño con restricciones",
+    text: "Considero negocio, tecnología y plazos desde el inicio, para que el diseño sea viable.",
   },
   {
     n: "04",
+    color: SAGE,
+    title: "Valido antes de defender",
+    text: "Pongo a prueba mis ideas con datos y usuarios. Si la evidencia muestra otro camino, lo sigo.",
+  },
+  {
+    n: "05",
     color: RUST,
     title: "Diseño junto a desarrollo",
-    text: "Si no se puede construir ni mantener, no está terminado. En el Design System acordamos con desarrollo qué hace que un componente esté listo para producción.",
+    text: "Trabajo cerca del equipo técnico para que lo que diseño se pueda construir y mantener en el tiempo.",
+  },
+  {
+    n: "06",
+    color: SAGE,
+    title: "Nada es definitivo",
+    text: "Mido, aprendo y ajusto. El lanzamiento es el punto de partida, no la meta.",
   },
 ];
 
@@ -44,11 +56,11 @@ export default function HowIThink() {
         <Reveal>
           <p className="eyebrow text-rust mb-4">cómo pienso</p>
           <h2 className="font-serif font-medium text-2xl md:text-3xl text-ink max-w-lg mb-12">
-            Cuatro principios que guían mi trabajo.
+            Seis principios que guían mi trabajo.
           </h2>
         </Reveal>
 
-        <RevealGroup className="grid sm:grid-cols-2 gap-4">
+        <RevealGroup className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {steps.map((s) => (
             <Reveal key={s.n} className="h-full">
               <div

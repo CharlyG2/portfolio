@@ -20,9 +20,9 @@ const cases = [
     color: "signal",
     role: "Product Designer · BICE VIDA · Chile",
     industries: "Insurtech · Design Systems",
-    title: "Un solo lenguaje para 10 equipos: el primer Design System de BICE VIDA",
-    impactStat: "10", impactLabel: "células de producto lo usaban",
-    secondaryStat: "~90% de los componentes que usaban eran del DS",
+    title: "Un solo lenguaje para 10 equipos: el Design System de BICE VIDA",
+    impactStat: "10", impactLabel: "células de producto lo consumen",
+    secondaryStat: "~90% de lo que construyen se apoya en él",
     tags: ["Design System", "Liderazgo", "Listo para IA"],
     thumb: "/images/csi-landing.png",
     proof: "component-states",
@@ -32,9 +32,9 @@ const cases = [
     color: "mint",
     role: "Product Designer · BICE VIDA · Chile",
     industries: "Insurtech · Viajes",
-    title: "Dos seguros de viaje en una sola landing",
-    impactStat: "+2%", impactLabel: "contratación (relativo)",
-    secondaryStat: "+16% visitas",
+    title: "Unificar dos seguros de viaje en una landing",
+    impactStat: "+16%", impactLabel: "visitas",
+    secondaryStat: "+2% contratación",
     tags: ["Landing", "Research", "Conversión"],
     thumb: "/images/viaje-landing-unificada.png",
   },
@@ -55,7 +55,7 @@ const cases = [
     color: "rose",
     role: "Design Lead (sprint) · BICE VIDA · Chile",
     industries: "Bienestar · App móvil",
-    title: "Beliv: una app de bienestar diseñada en 3 días",
+    title: "Beliv: de un sprint de 3 días a una app desarrollada",
     impactStat: "3 días", impactLabel: "de sprint, luego probada con usuarios y llevada a desarrollo",
     tags: ["App móvil", "Design Sprint", "Liderazgo"],
     thumb: "/images/beliv-home.png",
@@ -65,7 +65,7 @@ const cases = [
     color: "signal",
     role: "Product Designer · BICE VIDA · Chile",
     industries: "Insurtech · IA conversacional",
-    title: "Un asistente con IA que ayuda a elegir seguro",
+    title: "Chatbot: un asistente que ayuda a elegir según el producto",
     impactStat: "1.058", impactLabel: "conversaciones en un mes",
     secondaryStat: "90% resueltas por el bot",
     tags: ["Chatbot", "IA", "Datos"],
@@ -87,7 +87,7 @@ const personalCase = {
 const bonusCase = {
   slug: "este-portafolio",
   color: "amber",
-  title: "Bonus: así construí este portafolio",
+  title: "Bonus: así se construyó este sitio",
   description: "Con Claude, Cursor y GitHub Desktop, sin escribir una línea de código desde cero.",
 };
 
@@ -156,7 +156,8 @@ export default function CaseIndex() {
         <Reveal>
           <p className="eyebrow text-rust mb-4">trabajo</p>
           <h2 className="font-serif font-medium text-2xl md:text-3xl text-ink max-w-xl">
-            Cinco proyectos en BICE VIDA y uno propio en curso. En cada uno, el problema de negocio, lo que hice y lo que cambió.
+            Cinco proyectos reales: el problema de negocio, lo que hice y
+            el resultado.
           </h2>
         </Reveal>
 

@@ -14,8 +14,8 @@ export default function Home() {
           en remoto desde otros países.
         </p>
         <ul>
-          <li><Link href="/casos/design-system">Design System de BICE VIDA: la base que usaban 10 células de producto</Link></li>
-          <li><Link href="/casos/landing-viajes">Landing de seguros de viaje: +2% de contratación</Link></li>
+          <li><Link href="/casos/design-system">Design System de BICE VIDA: la base que consumen 10 células de producto</Link></li>
+          <li><Link href="/casos/landing-viajes">Landing de seguros de viaje: +16% de visitas</Link></li>
           <li><Link href="/casos/funnel-csi">Funnel del seguro de salud: −12% de abandono, con variantes comparadas por usuarios sintéticos con IA</Link></li>
           <li><Link href="/casos/beliv">Beliv: app de bienestar en un Design Sprint de 3 días</Link></li>
           <li><Link href="/casos/chatbot">Chatbot con IA: 1.058 conversaciones en un mes, el 90% resueltas por el bot</Link></li>

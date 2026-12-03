@@ -3,7 +3,7 @@ import CaseLayout, { CaseHeader, CaseSection } from "@/components/CaseLayout";
 import Screenshot from "@/components/Screenshot";
 
 export const metadata = pageMetadata({
-  title: "Un asistente con IA que ayuda a elegir seguro — Charly Gourves",
+  title: "Chatbot: un asistente que ayuda a elegir mejor — Charly Gourves",
   description:
     "Diseño de un asistente virtual con IA para BICE VIDA: 1.058 conversaciones en un mes, el 90% resueltas por el bot y 20% menos llamadas al call center.",
   path: "/casos/chatbot",
@@ -21,14 +21,14 @@ export default function ChatbotCase() {
     <CaseLayout slug="chatbot">
       <CaseHeader
         eyebrow="caso 05 · chatbot"
-        title="Un asistente con IA que ayuda a elegir seguro"
-        tldr="Diseñé un asistente con IA que acompaña a la persona dentro de cada producto de BICE VIDA para que tome una mejor decisión. Mapeé con las ejecutivas del call center las preguntas reales y sus flujos, armé el mapa de rutas de la conversación y lo implementamos sobre Roma AI junto a desarrollo, negocio, marketing y analítica."
+        title="Chatbot: un asistente virtual que ayuda a decidir según el producto"
+        tldr="Diseñé e implementé un chatbot con IA que acompaña al usuario dentro de cada producto de BICE VIDA para que tome una mejor decisión. Lo alimentamos con la base de datos de los productos, los dolores de los usuarios y las preguntas frecuentes del call center."
         stats={[
           { n: "1.058", l: "conversaciones en un mes (sep. 2026)" },
           { n: "90%", l: "resueltas por el bot, sin derivar a un ejecutivo" },
-          { n: "−20%", l: "llamadas al call center (sep. 2026)" },
+          { n: "−20%", l: "llamadas al call center" },
         ]}
-        meta="Rol: Product Designer, diseño del asistente y trabajo con el equipo en su implementación · Plataforma: Roma AI · Producto: Seguro Complementario de Salud, BICE VIDA"
+        meta="Rol: Product Designer, diseño e implementación del asistente · Plataforma: Roma AI · Producto: Seguro Complementario de Salud, BICE VIDA"
       />
 
       <CaseSection tag="contexto" title="Las mismas dudas, una y otra vez">
@@ -133,7 +133,7 @@ export default function ChatbotCase() {
         />
         <div className="not-prose rounded-xl border border-line p-5 space-y-4">
           <p className="font-sans tabular-nums text-xs text-signalInk">
-            embudo de venta del seguro (todo el canal, no solo el chatbot) · septiembre 2026
+            embudo de ventas · septiembre 2026
           </p>
           {funnel.map((f) => (
             <div key={f.stage}>
@@ -153,7 +153,7 @@ export default function ChatbotCase() {
         <Screenshot
           src="/images/chatbot/chatbot-embudo.jpg"
           alt="Embudo de ventas y gráfico de conversaciones y mensajes por día"
-          caption="Conversaciones por día del chatbot y embudo de venta del seguro (todo el canal)"
+          caption="Embudo de ventas y conversaciones por día"
           width={1600}
           height={913}
         />
@@ -161,7 +161,10 @@ export default function ChatbotCase() {
 
       <CaseSection tag="impacto" title="Menos llamadas, menos preguntas repetidas">
         <p>
-          En septiembre de 2026, su primer mes, 23.580 personas abrieron el chat y 1.058 iniciaron una conversación. Ese mes, las llamadas al call center bajaron 20% y las preguntas repetitivas, 66%. Al cierre de mi etapa estaba en 2 productos, con el plan de llevarlo a toda la línea de BICE VIDA y Vida Security.
+          En su primer mes, cerca de 23.580 personas abrieron el chat. Además
+          de bajar 20% las llamadas al call center, las preguntas repetitivas
+          cayeron 66%. Hoy el asistente está en 2 productos y se escalará a toda
+          la línea de BICE VIDA y Vida Security.
         </p>
       </CaseSection>
 

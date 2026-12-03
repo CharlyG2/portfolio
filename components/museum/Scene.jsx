@@ -1309,7 +1309,7 @@ export default function Scene({ lang, hoveredId, selectedId, setHoveredId, onSel
   const plaque = (id, extra) => ({
     number: `N.º ${String(STATIONS.findIndex((x) => x.id === id) + 1).padStart(2, "0")}`,
     title: texts[id].title,
-    stat: texts[id].stat || st[id].stat,
+    stat: st[id].stat,
     statLabel: texts[id].statLabel,
     color: st[id].color,
     lang,

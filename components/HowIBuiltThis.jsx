@@ -20,8 +20,8 @@ const steps = [
     color: "text-amberInk",
     bg: "bg-amber/5",
     border: "border-amber/20",
-    title: "Mostré pantallas reales, y aviso cuando no lo son",
-    text: "Uso capturas de mis proyectos sin retoques. Cuando no puedo mostrar una pantalla real, como en el funnel de salud, la reconstruyo y la marco como ilustrativa.",
+    title: "Usé capturas reales, no mockups",
+    text: "Muestro las pantallas reales de mis proyectos, sin retoques ni contenido inventado.",
   },
   {
     n: "04",

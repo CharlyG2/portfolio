@@ -70,7 +70,7 @@ export default function Trajectory() {
           </p>
           <p className="text-sm md:text-base text-rust mt-4 leading-relaxed max-w-xl font-serif font-medium">
             Cada rol sumó una pieza: lo visual, la interfaz, la
-            investigación y, hoy, sistemas completos preparados para trabajar con IA.
+            investigación y, hoy, sistemas completos diseñados con IA.
           </p>
         </Reveal>
 
