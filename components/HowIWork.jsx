@@ -8,8 +8,8 @@ import Reveal, { RevealGroup } from "./Reveal";
 const stages = [
   {
     title: "Discovery e investigación",
-    text: "Entrevistas moderadas, encuestas y sesiones con stakeholders para entender el problema de negocio y los dolores de las personas antes de diseñar.",
-    tools: ["Entrevistas", "Encuestas", "Workshops"],
+    text: "Entrevistas moderadas, encuestas, benchmark y sesiones con stakeholders para entender el problema de negocio y los dolores de las personas antes de diseñar. Uso card sorting para ordenar flujos de navegación y formulo hipótesis basadas en hallazgos.",
+    tools: ["Entrevistas", "Encuestas", "Benchmark", "Card sorting", "Workshops"],
   },
   {
     title: "Datos cualitativos y cuantitativos",
@@ -23,8 +23,8 @@ const stages = [
   },
   {
     title: "Validación",
-    text: "Tests de usabilidad y de prototipos, más usuarios sintéticos con IA para descartar ideas débiles antes de pasar a desarrollo.",
-    tools: ["Maze", "Lyssna", "Test moderado", "Usuarios sintéticos"],
+    text: "Tests de usabilidad, A/B testing y pruebas de prototipos, más usuarios sintéticos con IA para descartar ideas débiles antes de pasar a desarrollo.",
+    tools: ["Maze", "Lyssna", "Test moderado", "A/B testing", "Usuarios sintéticos"],
   },
   {
     title: "Colaboración e implementación",

@@ -62,6 +62,23 @@ export default function ChatbotCase() {
         </p>
       </CaseSection>
 
+      <CaseSection tag="research" title="De dónde salió lo que el asistente sabe">
+        <p>
+          Antes de escribir una sola respuesta, levanté junto a las ejecutivas del
+          call center las preguntas que de verdad llegaban, producto por producto, y
+          las crucé con los dolores de los usuarios. También probamos la plataforma
+          (Roma AI) antes de contratarla.
+        </p>
+        <p>
+          Los hallazgos fueron claros: muchas dudas eran siempre las mismas, las
+          preguntas frecuentes y los foros ya existían pero no las resolvían, y
+          quien no encontraba respuesta en la landing se iba. La hipótesis: si la
+          persona resuelve su duda en la misma página, sin llamar ni recorrer la
+          web, bajan las llamadas repetidas y más gente sigue hacia la
+          contratación.
+        </p>
+      </CaseSection>
+
       <CaseSection tag="proceso" title="Del call center al mapa de caminos">
         <p>
           El asistente responde bien porque antes entendimos qué le iban a
@@ -80,8 +97,8 @@ export default function ChatbotCase() {
           ))}
         </ol>
         <p>
-          Lo trabajé en conjunto con desarrollo, negocio, marketing y
-          analítica.
+          Lo construí con un equipo multidisciplinario: desarrollo, negocio,
+          marketing y analítica.
         </p>
       </CaseSection>
 
@@ -165,6 +182,10 @@ export default function ChatbotCase() {
           de bajar 20% las llamadas al call center, las preguntas repetitivas
           cayeron 66%. Hoy el asistente está en 2 productos y se escalará a toda
           la línea de BICE VIDA y Vida Security.
+        </p>
+        <p>
+          La hipótesis se cumplió. El problema de usabilidad que se redujo fue tener
+          que salir de la página, o llamar, para resolver una duda.
         </p>
       </CaseSection>
 

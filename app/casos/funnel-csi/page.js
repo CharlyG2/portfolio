@@ -164,6 +164,20 @@ export default function FunnelCase() {
         </p>
       </CaseSection>
 
+      <CaseSection tag="hallazgos" title="De los hallazgos a la hipótesis">
+        <p>
+          La analítica mostró dónde se rompía el flujo: casi nadie pasaba del paso
+          4, porque se pedía demasiada información antes de que la persona viera los
+          planes. Las ~15 entrevistas explicaron por qué: nos dijeron cuánta
+          confianza les daba cada paso y cuáles sentían necesarios.
+        </p>
+        <p>
+          La hipótesis fue directa: si pedimos menos datos antes de mostrar los
+          planes, y dejamos los datos que no siempre hacen falta para más adelante,
+          menos personas abandonarán antes del paso 4.
+        </p>
+      </CaseSection>
+
       <CaseSection tag="ia · usuarios sintéticos" title="Un generador de usuarios sintéticos creado por mí">
         <p>
           Entrevistar toma tiempo, y conseguir personas que no conozcan el
@@ -244,6 +258,12 @@ export default function FunnelCase() {
           12% y la tasa de contratación subió 2% (relativo) en el primer mes
           tras el lanzamiento. Lo medimos comparando el mismo período del
           embudo antes y después del cambio.
+        </p>
+        <p>
+          La hipótesis se confirmó. Se redujeron tres problemas de usabilidad:
+          pantallas que pedían datos parecidos por separado, una cuenta bancaria
+          pedida como paso propio aunque no siempre hacía falta, y demasiada carga al
+          inicio del flujo.
         </p>
       </CaseSection>
 

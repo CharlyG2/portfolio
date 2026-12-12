@@ -76,7 +76,7 @@ export default function PidoHoraCase() {
       <CaseHeader
         eyebrow="proyecto personal · en progreso"
         title="PidoHora: pedir hora sin llamar ni esperar"
-        tldr="Mi proyecto personal: una app para reservar hora en barberías, peluquerías, estética, salud o mascotas, y una agenda para el negocio que atiende. La diseño y la construyo yo, con Claude como equipo y un design system en Figma conectado al código por MCP. Todavía no está lanzada: hoy es un prototipo navegable con datos de ejemplo."
+        tldr="Mi proyecto personal: un SaaS B2B de reservas. El cliente que paga es el negocio (barberías, peluquerías, estética, salud o mascotas), que gestiona su agenda, y sus clientes reservan hora sin llamar ni esperar. La diseño y la construyo yo, con Claude como equipo y un design system en Figma conectado al código por MCP. Todavía no está lanzada: hoy es un prototipo navegable con datos de ejemplo."
         meta="Rol: producto, diseño y construcción con IA · Herramientas: Figma MCP, Claude Code, Expo, Supabase · Estado: prototipo, camino al MVP"
       />
 
@@ -88,6 +88,21 @@ export default function PidoHoraCase() {
           todavía, así que aquí no vas a ver cifras de resultado.
         </p>
         <Status />
+      </CaseSection>
+
+      <CaseSection tag="research" title="Mirar el mercado antes de construir">
+        <p>
+          Antes de diseñar hice un benchmark de las herramientas de reserva que ya
+          usan los negocios en Chile: AgendaPro, Fresha y alternativas locales más
+          chicas como Zuno y AgendaSync. Todas cobran una mensualidad, y cosas como
+          WhatsApp o los pagos en línea se cobran aparte.
+        </p>
+        <p>
+          Mi hipótesis es que un negocio chico valora más entender exactamente qué
+          va a pagar que tener el precio más bajo. Todavía no está validada: el
+          siguiente paso es probarla con 3 a 5 negocios reales antes de seguir
+          construyendo.
+        </p>
       </CaseSection>
 
       <CaseSection tag="producto" title="Dos lados del mismo producto">

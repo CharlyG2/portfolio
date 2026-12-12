@@ -32,7 +32,7 @@ export default function BelivCase() {
           { n: "3", l: "días de sprint" },
           { n: "8+", l: "pantallas de producto diseñadas" },
         ]}
-        meta="Rol: Design Lead del sprint · Equipo: desarrolladores, PO, agilistas y leads"
+        meta="Rol: Design Lead del sprint · Equipo multidisciplinario: desarrolladores, PO, agilistas y leads"
       />
 
       <CaseSection tag="contexto" title="Bienestar, no solo seguros">
@@ -51,6 +51,11 @@ export default function BelivCase() {
           largas ni research extenso. El objetivo era llegar a pantallas
           suficientemente sólidas para decidir si el proyecto pasaba a
           desarrollo. Un sprint de diseño clásico, comprimido al máximo.
+        </p>
+        <p>
+          Comprimido no quiere decir sin hipótesis. La central fue que si la persona
+          ve su progreso en un solo número, el Beliv Score, tendrá un motivo para
+          volver todos los días.
         </p>
       </CaseSection>
 

@@ -31,25 +31,25 @@
   .page { display: grid; grid-template-columns: 62mm 1fr; height: 297mm; }
 
   /* Sidebar */
-  aside { background: linear-gradient(180deg, #F3F1FC 0%, #F8F7FC 55%, #F6F5FB 100%); border-right: 0.8pt solid var(--line); padding: 10mm 7mm 8mm 9mm; position: relative; }
+  aside { background: linear-gradient(180deg, #F3F1FC 0%, #F8F7FC 55%, #F6F5FB 100%); border-right: 0.8pt solid var(--line); padding: 9mm 7mm 7mm 9mm; position: relative; }
   .photo { width: 25mm; height: 25mm; border-radius: 50%; border: 1.6pt solid #fff; box-shadow: 0 1pt 6pt rgba(40,30,90,.14); object-fit: cover; }
   h1 { font-size: 21pt; line-height: 1.02; color: var(--ink); font-weight: 700; margin: 5mm 0 1.6mm; letter-spacing: -0.02em; }
   .title { font-size: 11.2pt; color: var(--accent); font-weight: 700; margin-bottom: 1mm; letter-spacing: -0.01em; }
   .subtitle { font-size: 7.6pt; color: var(--muted); }
-  .tagline { margin: 5mm 0 5mm; padding-left: 3.2mm; border-left: 1.4pt solid var(--accent); font-size: 9.6pt; line-height: 1.3; color: var(--ink); font-weight: 500; }
+  .tagline { margin: 4.4mm 0 4.4mm; padding-left: 3.2mm; border-left: 1.4pt solid var(--accent); font-size: 9.6pt; line-height: 1.3; color: var(--ink); font-weight: 500; }
   .qr { display: flex; gap: 3mm; align-items: center; background: #fff; border: 0.8pt solid var(--line); border-radius: 3mm; padding: 2.6mm; }
   .qr img { width: 17mm; height: 17mm; flex: none; }
   .qr .k { color: var(--accent); font-weight: 700; font-size: 8pt; }
   .qr .s { font-size: 6.6pt; color: var(--muted); margin-top: .6mm; line-height: 1.3; }
   .qr .u { font-size: 6.6pt; color: var(--ink); font-weight: 600; margin-top: .8mm; }
-  .side-h { font-size: 6.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 6mm 0 2.6mm; }
-  .side-sep { border-top: 0.8pt solid var(--line); margin-top: 5mm; }
-  .contact { display: flex; align-items: center; gap: 2.4mm; margin-bottom: 2.2mm; }
+  .side-h { font-size: 6.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 4.2mm 0 2.2mm; }
+  .side-sep { border-top: 0.8pt solid var(--line); margin-top: 3.4mm; }
+  .contact { display: flex; align-items: center; gap: 2.4mm; margin-bottom: 1.8mm; }
   .ico { width: 6.4mm; height: 6.4mm; border-radius: 50%; background: #ECEAF4; display: grid; place-items: center; flex: none; }
   .ico svg { width: 3.2mm; height: 3.2mm; stroke: #6B6880; fill: none; stroke-width: 1.8; }
   .contact .l { font-size: 6.2pt; color: var(--muted); line-height: 1.2; }
   .contact .v { font-size: 7.8pt; color: var(--ink); font-weight: 500; line-height: 1.25; }
-  .edu { display: flex; gap: 2.6mm; margin-bottom: 2.8mm; }
+  .edu { display: flex; gap: 2.6mm; margin-bottom: 2.2mm; }
   .edu .logo { width: 8mm; height: 8mm; border-radius: 1.6mm; background: #fff; border: 0.6pt solid var(--line); display: grid; place-items: center; flex: none; overflow: hidden; }
   .edu .logo img { max-width: 6.6mm; max-height: 6.6mm; }
   .edu .t { color: var(--ink); font-weight: 600; font-size: 7.8pt; line-height: 1.25; }
@@ -65,7 +65,7 @@
   h2 { font-size: 12pt; color: var(--ink); font-weight: 700; margin: 0 0 2.2mm; letter-spacing: -0.01em; position: relative; }
   h2::before { content: ""; position: absolute; left: -10.6mm; top: 50%; width: 3.2mm; height: 3.2mm; margin-top: -1.6mm; border-radius: 50%; background: #fff; border: 0.8pt solid var(--line); box-shadow: inset 0 0 0 0.95mm #fff, inset 0 0 0 2mm #B9B5CB; }
   h2.on::before { box-shadow: inset 0 0 0 0.95mm #fff, inset 0 0 0 2mm var(--accent); }
-  section { margin-bottom: 3.6mm; }
+  section { margin-bottom: 3.4mm; }
   .profile { font-size: 7.9pt; line-height: 1.5; }
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2mm; margin-top: 3mm; }
   .stat { background: var(--accent-soft); border-radius: 2.6mm; padding: 2mm 2.6mm 2.2mm; }
@@ -87,14 +87,14 @@
   .job li { position: relative; padding-left: 3mm; margin-bottom: .9mm; font-size: 7.4pt; line-height: 1.4; }
   .job li::before { content: ""; position: absolute; left: .4mm; top: 1.55mm; width: 1.1mm; height: 1.1mm; border-radius: 50%; background: var(--accent); }
   .job .desc { margin-top: 1mm; font-size: 7.5pt; }
-  .job.small { padding: 1.8mm 3.2mm; grid-template-columns: 8mm 1fr; align-items: center; }
+  .job.small { padding: 1.5mm 3.2mm; grid-template-columns: 8mm 1fr; align-items: center; }
   .job.small .logo { width: 8mm; height: 8mm; }
   .job.small .logo img { max-width: 6.2mm; max-height: 6.2mm; }
   .job.small .desc { margin-top: .2mm; }
   .job.small .jh { align-items: baseline; }
   .job.small .jt { font-size: 8.4pt; }
 
-  .skills { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }
+  .skills { display: grid; grid-template-columns: 0.85fr 1.45fr 0.8fr; gap: 3mm; }
   .sk-h { font-size: 7.4pt; color: var(--ink); font-weight: 700; margin-bottom: 1.6mm; }
   .chips { display: flex; flex-wrap: wrap; gap: 1.2mm; }
   .chip { background: var(--chip); color: var(--chip-ink); border-radius: 3mm; padding: .5mm 2mm; font-size: 6.6pt; font-weight: 500; }
@@ -105,6 +105,9 @@
   .tool .ia { background: linear-gradient(135deg, #8B6CFF, #6A4CF0); color: #fff; font-weight: 700; font-size: 6.4pt; display: grid; place-items: center; }
   .tool .n { font-size: 7.4pt; color: var(--ink); font-weight: 600; line-height: 1.2; }
   .tool .d { font-size: 6.2pt; color: var(--muted); }
+  .proj .t { color: var(--ink); font-weight: 600; font-size: 7.8pt; line-height: 1.25; }
+  .proj .t span { color: var(--muted); font-weight: 400; font-size: 6.8pt; }
+  .proj .d { font-size: 6.7pt; line-height: 1.36; margin-top: .6mm; }
   .also { display: flex; align-items: center; gap: 1.4mm; margin-top: 2.2mm; font-size: 7pt; color: var(--ink); font-weight: 700; }
   .also .chip { font-weight: 500; }
 </style>
@@ -146,12 +149,15 @@
   <p class="side-h">Idiomas</p>
   <div class="lang"><p class="row">Español <span>Nativo</span></p><div class="bar"><i style="width:100%"></i></div></div>
   <div class="lang"><p class="row">Inglés <span>Intermedio</span></p><div class="bar"><i style="width:58%"></i></div></div>
+  <div class="side-sep"></div>
+  <p class="side-h">Proyectos</p>
+  <div class="proj"><p class="t">PidoHora <span>· proyecto personal, en construcción</span></p><p class="d">SaaS B2B de reservas para barberías, salones y otros negocios de servicios, con un modo para el negocio y otro para sus clientes. Hice benchmark de AgendaPro, Fresha y alternativas locales, y construí un design system en Figma conectado al código por MCP.</p></div>
 </aside>
 
 <main>
   <section>
     <h2 class="on">Perfil</h2>
-    <p class="profile">AI Product Designer con <b>más de 8 años</b> diseñando productos digitales <b>end-to-end para web y app</b> en insurtech, fintech y salud. Uso IA en todo el proceso: implementé un <b>chatbot con IA</b> que resuelve el 90% de las conversaciones, creé <b>usuarios sintéticos con IA</b> para probar flujos antes de construirlos y prototipo con Claude y Cursor. Lidero desde el <b>discovery hasta la implementación</b>, con UX research, <b>Design Systems</b> y métricas de negocio y CX.</p>
+    <p class="profile">AI Product Designer con <b>6+ años</b> en productos digitales <b>web y app</b> para insurtech, fintech, salud y SaaS B2B. Investigo con entrevistas, encuestas, benchmark y card sorting, defino <b>hipótesis basadas en hallazgos</b> y las valido con tests de usabilidad y A/B testing para reducir problemas de usabilidad. Colaboro con equipos multidisciplinarios, lideré un <b>Design System</b> en Figma y uso <b>IA en todo el proceso</b>.</p>
     <div class="stats">
       <div class="stat"><p class="n">90%</p><p class="l">de las conversaciones resueltas por el chatbot con IA</p></div>
       <div class="stat"><p class="n">−20%</p><p class="l">llamadas al call center gracias al chatbot</p></div>
@@ -171,18 +177,18 @@
           <div class="jd"><span class="pill">2023 – oct. 2026</span><br>Providencia, Santiago · Híbrido</div>
         </div>
         <ul>
-          <li><b>Chatbot con IA (Roma AI):</b> lo diseñé e implementé dentro del flujo de contratación; mapeé con las ejecutivas del call center las preguntas y los flujos posibles. <b>~23.580 personas lo abrieron el primer mes</b>, resuelve el <b>90% sin derivar</b>, con <b>−20% de llamadas</b> y <b>−66% de preguntas repetitivas</b>.</li>
-          <li><b>Usuarios sintéticos con IA:</b> programé con Claude y Cursor un generador de usuarios según arquetipos de cada producto y rangos de edad; lo complemento con entrevistas moderadas.</li>
-          <li>Lideré el primer <b>Design System multimarca</b> (BICE VIDA y Vida Security): tokens primitivos y semánticos, componentes en Figma y Storybook, gobernanza y componentes listos para IA (Figma MCP). Lo usan <b>10 células</b> y el <b>~90%</b> de lo que construyen se apoya en él.</li>
-          <li>Rediseñé el funnel CSI con <b>~15 entrevistas</b>, GA4, Pendo, Hotjar y usuarios sintéticos: de 10 a 8 pasos, <b>−12% de abandono</b> y <b>+2% de contratación</b>.</li>
-          <li>Unifiqué dos seguros de viaje en una landing a partir de un <b>benchmark</b>: <b>+16% de visitas</b> y <b>+2% de contratación</b>. Design Sprint de la app <b>Beliv</b>.</li>
+          <li><b>Chatbot con IA (Roma AI):</b> levanté con las ejecutivas del call center las preguntas que realmente llegaban y lo diseñé e implementé en el flujo de contratación. <b>~23.580 personas lo abrieron el primer mes</b>; resolvía el <b>90% sin derivar</b>, con <b>−20% de llamadas</b> y <b>−66% de preguntas repetitivas</b>.</li>
+          <li><b>Funnel CSI:</b> con ~15 entrevistas y analítica (GA4, Pendo, Hotjar) vi que casi nadie pasaba del paso 4. Con la hipótesis de pedir menos datos al inicio, pasé de 10 a 8 pasos: <b>−12% de abandono</b> y <b>+2% de contratación</b>.</li>
+          <li><b>Landing de viajes:</b> benchmark y hallazgos de Pendo y Hotjar; unifiqué dos seguros en una landing con comparador e iteramos con A/B tests: <b>+16% de visitas</b> y <b>+2% de contratación</b>.</li>
+          <li><b>Usuarios sintéticos con IA:</b> 10 usuarios creados con Claude y Cursor según arquetipos y rangos de edad, para comparar variantes y llegar a entrevistas con hipótesis concretas.</li>
+          <li><b>Design System:</b> lo lideré con <b>89 componentes</b> en Figma y Storybook, base de <b>10 células</b>; reglas de entrada y salida con desarrollo y accesibilidad AA/AAA en el sistema. Design sprint de la app <b>Beliv</b>.</li>
         </ul>
       </div>
     </div>
     <div class="job small">
       <span class="logo"><img src="assets/redcapital.png" alt=""></span>
       <div><div class="jh"><p class="jt">UX/UI Designer <span>· RedCapital</span></p><p class="jd">abr. 2022 – may. 2023 · Las Condes, Santiago</p></div>
-      <p class="desc">Diseño de interfaces para productos financieros (fintech).</p></div>
+      <p class="desc">Diseño de interfaces web para productos financieros B2B, pensados para empresas, pymes y micropymes.</p></div>
     </div>
     <div class="job small">
       <span class="logo"><img src="assets/biba.png" alt=""></span>
@@ -205,7 +211,7 @@
     <h2>Habilidades</h2>
     <div class="skills">
       <div><p class="sk-h">IA aplicada</p><div class="chips"><span class="chip">Chatbots con IA</span><span class="chip">Flujos conversacionales</span><span class="chip">Usuarios sintéticos</span><span class="chip">Prototipado con IA</span><span class="chip">Figma MCP</span></div></div>
-      <div><p class="sk-h">Producto y UX</p><div class="chips"><span class="chip">Product Discovery</span><span class="chip">User Research</span><span class="chip">Usability Testing</span><span class="chip">Benchmarking</span><span class="chip">Workshops</span><span class="chip">Métricas CX: NPS, ISN, CES</span></div></div>
+      <div><p class="sk-h">Producto y UX</p><div class="chips"><span class="chip">Product Discovery</span><span class="chip">Entrevistas</span><span class="chip">Encuestas</span><span class="chip">Benchmark</span><span class="chip">Card sorting</span><span class="chip">A/B testing</span><span class="chip">Usability testing</span><span class="chip">Hipótesis basadas en hallazgos</span><span class="chip">Workshops</span><span class="chip">Métricas CX: NPS, ISN, CES</span></div></div>
       <div><p class="sk-h">UI y sistemas</p><div class="chips"><span class="chip">Design Systems</span><span class="chip">Diseño web y mobile</span><span class="chip">Flujos y wireframes</span><span class="chip">Prototipado</span><span class="chip">Accesibilidad</span><span class="chip">Design Sprints</span></div></div>
     </div>
   </section>
