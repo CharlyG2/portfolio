@@ -260,10 +260,9 @@ export default function FunnelCase() {
           embudo antes y después del cambio.
         </p>
         <p>
-          La hipótesis se confirmó. Se redujeron tres problemas de usabilidad:
-          pantallas que pedían datos parecidos por separado, una cuenta bancaria
-          pedida como paso propio aunque no siempre hacía falta, y demasiada carga al
-          inicio del flujo.
+          El flujo nuevo resolvió tres problemas de usabilidad: pantallas que pedían
+          datos parecidos por separado, una cuenta bancaria pedida como paso propio
+          aunque no siempre hacía falta, y demasiada carga al inicio.
         </p>
       </CaseSection>
 

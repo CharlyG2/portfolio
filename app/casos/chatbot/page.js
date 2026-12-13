@@ -184,8 +184,8 @@ export default function ChatbotCase() {
           la línea de BICE VIDA y Vida Security.
         </p>
         <p>
-          La hipótesis se cumplió. El problema de usabilidad que se redujo fue tener
-          que salir de la página, o llamar, para resolver una duda.
+          Detrás de esas cifras está lo que buscábamos: que nadie tuviera que salir
+          de la página, ni llamar, para resolver una duda.
         </p>
       </CaseSection>
 

@@ -52,11 +52,6 @@ export default function BelivCase() {
           suficientemente sólidas para decidir si el proyecto pasaba a
           desarrollo. Un sprint de diseño clásico, comprimido al máximo.
         </p>
-        <p>
-          Comprimido no quiere decir sin hipótesis. La central fue que si la persona
-          ve su progreso en un solo número, el Beliv Score, tendrá un motivo para
-          volver todos los días.
-        </p>
       </CaseSection>
 
       <CaseSection tag="decisiones" title="Un home organizado por hábito, no por menú">
@@ -69,8 +64,8 @@ export default function BelivCase() {
         <p>
           El corazón del producto es el <strong>Beliv Score</strong>: un
           indicador único que combina salud preventiva, reflexión y vida
-          activa en un solo número, pensado para dar una sensación de
-          progreso constante y motivar el uso diario. Es el mismo patrón de
+          activa en un solo número, porque nuestra hipótesis era que ver un
+          progreso constante motivaría el uso diario. Es el mismo patrón de
           las apps de hábitos, aplicado al bienestar corporativo.
         </p>
         <MobileGallery images={screens} />

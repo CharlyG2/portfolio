@@ -44,7 +44,7 @@ export default function ViajesCase() {
         </p>
       </CaseSection>
 
-      <CaseSection tag="research" title="Benchmark, datos de uso y A/B tests antes de decidir">
+      <CaseSection tag="research" title="Benchmark y datos de uso antes de proponer">
         <p>
           Antes de diseñar hice un benchmark de la competencia: qué ofrecía cada
           seguro de viaje, cómo explicaba su propósito y cómo guiaba a la persona
@@ -99,9 +99,8 @@ export default function ViajesCase() {
           No lanzamos una versión y esperamos. Iteramos la landing con varios A/B
           tests, cada uno basado en lo que mostraban Pendo, Hotjar y las pruebas con
           usuarios, hasta llegar a +16% de visitas y +2% de contratación (relativo,
-          corto plazo). El problema de usabilidad que se eliminó fue tener que
-          elegir un producto antes de entenderlo: las personas comparaban y elegían
-          sin ayuda adicional.
+          corto plazo). Ya nadie tenía que elegir un producto antes de entenderlo:
+          las personas comparaban y elegían sin ayuda adicional.
         </p>
       </CaseSection>
     </CaseLayout>

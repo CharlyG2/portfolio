@@ -308,10 +308,9 @@ export default function DesignSystemCase() {
           publicando componentes; no se hizo una vez y se abandonó.
         </p>
         <p>
-          La hipótesis se cumplió: el alcance de frontend de las historias se redujo y
-          salud y viaje comparten el mismo comportamiento. Para la usabilidad, el
-          cambio más concreto fue el contraste AA/AAA y el anillo de foco resueltos
-          dentro del sistema, en vez de depender de cada diseñador.
+          En usabilidad, el aporte más concreto fue dejar el contraste AA/AAA y el
+          anillo de foco resueltos dentro del sistema, en vez de depender de cada
+          diseñador.
         </p>
       </CaseSection>
 
