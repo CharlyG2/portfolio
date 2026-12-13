@@ -44,19 +44,24 @@ export default function ViajesCase() {
         </p>
       </CaseSection>
 
-      <CaseSection tag="research" title="Mirar a la competencia antes de proponer">
+      <CaseSection tag="research" title="Benchmark y datos de uso antes de proponer">
         <p>
-          Antes de diseñar, hice un benchmark de la competencia: qué
-          funcionalidades ofrecía cada seguro de viaje, cómo explicaba su
-          propósito y cómo guiaba a la persona hasta elegir un plan. Lo
-          complementé con research sobre cómo las personas entendían la
-          diferencia entre un seguro por viaje y uno anual.
+          Antes de diseñar hice un benchmark de la competencia: qué ofrecía cada
+          seguro de viaje, cómo explicaba su propósito y cómo guiaba a la persona
+          hasta elegir un plan. En paralelo revisé en Pendo y Hotjar cómo usaban
+          las personas las landings.
         </p>
         <p>
-          Con eso descarté las alternativas que repetían patrones que ya
-          existían en el mercado sin resolver la duda real, y las que
-          saturaban la pantalla con información que no era necesaria para
-          tomar la decisión.
+          El hallazgo fue que la gente tenía que elegir entre un seguro por viaje y
+          uno anual sin saber cuál necesitaba, porque esa decisión depende de
+          cuánto viaja al año. De ahí salió la hipótesis: si la persona cotiza una
+          sola vez y ve los dos productos lado a lado, no necesita saber de antemano
+          cuál buscar, y más gente llega a contratar.
+        </p>
+        <p>
+          Con eso descarté las alternativas que repetían patrones del mercado sin
+          resolver la duda real, y las que saturaban la pantalla con información
+          innecesaria para decidir.
         </p>
       </CaseSection>
 
@@ -89,13 +94,13 @@ export default function ViajesCase() {
         />
       </CaseSection>
 
-      <CaseSection tag="impacto" title="Más visitas, más contratación">
+      <CaseSection tag="impacto" title="Varias rondas de A/B hasta llegar al resultado">
         <p>
-          Tras el lanzamiento de la landing unificada, las visitas subieron
-          16% y la tasa de contratación, 2% (relativo) en el corto plazo. El
-          feedback cualitativo también fue positivo: los usuarios entendieron
-          la comparación y eligieron entre los dos productos sin ayuda
-          adicional.
+          No lanzamos una versión y esperamos. Iteramos la landing con varios A/B
+          tests, cada uno basado en lo que mostraban Pendo, Hotjar y las pruebas con
+          usuarios, hasta llegar a +16% de visitas y +2% de contratación (relativo,
+          corto plazo). Ya nadie tenía que elegir un producto antes de entenderlo:
+          las personas comparaban y elegían sin ayuda adicional.
         </p>
       </CaseSection>
     </CaseLayout>

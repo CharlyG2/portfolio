@@ -23,7 +23,7 @@ export default function DesignSystemCase() {
           { n: "~90%", l: "de lo que construyen se apoya en el DS" },
           { n: "2", l: "canales, app y web, con el mismo lenguaje" },
         ]}
-        meta="Rol: Product Designer, lideré el Design System hasta la llegada de un líder UI · Equipo: 10 células con desarrolladores, PO, agilistas y leads"
+        meta="Rol: Product Designer, lideré el Design System hasta la llegada de un líder UI · Equipo: 10 células multidisciplinarias con desarrolladores, PO, agilistas y leads · Herramientas: Figma, Storybook, Figma MCP"
       />
 
       <CaseSection tag="contexto" title="Varios productos, ningún idioma común">
@@ -50,6 +50,12 @@ export default function DesignSystemCase() {
           sobre cuándo un componente merece entrar al sistema o quedarse
           como una solución puntual. Eso generaba fricción en el handoff y
           duplicación de esfuerzo en ambos lados.
+        </p>
+        <p>
+          Mi hipótesis fue que si definíamos cada componente una sola vez, con reglas
+          de entrada y salida acordadas con desarrollo, el alcance de frontend de cada
+          historia bajaría y el usuario dejaría de ver el mismo botón comportándose
+          distinto según el producto.
         </p>
       </CaseSection>
 
@@ -300,6 +306,11 @@ export default function DesignSystemCase() {
           La brecha entre lo diseñado y lo que ya está en producción no es un
           problema: es la señal de que el sistema sigue vivo. Se siguen
           publicando componentes; no se hizo una vez y se abandonó.
+        </p>
+        <p>
+          En usabilidad, el aporte más concreto fue dejar el contraste AA/AAA y el
+          anillo de foco resueltos dentro del sistema, en vez de depender de cada
+          diseñador.
         </p>
       </CaseSection>
 

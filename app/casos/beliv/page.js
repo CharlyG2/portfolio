@@ -32,7 +32,7 @@ export default function BelivCase() {
           { n: "3", l: "días de sprint" },
           { n: "8+", l: "pantallas de producto diseñadas" },
         ]}
-        meta="Rol: Design Lead del sprint · Equipo: desarrolladores, PO, agilistas y leads"
+        meta="Rol: Design Lead del sprint · Equipo multidisciplinario: desarrolladores, PO, agilistas y leads"
       />
 
       <CaseSection tag="contexto" title="Bienestar, no solo seguros">
@@ -64,8 +64,8 @@ export default function BelivCase() {
         <p>
           El corazón del producto es el <strong>Beliv Score</strong>: un
           indicador único que combina salud preventiva, reflexión y vida
-          activa en un solo número, pensado para dar una sensación de
-          progreso constante y motivar el uso diario. Es el mismo patrón de
+          activa en un solo número, porque nuestra hipótesis era que ver un
+          progreso constante motivaría el uso diario. Es el mismo patrón de
           las apps de hábitos, aplicado al bienestar corporativo.
         </p>
         <MobileGallery images={screens} />
