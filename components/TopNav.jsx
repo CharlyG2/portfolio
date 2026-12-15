@@ -51,6 +51,7 @@ export default function TopNav() {
       <div className="flex items-center justify-between px-5 md:px-10 h-[56px]">
         <Link
           href="/"
+          className="-ml-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center"
           style={{ fontFamily: "var(--font-serif), serif", fontWeight: 600, fontSize: "15px", color: "#F7F1E4" }}
         >
           CG

@@ -114,7 +114,7 @@ export default function Hero() {
         Santiago, Chile — <span className="text-[#8FE9DA]">disponible para trabajar</span> ·{" "}
         <a
           href="#contacto"
-          className="group text-paper underline underline-offset-[3px] decoration-paper/40 transition-colors hover:text-[#8FE9DA] hover:decoration-[#8FE9DA]"
+          className="group -my-3 inline-block py-3 text-paper underline underline-offset-[3px] decoration-paper/40 transition-colors hover:text-[#8FE9DA] hover:decoration-[#8FE9DA]"
         >
           conversemos{" "}
           <span aria-hidden="true" className="inline-block transition-transform duration-base group-hover:translate-x-1">

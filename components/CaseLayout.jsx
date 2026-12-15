@@ -3,8 +3,9 @@ import Nav from "./Nav";
 import Footer from "./Footer";
 import Reveal from "./Reveal";
 import { adjacentCases } from "@/lib/cases";
+import { CaseSummary } from "./CaseKit";
 
-export function CaseHeader({ eyebrow, title, tldr, stats, meta }) {
+export function CaseHeader({ eyebrow, title, tldr, stats, meta, summary }) {
   return (
     <header className="pt-24 pb-14 md:pt-48 md:pb-20 border-b border-line">
       <div className="max-w-content mx-auto px-6 md:px-10">
@@ -50,12 +51,31 @@ export function CaseHeader({ eyebrow, title, tldr, stats, meta }) {
             ))}
           </dl>
         )}
+        {summary && <CaseSummary items={summary} />}
       </div>
     </header>
   );
 }
 
-export function CaseSection({ tag, title, children }) {
+export function CaseSection({ tag, title, lead, wide = false, children }) {
+  // `wide`: título arriba y contenido a todo el ancho, para secciones donde
+  // el visual cuenta la historia y el texto es solo una línea de apoyo.
+  if (wide) {
+    return (
+      <Reveal className="py-16 md:py-24 border-b border-line" blur={false}>
+        <div className="max-w-content mx-auto px-6 md:px-10">
+          <span className="font-sans tabular-nums text-xs text-rust">&lt;{tag}&gt;</span>
+          <h2 className="font-serif font-medium text-2xl md:text-[2rem] leading-tight text-ink mt-2 max-w-3xl text-balance">
+            {title}
+          </h2>
+          {lead && (
+            <p className="text-base md:text-lg text-muted leading-relaxed mt-3 max-w-2xl">{lead}</p>
+          )}
+          <div className="min-w-0 mt-8 md:mt-10 space-y-6">{children}</div>
+        </div>
+      </Reveal>
+    );
+  }
   return (
     <Reveal className="py-16 md:py-20 border-b border-line" blur={false}>
       <div className="max-w-content mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-[200px_1fr] gap-8">
