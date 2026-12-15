@@ -2,6 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 import CaseLayout, { CaseHeader, CaseSection } from "@/components/CaseLayout";
 import {
   StepFlow,
+  Archetypes,
   Methods,
   Findings,
   KpiBoard,
@@ -100,11 +101,13 @@ function SynthFlow() {
   );
 }
 
-// Flujo real según Charles (2026-12-15). PENDIENTE confirmar el paso que
-// falta para llegar a 10 y cómo quedaron los 8.
+// Flujo real según Charles (2026-12-15). "Datos de reembolso" es la cuenta
+// bancaria donde llega el reembolso: se sacó de la contratación.
+// PENDIENTE confirmar: posición de Dirección y qué otro cambio lleva a 8.
 const FLOW_BEFORE = [
   { t: "Datos personales" },
   { t: "Datos de contacto" },
+  { t: "Dirección" },
   { t: "Datos de reembolso", tone: "drop", note: "Aquí se caía la gente" },
   { t: "Revisar contrato" },
   { t: "Firma electrónica" },
@@ -113,11 +116,17 @@ const FLOW_BEFORE = [
   { t: "Resumen de pago" },
   { t: "Pagar" },
 ];
-const FLOW_AFTER = FLOW_BEFORE.map((s) =>
-  s.t === "Datos de reembolso"
-    ? { t: s.t, tone: "removed", note: "Se pide recién al reembolsar" }
-    : { t: s.t }
-);
+const FLOW_AFTER = [
+  { t: "Datos personales y de contacto", tone: "merged", note: "Dos pantallas en una" },
+  { t: "Dirección" },
+  { t: "Datos de reembolso", tone: "removed", note: "Se piden recién al reembolsar" },
+  { t: "Revisar contrato" },
+  { t: "Firma electrónica" },
+  { t: "Resumen de lo que se firma" },
+  { t: "Cuenta bancaria" },
+  { t: "Resumen de pago" },
+  { t: "Pagar" },
+];
 
 export default function FunnelCase() {
   return (
@@ -192,6 +201,14 @@ export default function FunnelCase() {
         title="Un generador de usuarios sintéticos creado por mí"
         lead="Programé con Claude y Cursor un generador que crea usuarios sintéticos desde los arquetipos del producto y sus rangos de edad. Así descarté ideas débiles antes de diseñarlas en alta fidelidad."
       >
+        <Archetypes
+          items={[
+            { t: "La madre", tag: "Ya existía" },
+            { t: "El héroe", tag: "Lo creé" },
+            { t: "El sabio", tag: "Lo creé" },
+          ]}
+          note="Arquetipos usados para generar los usuarios sintéticos de este flujo."
+        />
         <SynthFlow />
         <More label="Cómo uso los usuarios sintéticos hoy">
           <p>
@@ -229,7 +246,10 @@ export default function FunnelCase() {
           <StepFlow
             label="Después"
             steps={FLOW_AFTER}
-            legend={[{ tone: "removed", t: "Sale del flujo de contratación" }]}
+            legend={[
+              { tone: "removed", t: "Sale del flujo de contratación" },
+              { tone: "merged", t: "Pantallas fusionadas" },
+            ]}
           />
         </div>
         <p className="font-sans tabular-nums text-xs text-mutedLight">
