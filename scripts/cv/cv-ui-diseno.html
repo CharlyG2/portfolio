@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Charly Gourves — UI Designer · Design Systems · CV</title>
+<meta name="author" content="Charly Gourves">
+<style>
+  @font-face { font-family: "Jakarta"; font-weight: 400; src: url(assets/plus-jakarta-sans-latin-400-normal.woff2); }
+  @font-face { font-family: "Jakarta"; font-weight: 500; src: url(assets/plus-jakarta-sans-latin-500-normal.woff2); }
+  @font-face { font-family: "Jakarta"; font-weight: 600; src: url(assets/plus-jakarta-sans-latin-600-normal.woff2); }
+  @font-face { font-family: "Jakarta"; font-weight: 700; src: url(assets/plus-jakarta-sans-latin-700-normal.woff2); }
+  @font-face { font-family: "Jakarta"; font-weight: 800; src: url(assets/plus-jakarta-sans-latin-800-normal.woff2); }
+  @font-face { font-family: "Jakarta"; font-weight: 400; src: url(assets/plus-jakarta-sans-latin-ext-400-normal.woff2); unicode-range: U+0100-024F, U+2000-22FF; }
+  @font-face { font-family: "Jakarta"; font-weight: 600; src: url(assets/plus-jakarta-sans-latin-ext-600-normal.woff2); unicode-range: U+0100-024F, U+2000-22FF; }
+  @font-face { font-family: "Jakarta"; font-weight: 700; src: url(assets/plus-jakarta-sans-latin-ext-700-normal.woff2); unicode-range: U+0100-024F, U+2000-22FF; }
+
+  :root {
+    --ink: #17152B; --text: #45435A; --muted: #7A7890; --line: #E6E3F2;
+    --accent: #6A4CF0; --accent-soft: #F1EEFE; --chip: #ECE8FD; --chip-ink: #5B3FE0;
+    --side: #F7F6FC;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; width: 210mm; font-family: "Jakarta", sans-serif; color: var(--text); font-size: 7.6pt; line-height: 1.42; }
+  b, strong { color: var(--ink); font-weight: 700; }
+  p { margin: 0; }
+  img { display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  .page { display: grid; grid-template-columns: 62mm 1fr; height: 297mm; overflow: hidden; break-after: page; }
+  .page:last-child { break-after: auto; }
+
+  /* Sidebar */
+  aside { background: linear-gradient(180deg, #F3F1FC 0%, #F8F7FC 55%, #F6F5FB 100%); border-right: 0.8pt solid var(--line); padding: 9mm 7mm 7mm 9mm; position: relative; }
+  .photo { width: 25mm; height: 25mm; border-radius: 50%; border: 1.6pt solid #fff; box-shadow: 0 1pt 6pt rgba(40,30,90,.14); object-fit: cover; }
+  h1 { font-size: 21pt; line-height: 1.02; color: var(--ink); font-weight: 700; margin: 5mm 0 1.6mm; letter-spacing: -0.02em; }
+  .title { font-size: 11.2pt; color: var(--accent); font-weight: 700; margin-bottom: 1mm; letter-spacing: -0.01em; }
+  .subtitle { font-size: 7.6pt; color: var(--muted); }
+  .tagline { margin: 4.4mm 0 4.4mm; padding-left: 3.2mm; border-left: 1.4pt solid var(--accent); font-size: 9.6pt; line-height: 1.3; color: var(--ink); font-weight: 500; }
+  .qr { display: flex; gap: 3mm; align-items: center; background: #fff; border: 0.8pt solid var(--line); border-radius: 3mm; padding: 2.6mm; }
+  .qr img { width: 17mm; height: 17mm; flex: none; }
+  .qr .k { color: var(--accent); font-weight: 700; font-size: 8pt; }
+  .qr .s { font-size: 6.6pt; color: var(--muted); margin-top: .6mm; line-height: 1.3; }
+  .qr .u { font-size: 6.6pt; color: var(--ink); font-weight: 600; margin-top: .8mm; }
+  .side-h { font-size: 6.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 4.2mm 0 2.2mm; }
+  .side-sep { border-top: 0.8pt solid var(--line); margin-top: 3.4mm; }
+  .contact { display: flex; align-items: center; gap: 2.4mm; margin-bottom: 1.8mm; }
+  .ico { width: 6.4mm; height: 6.4mm; border-radius: 50%; background: #ECEAF4; display: grid; place-items: center; flex: none; }
+  .ico svg { width: 3.2mm; height: 3.2mm; stroke: #6B6880; fill: none; stroke-width: 1.8; }
+  .contact .l { font-size: 6.2pt; color: var(--muted); line-height: 1.2; }
+  .contact .v { font-size: 7.8pt; color: var(--ink); font-weight: 500; line-height: 1.25; }
+  .edu { display: flex; gap: 2.6mm; margin-bottom: 2.2mm; }
+  .edu .logo { width: 8mm; height: 8mm; border-radius: 1.6mm; background: #fff; border: 0.6pt solid var(--line); display: grid; place-items: center; flex: none; overflow: hidden; }
+  .edu .logo img { max-width: 6.6mm; max-height: 6.6mm; }
+  .edu .t { color: var(--ink); font-weight: 600; font-size: 7.8pt; line-height: 1.25; }
+  .edu .d { color: var(--muted); font-size: 6.8pt; line-height: 1.3; }
+  .lang { margin-bottom: 2.6mm; }
+  .lang .row { display: flex; justify-content: space-between; font-size: 7.8pt; color: var(--ink); font-weight: 600; }
+  .lang .row span { color: var(--muted); font-weight: 400; font-size: 6.8pt; }
+  .bar { height: 1.1mm; border-radius: 1mm; background: #E4E1F0; margin-top: 1mm; }
+  .bar i { display: block; height: 100%; border-radius: 1mm; background: linear-gradient(90deg, #8B6CFF, #6A4CF0); }
+
+  /* Main */
+  main { padding: 9mm 9mm 6mm 9mm; position: relative; }
+  h2 { font-size: 12pt; color: var(--ink); font-weight: 700; margin: 0 0 1.8mm; letter-spacing: -0.01em; position: relative; }
+  h2::before { content: ""; position: absolute; left: -10.6mm; top: 50%; width: 3.2mm; height: 3.2mm; margin-top: -1.6mm; border-radius: 50%; background: #fff; border: 0.8pt solid var(--line); box-shadow: inset 0 0 0 0.95mm #fff, inset 0 0 0 2mm #B9B5CB; }
+  h2.on::before { box-shadow: inset 0 0 0 0.95mm #fff, inset 0 0 0 2mm var(--accent); }
+  section { margin-bottom: 3mm; }
+  .profile { font-size: 7.9pt; line-height: 1.44; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2mm; margin-top: 2.6mm; }
+  .stat { background: var(--accent-soft); border-radius: 2.6mm; padding: 2mm 2.6mm 2.2mm; }
+  .stat .n { font-size: 14pt; font-weight: 700; color: var(--accent); line-height: 1.1; letter-spacing: -0.01em; }
+  .stat .l { font-size: 6.5pt; color: var(--text); line-height: 1.32; margin-top: 1mm; }
+
+  .job { display: grid; grid-template-columns: 9.6mm 1fr; gap: 3mm; border: 0.8pt solid #EEECF6; background: #FAFAFD; border-radius: 3mm; padding: 2.6mm 3.2mm; margin-bottom: 1.5mm; }
+  .job.main { background: var(--accent-soft); border-color: transparent; }
+  .job .logo { width: 9.6mm; height: 9.6mm; border-radius: 2mm; background: #fff; border: 0.6pt solid var(--line); display: grid; place-items: center; overflow: hidden; }
+  .job .logo img { max-width: 7.4mm; max-height: 7.4mm; }
+  .jh { display: flex; justify-content: space-between; align-items: flex-start; gap: 3mm; }
+  .jt { font-size: 9pt; color: var(--ink); font-weight: 700; line-height: 1.25; }
+  .jt span { color: var(--muted); font-weight: 500; }
+  .jt .r2 { display: block; font-size: 7.6pt; font-weight: 600; color: var(--text); margin-top: .4mm; }
+  .jt .r2 em { font-style: normal; color: var(--muted); font-weight: 400; }
+  .jd { text-align: right; font-size: 6.6pt; color: var(--muted); line-height: 1.35; white-space: nowrap; }
+  .pill { display: inline-block; border: 0.8pt solid #C9BEFB; color: var(--accent); background: #fff; border-radius: 3mm; padding: .2mm 2mm; font-weight: 600; font-size: 6.6pt; margin-bottom: .6mm; }
+  .job ul { margin: 1.6mm 0 0; padding: 0; list-style: none; }
+  .job li { position: relative; padding-left: 3mm; margin-bottom: .5mm; font-size: 7.4pt; line-height: 1.34; }
+  .job li::before { content: ""; position: absolute; left: .4mm; top: 1.55mm; width: 1.1mm; height: 1.1mm; border-radius: 50%; background: var(--accent); }
+  .job .desc { margin-top: 1mm; font-size: 7.5pt; }
+  .job.small { padding: 1.1mm 3.2mm; grid-template-columns: 8mm 1fr; align-items: center; }
+  .job.small .logo { width: 8mm; height: 8mm; }
+  .job.small .logo img { max-width: 6.2mm; max-height: 6.2mm; }
+  .job.small .desc { margin-top: .2mm; }
+  .job.small .jh { align-items: baseline; }
+  .job.small .jt { font-size: 8.4pt; }
+
+  .skills { display: grid; grid-template-columns: 0.85fr 1.45fr 0.8fr; gap: 3mm; }
+  .sk-h { font-size: 7.4pt; color: var(--ink); font-weight: 700; margin-bottom: 1.6mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1mm 1.2mm; }
+  .chip { background: var(--chip); color: var(--chip-ink); border-radius: 3mm; padding: .5mm 2mm; font-size: 6.6pt; font-weight: 500; }
+
+  .tools { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2mm; }
+  .tool { border: 0.8pt solid #EEECF6; background: #FAFAFD; border-radius: 2.6mm; padding: 1.6mm 1mm 1.5mm; text-align: center; }
+  .tool img, .tool .ia { width: 6.2mm; height: 6.2mm; margin: 0 auto 1mm; border-radius: 1.4mm; }
+  .tool .ia { background: linear-gradient(135deg, #8B6CFF, #6A4CF0); color: #fff; font-weight: 700; font-size: 6.4pt; display: grid; place-items: center; }
+  .tool .n { font-size: 7.4pt; color: var(--ink); font-weight: 600; line-height: 1.2; }
+  .tool .d { font-size: 6.2pt; color: var(--muted); }
+  .proj .t { color: var(--ink); font-weight: 600; font-size: 7.8pt; line-height: 1.25; }
+  .proj .t span { color: var(--muted); font-weight: 400; font-size: 6.8pt; }
+  .proj .sub { color: var(--muted); font-size: 6.6pt; margin-top: .3mm; }
+  .proj .d { font-size: 6.7pt; line-height: 1.36; margin-top: .6mm; }
+  .also { display: flex; align-items: center; gap: 1.4mm; margin-top: 1.8mm; font-size: 7pt; color: var(--ink); font-weight: 700; }
+  .also .chip { font-weight: 500; }
+
+  .sub-h { font-size: 7pt; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 2.4mm 0 0; }
+  .job li { margin-bottom: 1.2mm; }
+  .p1 .job li { font-size: 8pt; line-height: 1.4; }
+  .p1 .profile { font-size: 8.3pt; }
+  .skills2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.2mm 4mm; }
+  .tools6 { grid-template-columns: repeat(6, 1fr); }
+  .tool .tx { width: 6.2mm; height: 6.2mm; margin: 0 auto 1mm; border-radius: 1.4mm; display: grid; place-items: center; font-weight: 700; font-size: 6.4pt; color: #fff; }
+  .projs { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
+  .projs .job { display: block; margin: 0; }
+  .case { display: flex; gap: 3mm; align-items: center; background: var(--accent-soft); border-radius: 3mm; padding: 3mm 3.4mm; }
+  .case .k { color: var(--accent); font-weight: 700; font-size: 8.6pt; }
+  .case .s { font-size: 7.2pt; margin-top: .6mm; }
+  .case .u { font-size: 7.2pt; color: var(--ink); font-weight: 600; margin-top: .8mm; }
+  .mini-name { font-size: 13pt; color: var(--ink); font-weight: 700; letter-spacing: -0.01em; }
+  .mini-title { font-size: 7.8pt; color: var(--accent); font-weight: 600; margin-top: .6mm; }
+</style>
+</head>
+<body>
+
+<div class="page p1">
+<aside>
+  
+  <img class="photo" src="assets/foto.png" alt="Foto de Charly Gourves">
+  <h1>Charly<br>Gourves</h1>
+  <p class="title">UI Designer</p>
+  <p class="subtitle">Design Systems · IA aplicada al diseño</p>
+
+  <p class="tagline">Convierto procesos de negocio en productos que la gente entiende.</p>
+
+  <a class="qr" href="https://charly-gourves.vercel.app">
+    <img src="assets/qr.png" alt="QR al portafolio">
+    <div>
+      <p class="k" style="white-space:nowrap">Ver portafolio →</p>
+      <p class="s">Casos con métricas reales y un museo 3D interactivo</p>
+      <p class="u">charly-gourves<br>.vercel.app</p>
+    </div>
+  </a>
+
+  <p class="side-h">Contacto</p>
+  <div class="contact"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><p class="l">Email</p><p class="v">gourvestoro@gmail.com</p></div></div>
+  <div class="contact"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><p class="l">Teléfono</p><p class="v">+56 9 4853 0754</p></div></div>
+  <div class="contact"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 10v7M7 7v.01M11 17v-4a3 3 0 0 1 6 0v4M11 10v7"/></svg></span><div><p class="l">LinkedIn</p><p class="v">in/charlygourves</p></div></div>
+  <div class="contact"><span class="ico"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div><p class="l">Behance</p><p class="v">behance.net/elnido</p></div></div>
+  <div class="contact"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><p class="l">Ubicación</p><p class="v">Santiago, Chile</p><p class="l" style="margin-top:.4mm">Presencial, híbrido o remoto</p></div></div>
+
+  
+</aside>
+
+<main>
+  <section>
+    <h2 class="on">Perfil</h2>
+    <p class="profile">UI Designer con <b>más de 6 años</b> diseñando productos digitales <b>web y app</b>. Lideré el primer <b>Design System multimarca</b> de BICE VIDA y Vida Security: foundations, tokens, componentes, documentación y gobernanza en Figma y Storybook, base de 10 células de producto. Trabajo en <b>Figma a nivel avanzado</b> (librerías, variables con modos y Dev Mode), audito consistencia y accesibilidad con <b>criterios WCAG</b> y uso <b>IA</b> para documentar, revisar implementación y preparar el handoff. Colaboro con producto, desarrollo y QA para que lo diseñado llegue a producción tal como se diseñó.</p>
+    <div class="stats">
+      <div class="stat"><p class="n">10</p><p class="l">células de producto consumen el Design System</p></div>
+      <div class="stat"><p class="n">~90%</p><p class="l">de lo que construyen se apoya en la librería</p></div>
+      <div class="stat"><p class="n">89</p><p class="l">componentes primitivos y compuestos en producción</p></div>
+      <div class="stat"><p class="n">113</p><p class="l">tokens de color semánticos, app y web</p></div>
+    </div>
+  </section>
+
+  <section style="margin-bottom:0">
+    <h2>Experiencia</h2>
+    <div class="job main">
+      <span class="logo"><img src="assets/bice.png" alt=""></span>
+      <div>
+        <div class="jh">
+          <p class="jt">Product Designer <span>· BICE VIDA (seguros)</span>
+            <span class="r2">UX/UI Designer <em>2023 – 2026</em> &nbsp;·&nbsp; Product Designer <em>2026</em></span></p>
+          <div class="jd"><span class="pill">may. 2023 – oct. 2026</span><br>Santiago, Chile · Híbrido</div>
+        </div>
+        <p class="sub-h">Design System</p>
+        <ul>
+          <li><b>Design System multimarca:</b> propuse la metodología (diseño atómico) y construí desde cero, junto a desarrollo, el primer Design System de BICE VIDA y Vida Security: foundations, tokens primitivos y semánticos (<b>113 tokens de color semánticos</b>) y <b>89 componentes</b> primitivos y compuestos en producción, en Figma y en Storybook para app y web. Lo lideré hasta la llegada de un líder UI y seguí evolucionándolo hasta que su documentación pudiera leerla una IA (Figma MCP).</li>
+          <li><b>Gobernanza:</b> definí con desarrollo las reglas de entrada y salida de cada componente (Definition of Ready y Definition of Done), con nombres alineados entre Figma y código y revisión UX/UI antes de entrar a la librería. Documentación en <b>Zeroheight</b> desde los kits previos al sistema, y documentación viva en <b>Confluence</b> y en <b>Storybook</b> para app y web.</li>
+          <li><b>Impacto:</b> la librería la consumen las <b>10 células</b> de producto y <b>cerca del 90%</b> de lo que construyen se apoya en ella. Cada componente se define una sola vez, con estados y accesibilidad, en vez de que cada célula lo rehaga.</li>
+          <li><b>Figma:</b> librerías compartidas para todo el equipo, <b>variables con modos por marca</b> (BICE VIDA y Vida Security), componentes con variantes y <b>Dev Mode</b> para el handoff a desarrollo.</li>
+          <li><b>Accesibilidad y auditorías UI:</b> contraste <b>AA/AAA</b> resuelto en los tokens y criterios <b>WCAG</b> en cada componente: jerarquía de títulos, áreas táctiles seguras, foco visible y textos para lectores de pantalla. Hice <b>evaluaciones heurísticas</b> en la mayoría de los productos, documentando hallazgo, heurística incumplida, gravedad y recomendación para priorizar mejoras.</li>
+          <li><b>QA de diseño:</b> revisé cada entrega de desarrollo contra el diseño antes de producción, junto al equipo de QA.</li>
+          <li><b>IA aplicada a UI:</b> creé con Claude <b>dos plugins de Figma</b>: uno de pixel perfect para comparar diseño e implementación y otro que genera historias de usuario a partir del diseño. Dejé los componentes documentados para que una IA los lea vía Figma MCP.</li>
+        </ul>
+        <p class="sub-h">Producto</p>
+        <ul>
+          <li><b>Roma AI:</b> diseñé e implementé un asistente conversacional con IA en el flujo de contratación. Resuelve el <b>90% de las conversaciones</b> sin derivar, bajó un <b>20% las llamadas</b> al call center y un <b>66% las preguntas repetitivas</b>.</li>
+          <li><b>Investigación y usabilidad:</b> en el funnel del Seguro Complementario de Salud reduje el flujo de 10 a 8 pasos (<b>−12% de abandono, +2% de contratación</b>). En la landing de viajes, varias rondas de A/B testing llevaron a <b>+16% de visitas y +2% de contratación</b>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<div class="page p2">
+<aside>
+  <p class="mini-name">Charly Gourves</p>
+  <p class="mini-title">UI Designer · Design Systems</p>
+  <div class="side-sep"></div>
+  <p class="side-h">Educación</p>
+  <div class="edu"><span class="logo"><img src="assets/leones.png" alt=""></span><div><p class="t">Diseño Gráfico Publicitario</p><p class="d">Instituto Los Leones<br>2011 – 2015</p></div></div>
+  <div class="edu"><span class="logo"><img src="assets/ixdf.png" alt=""></span><div><p class="t">Más de 5 cursos de UX/UI</p><p class="d">Interaction Design Foundation<br>2024</p></div></div>
+  <div class="edu"><span class="logo"><img src="assets/certiprof.png" alt=""></span><div><p class="t">Certificación Scrum</p><p class="d">CertiProf · 2022</p></div></div>
+
+  
+  <div class="side-sep"></div>
+  <p class="side-h">Idiomas</p>
+  <div class="lang"><p class="row">Español <span>Nativo</span></p><div class="bar"><i style="width:100%"></i></div></div>
+  <div class="lang"><p class="row">Inglés <span>Intermedio</span></p><div class="bar"><i style="width:58%"></i></div></div>
+</aside>
+
+<main>
+  <section>
+    <h2 class="on">Experiencia anterior</h2>
+    <div class="job small">
+      <span class="logo"><img src="assets/redcapital.png" alt=""></span>
+      <div><div class="jh"><p class="jt">UX/UI Designer <span>· RedCapital (fintech B2B)</span></p><p class="jd">abr. 2022 – may. 2023</p></div>
+      <p class="desc">Interfaces web para productos financieros de empresas, pymes y micropymes.</p></div>
+    </div>
+    <div class="job small">
+      <span class="logo"><img src="assets/biba.png" alt=""></span>
+      <div><div class="jh"><p class="jt">UX/UI Designer <span>· Grupo BIBA</span></p><p class="jd">nov. 2021 – abr. 2022</p></div>
+      <p class="desc">Investigación con usuarios y diseño de producto digital.</p></div>
+    </div>
+    <div class="job small">
+      <span class="logo"><img src="assets/dartel.png" alt=""></span>
+      <div><div class="jh"><p class="jt">UX/UI Designer <span>· Dartel</span></p><p class="jd">feb. 2021 – oct. 2021</p></div>
+      <p class="desc">Diseño de interfaces para productos digitales.</p></div>
+    </div>
+    <div class="job small">
+      <span class="logo"><img src="assets/bd.png" alt=""></span>
+      <div><div class="jh"><p class="jt">CX Designer <span>· Becton Dickinson (salud)</span></p><p class="jd">may. 2017 – feb. 2021</p></div>
+      <p class="desc">Diseño visual y experiencia de cliente.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Proyectos creados con IA</h2>
+    <div class="projs">
+      <div class="job"><p class="jt">PidoHora <span>· app de reservas</span></p>
+        <p class="desc">En desarrollo. Diseño su Design System en Figma con IA vía MCP: variables primitivas y semánticas, componentes documentados para IA, agentes de IA que diseñan con el sistema, auditoría de contraste AA y QA con IA de cada pantalla antes de publicar.</p></div>
+      <div class="job"><p class="jt">Portafolio</p>
+        <p class="desc"><a href="https://charly-gourves.vercel.app"><b>charly-gourves.vercel.app</b></a>: diseñado y construido en Next.js, Tailwind y three.js con Claude y Cursor, con tokens de color que cumplen contraste AA.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Habilidades</h2>
+    <div class="skills2">
+      <div><p class="sk-h">Design Systems</p><div class="chips"><span class="chip">Foundations</span><span class="chip">Tokens primitivos y semánticos</span><span class="chip">Componentes atómicos</span><span class="chip">Sistemas multimarca</span><span class="chip">Documentación</span><span class="chip">Gobernanza (DoR/DoD)</span></div></div>
+      <div><p class="sk-h">Figma avanzado</p><div class="chips"><span class="chip">Librerías compartidas</span><span class="chip">Variables con modos por marca</span><span class="chip">Componentes con variantes</span><span class="chip">Prototipos interactivos</span><span class="chip">Dev Mode</span><span class="chip">Figma MCP</span></div></div>
+      <div><p class="sk-h">Accesibilidad y auditoría UI</p><div class="chips"><span class="chip">WCAG AA/AAA</span><span class="chip">Contraste</span><span class="chip">Jerarquía</span><span class="chip">Foco</span><span class="chip">Áreas táctiles</span><span class="chip">Lectores de pantalla</span><span class="chip">Evaluación heurística</span><span class="chip">QA de diseño</span><span class="chip">Pixel perfect</span></div></div>
+      <div><p class="sk-h">IA</p><div class="chips"><span class="chip">Claude</span><span class="chip">Cursor</span><span class="chip">Figma MCP</span><span class="chip">Plugins de Figma</span><span class="chip">Agentes de IA para documentar, auditar y hacer handoff</span></div></div>
+      <div><p class="sk-h">Frontend</p><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Tailwind</span><span class="chip">React y Next.js apoyado en IA (mi portafolio)</span></div></div>
+      <div><p class="sk-h">UX</p><div class="chips"><span class="chip">Research</span><span class="chip">Entrevistas</span><span class="chip">Usability testing</span><span class="chip">A/B testing</span><span class="chip">Maze</span><span class="chip">Lyssna</span><span class="chip">GA4</span><span class="chip">Pendo</span><span class="chip">Hotjar</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Documentación y gestión</h2>
+    <div class="tools tools6">
+      <div class="tool"><img src="assets/figma.png" alt=""><p class="n">Figma</p><p class="d">UI · Dev Mode</p></div>
+      <div class="tool"><img src="assets/storybook.png" alt=""><p class="n">Storybook</p><p class="d">App y web</p></div>
+      <div class="tool"><span class="tx" style="background:#1F1F24">zh</span><p class="n">Zeroheight</p><p class="d">Documentación</p></div>
+      <div class="tool"><span class="tx" style="background:#1868DB">C</span><p class="n">Confluence</p><p class="d">Documentación</p></div>
+      <div class="tool"><img src="assets/jira.png" alt=""><p class="n">Jira</p><p class="d">Gestión ágil</p></div>
+      <div class="tool"><span class="ia">IA</span><p class="n">Claude · Cursor</p><p class="d">Plugins y agentes</p></div>
+    </div>
+  </section>
+
+  <section style="margin-bottom:0">
+    <a class="case" href="https://charly-gourves.vercel.app/casos/design-system">
+      <div>
+        <p class="k">Ver el caso completo del Design System →</p>
+        <p class="s">Tokens, gobernanza, documentación de componentes y adopción por plataforma.</p>
+        <p class="u">charly-gourves.vercel.app/casos/design-system</p>
+      </div>
+    </a>
+  </section>
+</main>
+</div>
+
+</body>
+</html>
