@@ -147,7 +147,7 @@ export function Options({ items, note }) {
 // ── Hallazgos + hipótesis ──────────────────────────────────────────────
 export function Findings({ items, hypothesis }) {
   return (
-    <div className="not-prose grid gap-4 lg:grid-cols-[1fr_1fr_1fr_1.15fr]">
+    <div className={`not-prose grid gap-4 ${hypothesis ? "lg:grid-cols-[1fr_1fr_1fr_1.15fr]" : "md:grid-cols-3"}`}>
       {items.map((it, i) => (
         <div key={it.t} className="rounded-2xl border border-line bg-surface p-5 md:p-6 flex flex-col">
           <Kicker>Hallazgo {String(i + 1).padStart(2, "0")}</Kicker>
