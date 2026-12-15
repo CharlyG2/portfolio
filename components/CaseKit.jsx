@@ -165,11 +165,11 @@ export function Findings({ items, hypothesis }) {
   );
 }
 
-export function Hypothesis({ si, entonces, medida }) {
+export function Hypothesis({ si, entonces, medida, horizontal = false }) {
   return (
     <div className="rounded-2xl bg-ink p-5 md:p-6 text-paper">
       <Kicker dark>Hipótesis</Kicker>
-      <dl className="mt-4 space-y-3 text-[15px] leading-snug">
+      <dl className={`mt-4 text-[15px] leading-snug ${horizontal ? "grid gap-4 md:grid-cols-3 md:gap-8 [&>div]:!border-t-0 [&>div]:!pt-0" : "space-y-3"}`}>
         <div>
           <dt className="font-sans tabular-nums text-[11px] uppercase tracking-[0.08em]" style={{ color: ON_INK }}>Si</dt>
           <dd className="mt-1 text-paper">{si}</dd>
@@ -240,10 +240,10 @@ export function HubDiagram({ inputsLabel, inputs, hub, outputsLabel, outputs }) 
 }
 
 // ── Pasos en línea (proceso) ───────────────────────────────────────────
-export function Steps({ items, footer }) {
+export function Steps({ items, footer, cols = 3 }) {
   return (
     <div className="not-prose">
-      <ol className="grid gap-3 md:grid-cols-3">
+      <ol className={`grid gap-3 ${cols === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
         {items.map((s, i) => (
           <li key={s.t} className="relative rounded-2xl border border-line bg-surface p-5 md:p-6">
             <div className="flex items-center gap-3">
@@ -255,7 +255,7 @@ export function Steps({ items, footer }) {
             <p className="mt-4 font-serif text-lg text-ink leading-snug">{s.t}</p>
             <p className="mt-1.5 text-sm text-muted leading-snug">{s.d}</p>
             {i < items.length - 1 && (
-              <span aria-hidden="true" className="hidden md:flex absolute -right-[18px] top-9 z-10 h-6 w-6 items-center justify-center rounded-full bg-paper text-xs text-mutedLight">
+              <span aria-hidden="true" className={`hidden ${cols === 4 ? "lg:flex" : "md:flex"} absolute -right-[18px] top-9 z-10 h-6 w-6 items-center justify-center rounded-full bg-paper text-xs text-mutedLight`}>
                 →
               </span>
             )}
@@ -377,7 +377,7 @@ export function StepFlow({ label, steps, legend }) {
           return (
           <li key={s.t} className="relative lg:flex-1 lg:min-w-0 lg:pr-3">
             <div className={`h-full rounded-xl border px-3 py-3 ${tones[s.tone || "default"]}`}>
-              <span className="block font-sans tabular-nums text-[11px] opacity-80">{removed ? "—" : String(n).padStart(2, "0")}</span>
+              <span className="block font-sans tabular-nums text-[11px]">{removed ? "—" : String(n).padStart(2, "0")}</span>
               <span className={`mt-1 block text-[13px] font-medium leading-snug ${removed ? "line-through" : ""}`}>{s.t}</span>
               {s.note && <span className="mt-1.5 block text-[11px] leading-snug">{s.note}</span>}
             </div>
@@ -449,5 +449,66 @@ export function Archetypes({ items, note }) {
       </ul>
       {note && <p className="mt-3 font-sans tabular-nums text-xs text-mutedLight">{note}</p>}
     </div>
+  );
+}
+
+// ── Barras comparadas: diseñado vs en producción, etc. ─────────────────
+export function PairBars({ title, rows, keys, note }) {
+  const max = Math.max(...rows.flatMap((r) => keys.map((k) => r[k.k])));
+  const tone = ["bg-mutedLight/40", "bg-signal"];
+  return (
+    <figure className="not-prose rounded-2xl border border-line bg-surface p-5 md:p-7">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <p className="font-sans tabular-nums text-[11px] uppercase tracking-[0.08em] text-signalInk">{title}</p>
+        <ul className="flex gap-4">
+          {keys.map((k, i) => (
+            <li key={k.k} className="flex items-center gap-1.5 text-xs text-muted">
+              <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-sm ${tone[i]}`} />
+              {k.l}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="mt-5 space-y-5">
+        {rows.map((r) => (
+          <div key={r.l}>
+            <p className="text-[15px] font-medium text-ink">{r.l}</p>
+            <div className="mt-2 space-y-1.5">
+              {keys.map((k, i) => (
+                <div key={k.k} className="grid grid-cols-[1fr_auto] items-center gap-3">
+                  <span className="h-3 rounded-full bg-paperSoft overflow-hidden">
+                    <span className={`block h-full rounded-full ${tone[i]}`} style={{ width: `${(r[k.k] / max) * 100}%` }} />
+                  </span>
+                  <span className="w-24 font-sans tabular-nums text-xs text-muted">
+                    <span className="font-serif text-base font-semibold text-ink">{r[k.k]}</span> {k.short}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      {note && <figcaption className="mt-4 font-sans tabular-nums text-xs text-mutedLight">{note}</figcaption>}
+    </figure>
+  );
+}
+
+// ── Recorte de captura alta: muestra el inicio y abre completa ─────────
+export function TallShot({ src, alt, caption, width, height, maxH = 560 }) {
+  // Solo se recorta (y se ofrece "ver completa") si la imagen es alta.
+  const clipped = height / width > 1.2;
+  return (
+    <figure className="not-prose">
+      <a href={src} target="_blank" rel="noopener" className="group relative block overflow-hidden rounded-xl border border-line bg-paperSoft" style={clipped ? { maxHeight: maxH } : undefined}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} width={width} height={height} loading="lazy" className="block w-full h-auto" />
+        {clipped && (
+        <span className="absolute inset-x-0 bottom-0 flex h-24 items-end justify-center bg-gradient-to-t from-ink/70 to-transparent pb-3">
+          <span className="rounded-full bg-surface px-3 py-1 text-xs font-medium text-ink group-hover:bg-paper">Ver completa ↗</span>
+        </span>
+        )}
+      </a>
+      {caption && <figcaption className="mt-3 text-xs text-mutedLight font-sans tabular-nums">{caption}</figcaption>}
+    </figure>
   );
 }

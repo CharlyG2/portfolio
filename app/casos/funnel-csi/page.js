@@ -103,7 +103,7 @@ function SynthFlow() {
 
 // Flujo real según Charles (2026-12-15). "Datos de reembolso" es la cuenta
 // bancaria donde llega el reembolso: se sacó de la contratación.
-// PENDIENTE confirmar: posición de Dirección y qué otro cambio lleva a 8.
+// Confirmado: se fusionaron datos personales y de contacto (10 → 8).
 const FLOW_BEFORE = [
   { t: "Datos personales" },
   { t: "Datos de contacto" },
@@ -204,8 +204,8 @@ export default function FunnelCase() {
         <Archetypes
           items={[
             { t: "La madre", tag: "Ya existía" },
-            { t: "El héroe", tag: "Lo creé" },
-            { t: "El sabio", tag: "Lo creé" },
+            { t: "El héroe", tag: "Lo creé", age: "25 a 35 años", d: "Familia joven." },
+            { t: "El sabio", tag: "Lo creé", age: "45 años o más", d: "Personas con rentas vitalicias." },
           ]}
           note="Arquetipos usados para generar los usuarios sintéticos de este flujo."
         />
