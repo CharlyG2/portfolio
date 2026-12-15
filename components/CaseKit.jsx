@@ -512,3 +512,71 @@ export function TallShot({ src, alt, caption, width, height, maxH = 560 }) {
     </figure>
   );
 }
+
+// ── Benchmark: con quién y en qué se comparó ───────────────────────────
+export function Benchmark({ competitors, criteria, extra, note }) {
+  return (
+    <figure className="not-prose grid gap-4 lg:grid-cols-[1.15fr_1fr]">
+      <div className="rounded-2xl border border-line bg-surface p-5 md:p-7 flex flex-col">
+        <div className="flex items-baseline justify-between gap-3">
+          <Kicker>Competidores revisados</Kicker>
+          <span className="font-serif text-2xl font-semibold tabular-nums text-ink">{competitors.length}</span>
+        </div>
+        <ul className="mt-5 mb-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {competitors.map((c) => (
+            <li key={c} className="flex min-h-[56px] items-center justify-center rounded-xl border border-line bg-paper px-3 py-2 text-center text-sm font-medium text-ink leading-tight">
+              {c}
+            </li>
+          ))}
+        </ul>
+        {extra && (
+          <div className="mt-5 lg:mt-auto flex flex-wrap items-center gap-2 border-t border-line pt-4">
+            <span className="font-sans tabular-nums text-xs text-muted mr-1">{extra.label}</span>
+            {extra.chips.map((c) => (
+              <span key={c} className="rounded-full border border-line bg-paper px-3 py-1 text-xs text-ink">{c}</span>
+            ))}
+          </div>
+        )}
+      </div>
+      <div className="rounded-2xl bg-ink p-5 md:p-7 text-paper">
+        <Kicker dark>Qué comparé en cada uno</Kicker>
+        <ol className="mt-5 space-y-2.5">
+          {criteria.map((c, i) => (
+            <li key={c.t} className="flex items-start gap-3 rounded-xl border border-white/10 p-3.5">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#5FE3D0] text-ink">
+                <Icon name={c.icon} className="h-4 w-4" />
+              </span>
+              <span>
+                <span className="block text-[15px] font-medium text-paper">{c.t}</span>
+                {c.d && <span className="block text-[13px] leading-snug mt-0.5" style={{ color: ON_INK }}>{c.d}</span>}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      {note && <figcaption className="lg:col-span-2 font-sans tabular-nums text-xs text-mutedLight">{note}</figcaption>}
+    </figure>
+  );
+}
+
+// ── Línea de iteraciones (rondas de A/B, sprints) ──────────────────────
+export function Rounds({ items, result }) {
+  return (
+    <ol className="not-prose relative grid gap-3 md:grid-cols-4">
+      {items.map((r, i) => (
+        <li key={r.t} className="relative rounded-2xl border border-line bg-surface p-5">
+          <Kicker>{r.k || `Ronda ${i + 1}`}</Kicker>
+          <p className="mt-3 font-serif text-lg leading-snug text-ink">{r.t}</p>
+          {r.d && <p className="mt-1.5 text-sm text-muted leading-snug">{r.d}</p>}
+        </li>
+      ))}
+      {result && (
+        <li className="rounded-2xl bg-ink p-5 text-paper">
+          <Kicker dark>{result.k}</Kicker>
+          <p className="mt-3 font-serif text-lg leading-snug text-paper">{result.t}</p>
+          {result.d && <p className="mt-1.5 text-sm leading-snug" style={{ color: ON_INK }}>{result.d}</p>}
+        </li>
+      )}
+    </ol>
+  );
+}
