@@ -1,6 +1,8 @@
 import { pageMetadata } from "@/lib/seo";
 import CaseLayout, { CaseHeader, CaseSection } from "@/components/CaseLayout";
 import HowIBuiltThis from "@/components/HowIBuiltThis";
+import Screenshot from "@/components/Screenshot";
+import { Rounds, Steps, Learnings } from "@/components/CaseKit";
 
 export const metadata = pageMetadata({
   title: "Este portafolio: proceso y sistema — Charly Gourves",
@@ -9,103 +11,123 @@ export const metadata = pageMetadata({
   path: "/casos/este-portafolio",
 });
 
+function TypeSystem() {
+  return (
+    <div className="not-prose grid gap-4 md:grid-cols-2">
+      <div className="rounded-2xl bg-ink p-6 md:p-8 text-paper">
+        <p className="font-sans tabular-nums text-[11px] uppercase tracking-[0.08em] text-[#5FE3D0]">Fraunces · títulos y cifras</p>
+        <p className="mt-4 font-serif text-6xl md:text-7xl font-semibold leading-none">Aa 90%</p>
+        <p className="mt-4 text-sm text-[#D9D0C1]">Títulos, cifras y la identidad del museo.</p>
+      </div>
+      <div className="rounded-2xl border border-line bg-surface p-6 md:p-8">
+        <p className="font-sans tabular-nums text-[11px] uppercase tracking-[0.08em] text-signalInk">Inter · lectura e interfaz</p>
+        <p className="mt-4 font-sans text-6xl md:text-7xl font-medium leading-none text-ink tracking-tight">Aa 123</p>
+        <p className="mt-4 text-sm text-muted">Lectura, interfaz, etiquetas y datos con cifras tabulares.</p>
+      </div>
+      <p className="md:col-span-2 font-sans tabular-nums text-xs text-mutedLight">
+        Solo dos familias: la jerarquía sale del peso, el tamaño y el espaciado, no de sumar fuentes. Más consistente y más liviano de cargar.
+      </p>
+    </div>
+  );
+}
+
 export default function PortfolioCase() {
   return (
     <CaseLayout slug="este-portafolio">
       <CaseHeader
         eyebrow="bonus · este portafolio"
         title="Este mismo portafolio, como caso de estudio"
-        tldr="Dirigí cada decisión de diseño (paleta, tipografía, estructura, copy e interacciones) e iteré con Claude para implementar el código, con Cursor para probarlo en local y GitHub Desktop + Vercel para publicarlo."
+        tldr="Dirigí cada decisión de diseño (paleta, tipografía, estructura, copy e interacciones) e iteré con Claude para implementar el código, con Cursor para probarlo y GitHub Desktop + Vercel para publicarlo."
         stats={[
           { n: "5", l: "secciones rediseñadas por feedback real" },
           { n: "3", l: "herramientas en el flujo: Claude, Cursor, GitHub Desktop" },
           { n: "2", l: "tipografías en todo el sitio, dentro de un sistema de diseño propio" },
         ]}
+        summary={[
+          { k: "Problema", t: "Un CV no muestra cómo pienso ni cómo reacciono cuando algo no funciona." },
+          { k: "Lo que hice", t: "Dirigí cada decisión de diseño y usé IA para implementar, revisando cada resultado." },
+          { k: "Resultado", t: "Un museo 3D que se recorre, una versión rápida para leer y un sitio medido como producto." },
+        ]}
       />
 
-      <CaseSection tag="contexto" title="Un PDF no alcanza para mostrar cómo trabajo">
-        <p>
-          Un CV no muestra cómo pienso ni cómo reacciono cuando algo no
-          funciona. Por eso construí el portafolio dirigiendo cada decisión
-          de diseño y usando IA para la implementación: un flujo que, de
-          paso, muestra cómo trabajo hoy.
+      <CaseSection
+        wide
+        tag="resultado"
+        title="Un museo que se recorre, y una versión rápida para leer"
+        lead="Cada caso de estudio es una obra con su ficha y su resultado. Para quien prefiere leer rápido, el mismo contenido vive en la versión rápida."
+      >
+        <div className="grid gap-4 md:grid-cols-[1.4fr_1fr] items-start">
+          <Screenshot src="/images/portafolio/museo.jpg" alt="Portada del portafolio: un museo 3D con los casos de estudio como obras" caption="El museo: cada obra es un proyecto" width={1440} height={860} />
+          <Screenshot src="/images/portafolio/version-rapida.jpg" alt="Versión rápida del portafolio, con el nombre y los títulos en tipografía grande" caption="La versión rápida, para leer sin recorrer" width={1440} height={860} />
+        </div>
+      </CaseSection>
+
+      <CaseSection
+        wide
+        tag="proceso"
+        title="Iterar de verdad, no aceptar la primera versión"
+        lead="La portada pasó por más de ocho versiones. Estas son algunas de las que se descartaron."
+      >
+        <Rounds
+          items={[
+            { k: "Versión", t: "Texto a dos columnas" },
+            { k: "Versión", t: "Collage de capturas" },
+            { k: "Versión", t: "Hero tipográfico con paralaje" },
+          ]}
+          result={{ k: "Hoy", t: "Un museo 3D", d: "Ninguna versión anterior mostraba el trabajo como yo quería." }}
+        />
+        <p className="font-sans tabular-nums text-xs text-mutedLight">
+          Hubo un momento en que prioricé los efectos por sobre la claridad y tuve que revertir antes de seguir. Saber cuándo cortar un camino también es criterio de producto.
         </p>
       </CaseSection>
 
-      <CaseSection tag="proceso" title="Iterar de verdad, no aceptar la primera versión">
-        <p>
-          La portada pasó por más de ocho versiones: texto a dos columnas,
-          collage de capturas, fondo oscuro con manchas de color, un hero
-          tipográfico con paralaje. Ninguna mostraba el trabajo como yo
-          quería, así que el sitio terminó convirtiéndose en un museo 3D
-          que se recorre: cada caso de estudio es una obra, con su ficha y
-          su resultado. Para quien prefiere leer rápido, el mismo contenido
-          vive en la versión rápida.
-        </p>
-        <p>
-          Varias direcciones se descartaron por completo cuando dejaron de
-          funcionar, incluido un momento en el que prioricé los efectos por
-          sobre la claridad y tuve que revertir a una versión más simple antes
-          de seguir. Ese tipo de decisión también es parte del criterio de
-          producto: saber cuándo un camino no está funcionando y cortar a
-          tiempo.
-        </p>
-      </CaseSection>
-
-      <CaseSection tag="cómo lo hice" title="Diseñar y dirigir la implementación con IA">
-        <p>
-          No vengo del desarrollo, pero tenía claro cómo quería que se
-          sintiera la experiencia. En vez de aprender React desde cero, dirigí cada
-          decisión de diseño y usé Claude para escribir el código,
-          revisando cada resultado. Así fue el flujo, paso a paso:
-        </p>
+      <CaseSection
+        wide
+        tag="cómo lo hice"
+        title="Diseñar y dirigir la implementación con IA"
+        lead="No vengo del desarrollo. En vez de aprender React desde cero, dirigí cada decisión y usé Claude para escribir el código, revisando cada resultado."
+      >
         <HowIBuiltThis />
       </CaseSection>
 
-      <CaseSection tag="sistema" title="Un Design System pequeño, pero real">
-        <p>
-          El sitio tiene su propio sistema de tokens: una paleta de color
-          por caso de estudio (cada proyecto tiene su propia identidad
-          visual), tipografía y componentes reutilizables. La tipografía se
-          resuelve con solo dos familias, como en un producto real: Fraunces
-          para títulos, cifras y la identidad del museo, e Inter para todo lo
-          demás (lectura, interfaz, etiquetas y datos con cifras tabulares).
-          La jerarquía sale del peso, el tamaño y el espaciado, no de sumar
-          fuentes, lo que hace el sistema más consistente y más liviano de
-          cargar. Es el mismo principio con el que he trabajado los Design
-          Systems a lo largo de mi trayectoria, aplicado ahora a un proyecto
-          propio.
-        </p>
+      <CaseSection
+        wide
+        tag="sistema"
+        title="Un Design System pequeño, pero real"
+        lead="Tokens propios, una paleta por caso de estudio y componentes reutilizables, con el mismo principio con el que he trabajado los Design Systems a lo largo de mi trayectoria."
+      >
+        <TypeSystem />
       </CaseSection>
 
       <div id="medicion" className="scroll-mt-20">
-        <CaseSection tag="medición" title="Si lo diseño, lo mido: también mi portafolio">
-          <p>
-            El sitio está medido como cualquier producto: Google Analytics 4 y
-            Vercel Web Analytics registran visitas, países, tiempo de atención y
-            qué casos se leen más. Además mido eventos propios, que son el
-            funnel real del portafolio: qué obras del museo se abren, cuántas
-            veces se descarga el CV y cuándo alguien me contacta por correo,
-            WhatsApp o LinkedIn.
-          </p>
-          <p>
-            Las cifras de la portada salen en vivo de GA4 y se actualizan cada
-            hora. Mientras el tráfico es bajo no muestro el conteo de visitas,
-            sino la calidad de la atención (tiempo por visita y países), que es
-            lo que de verdad dice si el contenido funciona.
+        <CaseSection
+          wide
+          tag="medición"
+          title="Si lo diseño, lo mido: también mi portafolio"
+          lead="El sitio está medido como cualquier producto, con eventos propios que son el funnel real del portafolio."
+        >
+          <Steps
+            cols={4}
+            items={[
+              { icon: "globe", t: "Visitas y atención", d: "GA4 y Vercel Web Analytics: países, tiempo y casos más leídos." },
+              { icon: "map", t: "Obras abiertas", d: "Qué obras del museo se abren." },
+              { icon: "list", t: "Descargas del CV", d: "Cuántas veces se descarga." },
+              { icon: "chat", t: "Contacto", d: "Correo, WhatsApp o LinkedIn." },
+            ]}
+          />
+          <p className="font-sans tabular-nums text-xs text-mutedLight">
+            Las cifras de la portada salen en vivo de GA4 cada hora. Mientras el tráfico es bajo, muestro la calidad de la atención (tiempo por visita y países) en vez del conteo de visitas.
           </p>
         </CaseSection>
       </div>
 
-      <CaseSection tag="aprendizajes" title="Dirigir bien también es una habilidad de producto">
-        <p>
-          Construir este sitio confirmó algo que ya sabía gracias a la
-          experiencia que he ido ganando durante años: la calidad de un producto no depende de quién
-          escribe cada línea de código, depende de quién toma las
-          decisiones correctas y sabe cuándo pedir un cambio. Ese fue mi
-          trabajo aquí y es, en el fondo, el mismo trabajo que hago todos
-          los días como Product Designer.
-        </p>
+      <CaseSection wide tag="aprendizajes" title="Dirigir bien también es una habilidad de producto">
+        <Learnings
+          items={[
+            { t: "La calidad depende de quién decide.", d: "No de quién escribe cada línea de código, sino de quién toma las decisiones correctas y sabe cuándo pedir un cambio." },
+            { t: "Es el mismo trabajo de todos los días.", d: "Dirigir, revisar y decidir: lo que hago como Product Designer, aplicado a un proyecto propio." },
+          ]}
+        />
       </CaseSection>
     </CaseLayout>
   );
