@@ -2,7 +2,7 @@ import { pageMetadata } from "@/lib/seo";
 import CaseLayout, { CaseHeader, CaseSection } from "@/components/CaseLayout";
 import MobileGallery from "@/components/MobileGallery";
 import Screenshot from "@/components/Screenshot";
-import { Findings, Steps } from "@/components/CaseKit";
+import { Findings, Steps, InfoCards } from "@/components/CaseKit";
 
 export const metadata = pageMetadata({
   title: "PidoHora: proyecto personal en progreso — Charly Gourves",
@@ -246,15 +246,7 @@ export default function PidoHoraCase() {
         title="Decidir antes de construir"
         lead="Antes de escalar el prototipo hice una auditoría y dejé cada decisión escrita, con lo que se descartó y por qué."
       >
-        <ul className="not-prose grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {DECISIONS.map((d) => (
-            <li key={d.k} className="rounded-2xl border border-line bg-surface p-5">
-              <p className="font-sans tabular-nums text-[11px] uppercase tracking-[0.08em] text-signalInk">{d.k}</p>
-              <p className="mt-3 font-serif text-lg leading-snug text-ink">{d.t}</p>
-              <p className="mt-1.5 text-sm text-muted leading-snug">{d.d}</p>
-            </li>
-          ))}
-        </ul>
+        <InfoCards cols={4} items={DECISIONS} />
         <a
           href={REPO}
           target="_blank"

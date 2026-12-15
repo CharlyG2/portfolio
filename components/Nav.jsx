@@ -11,7 +11,7 @@ export default function Nav() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-line bg-paper/85 backdrop-blur-md">
       <div className="max-w-content mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-baseline gap-2.5 text-ink">
+        <Link href="/" className="flex items-baseline gap-2.5 py-3 text-ink">
           <span className="font-serif font-semibold text-[15px]">Charly Gourves</span>
           <span className="hidden md:inline font-sans tabular-nums text-[11px] uppercase tracking-[0.14em] text-rust">
             {PROFILE.role.es}

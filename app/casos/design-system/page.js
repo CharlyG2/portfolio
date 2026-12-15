@@ -11,6 +11,7 @@ import {
   TallShot,
   Learnings,
   More,
+  InfoCards,
 } from "@/components/CaseKit";
 
 export const metadata = pageMetadata({
@@ -245,19 +246,14 @@ export default function DesignSystemCase() {
         title="Documentado para personas y para una IA"
         lead="Las dos necesitan saber qué es un componente, para qué sirve y cuándo no usarlo."
       >
-        <ul className="not-prose grid gap-4 md:grid-cols-3">
-          {[
+        <InfoCards
+          highlight={2}
+          items={[
             { k: "nombres", t: "Nombres que explican el uso, no el color.", d: "Tokens semánticos y componentes legibles para cualquiera." },
             { k: "reglas", t: "Cuándo usar y cuándo no.", d: "Anatomía y estados escritos en cada componente." },
             { k: "figma mcp", t: "Conectado a herramientas de IA.", d: "Con Figma MCP, la IA lee componentes y tokens desde el archivo." },
-          ].map((c, i) => (
-            <li key={c.k} className={`rounded-2xl p-5 md:p-6 ${i === 2 ? "bg-ink text-paper" : "border border-line bg-surface"}`}>
-              <p className={`font-sans tabular-nums text-[11px] uppercase tracking-[0.08em] ${i === 2 ? "text-[#5FE3D0]" : "text-signalInk"}`}>{c.k}</p>
-              <p className={`mt-3 font-serif text-lg leading-snug ${i === 2 ? "text-paper" : "text-ink"}`}>{c.t}</p>
-              <p className={`mt-1.5 text-sm leading-snug ${i === 2 ? "text-[#D9D0C1]" : "text-muted"}`}>{c.d}</p>
-            </li>
-          ))}
-        </ul>
+          ]}
+        />
         <p className="font-sans tabular-nums text-xs text-mutedLight">En la etapa final trabajamos en alinear los nombres de Figma con los de código, para encontrar el mismo componente con el mismo nombre en los dos lados.</p>
       </CaseSection>
 

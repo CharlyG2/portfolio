@@ -580,3 +580,27 @@ export function Rounds({ items, result }) {
     </ol>
   );
 }
+
+// ── Tarjetas simples: etiqueta, idea y una línea de apoyo ──────────────
+// `highlight`: índice de la tarjeta que va en oscuro (opcional).
+export function InfoCards({ items, cols = 3, highlight = -1 }) {
+  const grid = { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4" }[cols];
+  return (
+    <ul className={`not-prose grid gap-4 ${grid}`}>
+      {items.map((c, i) => {
+        const dark = i === highlight;
+        return (
+          <li key={c.k} className={`rounded-2xl p-5 md:p-6 ${dark ? "bg-ink text-paper" : "border border-line bg-surface"}`}>
+            <Kicker dark={dark}>{c.k}</Kicker>
+            <p className={`mt-3 font-serif text-lg md:text-xl leading-snug ${dark ? "text-paper" : "text-ink"}`}>{c.t}</p>
+            {c.d && (
+              <p className={`mt-1.5 text-sm leading-snug ${dark ? "" : "text-muted"}`} style={dark ? { color: ON_INK } : undefined}>
+                {c.d}
+              </p>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}

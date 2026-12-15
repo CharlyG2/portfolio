@@ -3,6 +3,7 @@ import CaseLayout, { CaseHeader, CaseSection } from "@/components/CaseLayout";
 import {
   StepFlow,
   Archetypes,
+  InfoCards,
   Methods,
   Findings,
   KpiBoard,
@@ -229,18 +230,13 @@ export default function FunnelCase() {
         title="Pedir cada dato en el momento en que hace falta"
         lead="Dos leyes de UX como criterio, no como excusa."
       >
-        <ul className="not-prose grid gap-4 md:grid-cols-2">
-          {[
+        <InfoCards
+          cols={2}
+          items={[
             { k: "Ley de Hick", t: "Más pasos y opciones, más esfuerzo para decidir.", d: "Cada paso que no aporta a la decisión de contratar es candidato a salir del flujo." },
             { k: "Ley de Miller", t: "Retenemos poca información a la vez.", d: "Pedir muchos tipos de datos seguidos satura antes de llegar al final." },
-          ].map((l) => (
-            <li key={l.k} className="rounded-2xl border border-line bg-surface p-5 md:p-6">
-              <p className="font-sans tabular-nums text-[11px] uppercase tracking-[0.08em] text-signalInk">{l.k}</p>
-              <p className="mt-3 font-serif text-xl leading-snug text-ink">{l.t}</p>
-              <p className="mt-2 text-sm text-muted leading-snug">{l.d}</p>
-            </li>
-          ))}
-        </ul>
+          ]}
+        />
         <div className="rounded-2xl border border-line bg-paperSoft/60 p-4 sm:p-6 space-y-8">
           <StepFlow label="Antes" steps={FLOW_BEFORE} />
           <StepFlow
