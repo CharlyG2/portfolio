@@ -1,0 +1,355 @@
+// Kit visual de los casos: piezas que reemplazan párrafos por diagramas,
+// tarjetas y tableros. Todas son HTML/SVG con los tokens del sitio, así se
+// ven nítidas en celular, pasan contraste AA y el texto sigue siendo
+// legible para buscadores y lectores de pantalla.
+
+const MINT = "#5FE3D0";
+const ON_INK = "#D9D0C1";
+
+// ── Íconos simples (trazo 1.6, 24px) ────────────────────────────────────
+const ICONS = {
+  phone: "M6.6 3.5h2.6l1.3 4-2 1.3a11 11 0 0 0 6.7 6.7l1.3-2 4 1.3v2.6a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.6 5.5a2 2 0 0 1 2-2Z",
+  globe: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-9 9h18M12 3c2.5 2.6 3.7 5.6 3.7 9S14.5 18.4 12 21M12 3C9.5 5.6 8.3 8.6 8.3 12s1.2 6.4 3.7 9",
+  exit: "M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10",
+  chat: "M4 5h16v11H9l-5 4V5Z M8 9.5h8M8 12.5h5",
+  db: "M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3Zm-8 3v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3",
+  heart: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z",
+  headset: "M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v5H5a1 1 0 0 1-1-1v-4Zm16 0h-3v5h2a1 1 0 0 0 1-1v-4ZM17 19c0 1-1.5 2-5 2",
+  scale: "M12 4v16M5 20h14M6 8h12M6 8l-3 6a3 3 0 0 0 6 0L6 8Zm12 0-3 6a3 3 0 0 0 6 0l-3-6Z",
+  coin: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm2.8 6.2c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2s1.2 1.7 2.8 2c1.6.3 2.8.9 2.8 2.1s-1.2 2.1-2.8 2.1c-1.3 0-2.4-.6-2.9-1.5M12 6.5v11",
+  shield: "M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Zm-3 9 2 2 4-4",
+  check: "M5 12.5 10 17l9-10",
+  list: "M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01",
+  flow: "M6 4v5a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3v5M6 4 3.5 6.5M6 4l2.5 2.5M18 20l-2.5-2.5M18 20l2.5-2.5",
+  map: "M9 4 3 6.5v13.5L9 17.5l6 2.5 6-2.5V4l-6 2.5L9 4Zm0 0v13.5m6-11v13.5",
+};
+
+export function Icon({ name, className = "h-5 w-5" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d={ICONS[name]} />
+    </svg>
+  );
+}
+
+function Kicker({ children, dark = false, className = "" }) {
+  return (
+    <p className={`font-sans tabular-nums text-[11px] uppercase tracking-[0.08em] ${dark ? "text-[#5FE3D0]" : "text-signalInk"} ${className}`}>
+      {children}
+    </p>
+  );
+}
+
+// ── Resumen de 10 segundos: Problema → Lo que hice → Resultado ─────────
+export function CaseSummary({ items }) {
+  return (
+    <ol className="enter mt-12 grid gap-3 md:grid-cols-3 md:gap-0 max-w-5xl" style={{ "--d": "420ms" }}>
+      {items.map((it, i) => {
+        const last = i === items.length - 1;
+        return (
+          <li
+            key={it.k}
+            className={`relative rounded-2xl p-5 md:p-6 ${
+              last ? "bg-ink text-paper" : "border border-line bg-surface"
+            } ${i === 0 ? "md:rounded-r-none" : ""} ${i === 1 ? "md:rounded-none md:border-l-0" : ""} ${last ? "md:rounded-l-none" : ""}`}
+          >
+            <Kicker dark={last}>
+              {String(i + 1).padStart(2, "0")} · {it.k}
+            </Kicker>
+            <p className={`mt-3 text-[15px] leading-snug ${last ? "text-paper" : "text-ink"}`}>{it.t}</p>
+            {!last && (
+              <span aria-hidden="true" className="hidden md:flex absolute -right-3.5 top-1/2 -translate-y-1/2 z-10 h-7 w-7 items-center justify-center rounded-full border border-line bg-paper text-xs text-muted">
+                →
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+// ── Antes / después ─────────────────────────────────────────────────────
+export function BeforeAfter({ before, after }) {
+  return (
+    <div className="not-prose grid gap-4 md:grid-cols-2">
+      <div className="rounded-2xl border border-line bg-paperSoft/60 p-5 md:p-7">
+        <Kicker className="!text-roseInk">Antes · {before.label}</Kicker>
+        <ul className="mt-5 space-y-3">
+          {before.items.map((it) => (
+            <li key={it.t} className="flex items-start gap-3 rounded-xl border border-line bg-surface p-4">
+              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FBE4E8] text-roseInk">
+                <Icon name={it.icon} className="h-[18px] w-[18px]" />
+              </span>
+              <span>
+                <span className="block text-[15px] font-medium text-ink">{it.t}</span>
+                {it.d && <span className="block text-sm text-muted mt-0.5 leading-snug">{it.d}</span>}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="rounded-2xl bg-ink p-5 md:p-7 text-paper flex flex-col">
+        <Kicker dark>Después · {after.label}</Kicker>
+        <div className="mt-5 space-y-3 md:my-auto md:pt-5">
+          {after.items.map((it, i) => (
+            <div key={it.t} className={`flex items-start gap-3 rounded-xl p-4 ${i % 2 ? "ml-6 bg-[#2E2822]" : "mr-6 border border-[#5FE3D0]/35"}`}>
+              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#5FE3D0] text-ink">
+                <Icon name={it.icon} className="h-[18px] w-[18px]" />
+              </span>
+              <span>
+                <span className="block text-[15px] font-medium text-paper">{it.t}</span>
+                {it.d && <span className="block text-sm mt-0.5 leading-snug" style={{ color: ON_INK }}>{it.d}</span>}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Opciones evaluadas: descartadas vs elegida ─────────────────────────
+export function Options({ items, note }) {
+  return (
+    <div className="not-prose">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {items.map((it) => (
+          <li
+            key={it.t}
+            className={`rounded-2xl p-5 ${it.chosen ? "bg-ink text-paper" : "border border-dashed border-lineLight bg-surface"}`}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <Kicker dark={it.chosen} className={it.chosen ? "" : "!text-muted"}>
+                {it.chosen ? "Elegida" : "Descartada"}
+              </Kicker>
+              <span
+                aria-hidden="true"
+                className={`flex h-6 w-6 items-center justify-center rounded-full text-xs ${
+                  it.chosen ? "bg-[#5FE3D0] text-ink" : "border border-lineLight text-muted"
+                }`}
+              >
+                {it.chosen ? "✓" : "✕"}
+              </span>
+            </div>
+            <p className={`mt-4 font-serif text-lg leading-snug ${it.chosen ? "text-paper" : "text-ink"}`}>{it.t}</p>
+            <p className={`mt-2 text-sm leading-snug ${it.chosen ? "" : "text-muted"}`} style={it.chosen ? { color: ON_INK } : undefined}>
+              {it.d}
+            </p>
+          </li>
+        ))}
+      </ul>
+      {note && <p className="mt-3 font-sans tabular-nums text-xs text-mutedLight">{note}</p>}
+    </div>
+  );
+}
+
+// ── Hallazgos + hipótesis ──────────────────────────────────────────────
+export function Findings({ items, hypothesis }) {
+  return (
+    <div className="not-prose grid gap-4 lg:grid-cols-[1fr_1fr_1fr_1.15fr]">
+      {items.map((it, i) => (
+        <div key={it.t} className="rounded-2xl border border-line bg-surface p-5 md:p-6 flex flex-col">
+          <Kicker>Hallazgo {String(i + 1).padStart(2, "0")}</Kicker>
+          {it.icon && (
+            <span className="mt-4 flex h-10 w-10 items-center justify-center rounded-full bg-paperSoft text-rust">
+              <Icon name={it.icon} />
+            </span>
+          )}
+          <p className="mt-4 font-serif text-lg leading-snug text-ink">{it.t}</p>
+          {it.src && <p className="mt-auto pt-4 font-sans tabular-nums text-[11px] text-mutedLight">Fuente: {it.src}</p>}
+        </div>
+      ))}
+      {hypothesis && <Hypothesis {...hypothesis} />}
+    </div>
+  );
+}
+
+export function Hypothesis({ si, entonces, medida }) {
+  return (
+    <div className="rounded-2xl bg-ink p-5 md:p-6 text-paper">
+      <Kicker dark>Hipótesis</Kicker>
+      <dl className="mt-4 space-y-3 text-[15px] leading-snug">
+        <div>
+          <dt className="font-sans tabular-nums text-[11px] uppercase tracking-[0.08em]" style={{ color: ON_INK }}>Si</dt>
+          <dd className="mt-1 text-paper">{si}</dd>
+        </div>
+        <div>
+          <dt className="font-sans tabular-nums text-[11px] uppercase tracking-[0.08em]" style={{ color: ON_INK }}>Entonces</dt>
+          <dd className="mt-1 text-paper">{entonces}</dd>
+        </div>
+        {medida && (
+          <div className="pt-3 border-t border-white/15">
+            <dt className="font-sans tabular-nums text-[11px] uppercase tracking-[0.08em]" style={{ color: ON_INK }}>Lo medimos con</dt>
+            <dd className="mt-1" style={{ color: MINT }}>{medida}</dd>
+          </div>
+        )}
+      </dl>
+    </div>
+  );
+}
+
+// ── Diagrama de concentrador: entradas → núcleo → salidas ──────────────
+export function HubDiagram({ inputsLabel, inputs, hub, outputsLabel, outputs }) {
+  const Col = ({ label, items, side }) => (
+    <div>
+      <Kicker className="mb-3 !text-muted">{label}</Kicker>
+      <ul className="space-y-2.5">
+        {items.map((it) => (
+          <li key={it.t} className="relative flex items-center gap-3 rounded-xl border border-line bg-surface p-3.5">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-paperSoft text-rust">
+              <Icon name={it.icon} className="h-[18px] w-[18px]" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-[15px] font-medium text-ink leading-tight">{it.t}</span>
+              {it.d && <span className="block text-[13px] text-muted leading-snug mt-0.5">{it.d}</span>}
+            </span>
+            <span
+              aria-hidden="true"
+              className={`hidden lg:block absolute top-1/2 h-px w-8 bg-mutedLight/50 ${side === "in" ? "-right-8" : "-left-8"}`}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+  return (
+    <div className="not-prose rounded-2xl border border-line bg-paperSoft/60 dot-grid p-4 sm:p-6 md:p-8">
+      <div className="grid items-center gap-4 lg:grid-cols-[1fr_auto_1fr] lg:gap-16">
+        <Col label={inputsLabel} items={inputs} side="in" />
+        <div className="flex flex-col items-center">
+          <span aria-hidden="true" className="lg:hidden mb-3 text-mutedLight">↓</span>
+          <div className="w-full max-w-[260px] rounded-2xl bg-ink p-5 text-center text-paper shadow-[0_18px_40px_-24px_rgba(34,29,24,0.6)]">
+            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#5FE3D0] text-ink">
+              <Icon name={hub.icon} className="h-6 w-6" />
+            </span>
+            <p className="mt-3 font-serif text-lg leading-tight">{hub.t}</p>
+            <p className="mt-1.5 text-[13px] leading-snug" style={{ color: ON_INK }}>{hub.d}</p>
+            {hub.tag && (
+              <p className="mt-3 inline-block rounded-full border border-[#5FE3D0]/50 px-3 py-1 font-sans tabular-nums text-[11px]" style={{ color: MINT }}>
+                {hub.tag}
+              </p>
+            )}
+          </div>
+          <span aria-hidden="true" className="lg:hidden mt-3 text-mutedLight">↓</span>
+        </div>
+        <Col label={outputsLabel} items={outputs} side="out" />
+      </div>
+    </div>
+  );
+}
+
+// ── Pasos en línea (proceso) ───────────────────────────────────────────
+export function Steps({ items, footer }) {
+  return (
+    <div className="not-prose">
+      <ol className="grid gap-3 md:grid-cols-3">
+        {items.map((s, i) => (
+          <li key={s.t} className="relative rounded-2xl border border-line bg-surface p-5 md:p-6">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-paper font-sans tabular-nums text-xs text-rust">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="text-rust"><Icon name={s.icon} /></span>
+            </div>
+            <p className="mt-4 font-serif text-lg text-ink leading-snug">{s.t}</p>
+            <p className="mt-1.5 text-sm text-muted leading-snug">{s.d}</p>
+            {i < items.length - 1 && (
+              <span aria-hidden="true" className="hidden md:flex absolute -right-[18px] top-9 z-10 h-6 w-6 items-center justify-center rounded-full bg-paper text-xs text-mutedLight">
+                →
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+      {footer && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="font-sans tabular-nums text-xs text-muted mr-1">{footer.label}</span>
+          {footer.chips.map((c) => (
+            <span key={c} className="rounded-full border border-line bg-surface px-3 py-1 text-xs text-ink">{c}</span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ── Tablero de impacto ─────────────────────────────────────────────────
+export function KpiBoard({ items }) {
+  return (
+    <dl className="not-prose grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+      {items.map((k, i) => (
+        <div
+          key={k.l}
+          className={`rounded-2xl p-5 flex flex-col ${i === 0 ? "col-span-2 md:col-span-1 bg-ink text-paper" : "border border-line bg-surface"}`}
+        >
+          <dt className="sr-only">{k.l}</dt>
+          <dd className={`font-serif font-semibold tabular-nums leading-none tracking-[-0.02em] text-[2.25rem] md:text-[2.5rem] ${i === 0 ? "text-[#5FE3D0]" : "text-ink"}`}>
+            {k.n}
+          </dd>
+          <dd className={`mt-3 text-sm leading-snug ${i === 0 ? "" : "text-muted"}`} style={i === 0 ? { color: ON_INK } : undefined}>
+            {k.l}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+// ── Embudo en barras horizontales ──────────────────────────────────────
+export function BarFunnel({ title, rows, note }) {
+  const max = rows[0].n;
+  return (
+    <figure className="not-prose rounded-2xl border border-line bg-surface p-5 md:p-7">
+      <Kicker>{title}</Kicker>
+      <ol className="mt-5 space-y-4">
+        {rows.map((r, i) => {
+          const pct = (r.n / max) * 100;
+          return (
+            <li key={r.stage} className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1.5 items-end">
+              <span className="text-[15px] text-ink">{r.stage}</span>
+              <span className="font-serif text-xl font-semibold tabular-nums text-ink leading-none">
+                {r.n}
+                {i > 0 && <span className="ml-2 font-sans text-xs font-normal text-muted">{pct.toLocaleString("es-CL", { maximumFractionDigits: 1 })}%</span>}
+              </span>
+              <span className="col-span-2 h-3 rounded-full bg-paperSoft overflow-hidden">
+                <span className="block h-full rounded-full bg-signal" style={{ width: `${pct}%`, opacity: 1 - i * 0.18 }} />
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+      {note && <figcaption className="mt-4 font-sans tabular-nums text-xs text-mutedLight">{note}</figcaption>}
+    </figure>
+  );
+}
+
+// ── Aprendizajes en tarjetas ───────────────────────────────────────────
+export function Learnings({ items }) {
+  return (
+    <ul className="not-prose grid gap-4 md:grid-cols-2">
+      {items.map((it, i) => (
+        <li key={it.t} className="rounded-2xl border border-line bg-surface p-5 md:p-6">
+          <Kicker>Aprendizaje {String(i + 1).padStart(2, "0")}</Kicker>
+          <p className="mt-3 font-serif text-xl leading-snug text-ink">{it.t}</p>
+          <p className="mt-2 text-sm text-muted leading-relaxed">{it.d}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// ── Detalle plegable: el texto largo queda para quien quiera profundizar
+export function More({ label = "Leer el detalle", children }) {
+  return (
+    <details className="not-prose group rounded-2xl border border-line bg-surface">
+      <summary className="press flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 text-sm font-medium text-ink [&::-webkit-details-marker]:hidden">
+        {label}
+        <span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-full border border-line text-muted transition-transform duration-base group-open:rotate-45">
+          +
+        </span>
+      </summary>
+      <div className="px-5 pb-5 text-sm md:text-[15px] text-muted leading-relaxed space-y-3 max-w-3xl">{children}</div>
+    </details>
+  );
+}
