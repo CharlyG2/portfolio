@@ -281,10 +281,10 @@ export function KpiBoard({ items }) {
       {items.map((k, i) => (
         <div
           key={k.l}
-          className={`rounded-2xl p-5 flex flex-col ${i === 0 ? "col-span-2 md:col-span-1 bg-ink text-paper" : "border border-line bg-surface"}`}
+          className={`rounded-2xl p-4 sm:p-5 flex flex-col ${i === 0 ? "col-span-2 md:col-span-1 bg-ink text-paper" : "border border-line bg-surface"}`}
         >
           <dt className="sr-only">{k.l}</dt>
-          <dd className={`font-serif font-semibold tabular-nums leading-none tracking-[-0.02em] text-[2.25rem] md:text-[2.5rem] ${i === 0 ? "text-[#5FE3D0]" : "text-ink"}`}>
+          <dd className={`font-serif font-semibold tabular-nums leading-none tracking-[-0.02em] text-[1.625rem] sm:text-[2.25rem] md:text-[2.5rem] ${i === 0 ? "text-[#5FE3D0]" : "text-ink"}`}>
             {k.n}
           </dd>
           <dd className={`mt-3 text-sm leading-snug ${i === 0 ? "" : "text-muted"}`} style={i === 0 ? { color: ON_INK } : undefined}>
