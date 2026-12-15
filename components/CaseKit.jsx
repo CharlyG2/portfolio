@@ -353,3 +353,101 @@ export function More({ label = "Leer el detalle", children }) {
     </details>
   );
 }
+
+// ── Flujo por pasos: dónde se cae la gente y qué cambió ────────────────
+// steps: [{ t, tone?: "drop" | "removed" | "merged" | "moved", note? }]
+export function StepFlow({ label, steps, legend }) {
+  const tones = {
+    default: "border-line bg-surface text-ink",
+    drop: "border-roseInk/60 bg-[#FBE4E8] text-roseInk",
+    removed: "border-dashed border-roseInk/50 bg-surface text-roseInk",
+    merged: "border-signal/60 bg-[#E8ECFF] text-signalInk",
+    moved: "border-amber bg-[#FFF3DA] text-amberInk",
+  };
+  return (
+    <div className="not-prose">
+      <div className="flex items-baseline justify-between gap-3">
+        <Kicker className="!text-muted">{label}</Kicker>
+        <span className="font-sans tabular-nums text-xs text-muted">{steps.filter((s) => s.tone !== "removed").length} pasos</span>
+      </div>
+      <ol className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:flex lg:gap-0">
+        {steps.map((s, i) => {
+          const removed = s.tone === "removed";
+          const n = steps.slice(0, i + 1).filter((x) => x.tone !== "removed").length;
+          return (
+          <li key={s.t} className="relative lg:flex-1 lg:min-w-0 lg:pr-3">
+            <div className={`h-full rounded-xl border px-3 py-3 ${tones[s.tone || "default"]}`}>
+              <span className="block font-sans tabular-nums text-[11px] opacity-80">{removed ? "—" : String(n).padStart(2, "0")}</span>
+              <span className={`mt-1 block text-[13px] font-medium leading-snug ${removed ? "line-through" : ""}`}>{s.t}</span>
+              {s.note && <span className="mt-1.5 block text-[11px] leading-snug">{s.note}</span>}
+            </div>
+            {i < steps.length - 1 && (
+              <span aria-hidden="true" className="hidden lg:block absolute right-0.5 top-1/2 -translate-y-1/2 text-[10px] text-mutedLight">›</span>
+            )}
+          </li>
+          );
+        })}
+      </ol>
+      {legend && (
+        <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5">
+          {legend.map((l) => (
+            <li key={l.t} className="flex items-center gap-1.5 font-sans tabular-nums text-xs text-muted">
+              <span aria-hidden="true" className={`h-3 w-3 rounded-sm border ${tones[l.tone]}`} />
+              {l.t}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+// ── Métodos de research: qué dijo cada fuente ───────────────────────────
+export function Methods({ items }) {
+  return (
+    <ul className="not-prose grid gap-4 md:grid-cols-3">
+      {items.map((m) => (
+        <li key={m.k} className="rounded-2xl border border-line bg-surface p-5 md:p-6 flex flex-col">
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-paperSoft text-rust">
+              <Icon name={m.icon} />
+            </span>
+            <Kicker>{m.k}</Kicker>
+          </div>
+          <p className="mt-4 font-serif text-lg leading-snug text-ink">{m.q}</p>
+          <p className="mt-1.5 text-sm text-muted leading-snug">{m.d}</p>
+          {m.tools && (
+            <div className="mt-auto pt-4 flex flex-wrap gap-1.5">
+              {m.tools.map((t) => (
+                <span key={t} className="rounded-full border border-line bg-paper px-2.5 py-0.5 text-xs text-ink">{t}</span>
+              ))}
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// ── Arquetipos (solo con datos confirmados) ────────────────────────────
+const ARCH_TONES = ["bg-mint", "bg-signal", "bg-amber", "bg-rose"];
+export function Archetypes({ items, note }) {
+  return (
+    <div className="not-prose">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {items.map((a, i) => (
+          <li key={a.t} className="rounded-2xl border border-line bg-surface p-5">
+            <div className="flex items-center justify-between">
+              <span aria-hidden="true" className={`h-8 w-8 rounded-full ${ARCH_TONES[i % ARCH_TONES.length]}`} />
+              <span className="font-sans tabular-nums text-[11px] text-muted">{a.tag}</span>
+            </div>
+            <p className="mt-4 font-serif text-lg leading-snug text-ink">{a.t}</p>
+            {a.age && <p className="mt-1 font-sans tabular-nums text-xs text-muted">{a.age}</p>}
+            {a.d && <p className="mt-2 text-sm text-muted leading-snug">{a.d}</p>}
+          </li>
+        ))}
+      </ul>
+      {note && <p className="mt-3 font-sans tabular-nums text-xs text-mutedLight">{note}</p>}
+    </div>
+  );
+}
