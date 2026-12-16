@@ -118,8 +118,11 @@
   .p1 .job ul { margin-top: 2.6mm; }
   .p1 .job.main { padding: 3.4mm 3.6mm; }
   .p1 section { margin-bottom: 4.6mm; }
-  .p2 section { margin-bottom: 5.4mm; }
-  .p2 .job.small { padding: 1.8mm 3.2mm; margin-bottom: 2mm; }
+  .p2 section { margin-bottom: 7mm; }
+  .p2 .chip { font-size: 7.2pt; padding: .7mm 2.2mm; }
+  .p2 .sk-h { font-size: 8pt; }
+  .p2 .pj .desc { font-size: 8.3pt; }
+  .p1 .job.main { margin-bottom: 2.2mm; }
   .p1 .profile { font-size: 8.6pt; line-height: 1.5; }
   .skills2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.2mm 4mm; }
   .tools6 { grid-template-columns: repeat(6, 1fr); }
@@ -166,7 +169,7 @@
 <main>
   <section>
     <h2 class="on">Perfil</h2>
-    <p class="profile">Product Designer con <b>más de 6 años</b> creando productos digitales <b>web y app</b> para seguros, fintech, salud y SaaS B2B. Lidero <b>discovery</b> e investigación con usuarios, convierto los hallazgos en <b>hipótesis</b>, las valido con pruebas de usabilidad y A/B testing, y mido el impacto con <b>métricas de producto</b>. Lideré un <b>Design System multimarca</b> con accesibilidad WCAG y uso <b>IA</b> para investigar, prototipar, documentar y revisar implementación, trabajando en células ágiles con Product Owners, Tech Leads y negocio.</p>
+    <p class="profile">Product Designer con <b>más de 6 años</b> diseñando productos digitales <b>web y app</b> para seguros, fintech, salud y SaaS B2B. Me gusta partir entendiendo a las personas: hago <b>discovery</b> e investigación, pruebo las ideas con usuarios antes de construirlas y después <b>mido si de verdad funcionaron</b>. En BICE VIDA lideré un <b>Design System multimarca</b>, y hoy uso <b>IA</b> a diario para investigar, prototipar y documentar.</p>
     <div class="stats">
       <div class="stat"><p class="n">90%</p><p class="l">de las conversaciones resueltas por el chatbot con IA</p></div>
       <div class="stat"><p class="n">−20%</p><p class="l">llamadas al call center gracias al chatbot</p></div>
@@ -186,16 +189,36 @@
           <div class="jd"><span class="pill">may. 2023 – oct. 2026</span><br>Providencia, Santiago · Híbrido</div>
         </div>
         <ul>
-          <li><b>Liderazgo y estrategia:</b> como <b>único diseñador de mi célula</b>, lideré las decisiones de diseño de punta a punta. Trabajé de la mano del PO en backlog, priorización y <b>roadmap</b>, hice seguimiento de KPIs de experiencia y conversión (<b>NPS, CES, ISN, abandono y contratación</b>) y presenté avances y resultados a stakeholders en las sprint reviews mensuales.</li>
-          <li><b>Discovery y producto con IA (Roma AI):</b> levanté con las ejecutivas del call center las preguntas que realmente llegaban y todos los flujos posibles, y diseñé e implementé el asistente con desarrollo, negocio, marketing y analítica. Medí cada conversación en un embudo (<b>306 contactos → 248 calificados → 212 con interés en planes</b>). Resuelve el <b>90% sin derivar</b>, con <b>−20% de llamadas</b> y <b>−66% de preguntas repetitivas</b>; hoy está en 2 productos.</li>
-          <li><b>Funnel del Seguro Complementario de Salud:</b> con <b>~15 entrevistas</b> y analítica (GA4, Pendo, Hotjar) vi que casi nadie pasaba del paso 4. Mi hipótesis fue que pedir menos datos al inicio bajaría el abandono: pasé de 10 a 8 pasos, con <b>−12% de abandono</b> y <b>+2% de contratación</b>.</li>
-          <li><b>Landing de viajes:</b> benchmark y hallazgos de Pendo y Hotjar; unifiqué dos seguros en una landing con comparador e iteramos con <b>A/B tests</b> y pruebas con usuarios: <b>+16% de visitas</b> y <b>+2% de contratación</b>.</li>
-          <li><b>Pruebas de usabilidad:</b> planifiqué, recluté participantes desde nuestra base de usuarios, ejecuté y analicé tests moderados y no moderados con Maze y Lyssna, y creé con Claude y Cursor <b>usuarios sintéticos</b> por arquetipo y edad para llegar a las entrevistas con hipótesis concretas.</li>
-          <li><b>Design System y estándares:</b> lideré el primer Design System multimarca (BICE VIDA y Vida Security): <b>89 componentes</b> en Figma y Storybook, reglas DoR/DoD con desarrollo y accesibilidad <b>WCAG AA/AAA</b> en el sistema. Lo usan <b>10 células</b>. Hice evaluaciones heurísticas en la mayoría de los productos (hallazgo, heurística incumplida, gravedad y recomendación) para priorizar mejoras.</li>
-          <li><b>IA aplicada al diseño:</b> creé con Claude <b>dos plugins de Figma</b>, uno de pixel perfect para revisar implementación y otro que genera historias de usuario desde el diseño, y dejé los componentes listos para que una IA los lea vía Figma MCP.</li>
-          <li><b>App Beliv:</b> design sprint de 3 días, de la idea a más de 8 pantallas probadas con usuarios, con workshops con stakeholders y validación en Maze y Lyssna.</li>
+          <li><b>Liderazgo:</b> fui el diseñador de mi célula, así que las decisiones de diseño pasaban por mí de punta a punta. Priorizaba el backlog y el <b>roadmap</b> junto al PO, seguía los indicadores del producto (<b>NPS, CES, ISN, abandono y contratación</b>) y presentaba los avances cada mes en la sprint review.</li>
+          <li><b>Roma AI, asistente con IA:</b> partí escuchando a las ejecutivas del call center para saber qué preguntaba realmente la gente, y lo diseñé e implementé con desarrollo, negocio y analítica. Resuelve el <b>90% de las conversaciones</b> sin derivar y bajó un <b>20% las llamadas</b>.</li>
+          <li><b>Seguro Complementario de Salud:</b> las entrevistas y la analítica mostraban que la gente abandonaba a mitad del formulario. Pedimos menos datos al inicio, el flujo pasó de 10 a 8 pasos y el <b>abandono bajó un 12%</b>.</li>
+          <li><b>Landing de viajes:</b> uní dos seguros en una sola página con comparador y la fuimos ajustando con A/B tests y pruebas con usuarios: <b>+16% de visitas</b> y <b>+2% de contratación</b>.</li>
+          <li><b>Pruebas con usuarios:</b> las llevaba de principio a fin, desde reclutar en nuestra base hasta analizar los resultados, y sumé <b>usuarios sintéticos</b> creados con IA para llegar a cada entrevista con hipótesis claras.</li>
+          <li><b>Design System:</b> lideré el primero de la compañía, compartido por BICE VIDA y Vida Security: <b>89 componentes</b> en Figma y Storybook, accesibilidad <b>WCAG AA/AAA</b> y reglas acordadas con desarrollo. Hoy lo usan <b>10 células</b>. También hacía evaluaciones heurísticas para decidir qué mejorar primero.</li>
+          <li><b>IA en el día a día:</b> creé con Claude <b>dos plugins de Figma</b>, uno que revisa que lo implementado calce con el diseño y otro que escribe historias de usuario, y dejé el sistema listo para que una IA lo lea vía Figma MCP.</li>
+          <li><b>App Beliv:</b> en un design sprint de 3 días pasamos de la idea a <b>más de 8 pantallas</b> probadas con usuarios.</li>
         </ul>
       </div>
+    </div>
+    <div class="job small">
+      <span class="logo"><img src="assets/redcapital.png" alt=""></span>
+      <div><div class="jh"><p class="jt">UX/UI Designer <span>· RedCapital (fintech)</span></p><p class="jd">abr. 2022 – may. 2023 · Las Condes, Santiago</p></div>
+      <p class="desc">Diseño de productos financieros web B2B para empresas, pymes y micropymes.</p></div>
+    </div>
+    <div class="job small">
+      <span class="logo"><img src="assets/biba.png" alt=""></span>
+      <div><div class="jh"><p class="jt">UX/UI Designer <span>· Grupo BIBA</span></p><p class="jd">nov. 2021 – abr. 2022 · Recoleta, Santiago</p></div>
+      <p class="desc">Investigación con usuarios y diseño de producto digital.</p></div>
+    </div>
+    <div class="job small">
+      <span class="logo"><img src="assets/dartel.png" alt=""></span>
+      <div><div class="jh"><p class="jt">UX/UI Designer <span>· Dartel</span></p><p class="jd">feb. 2021 – oct. 2021 · San Joaquín, Santiago</p></div>
+      <p class="desc">Diseño de interfaces para productos digitales.</p></div>
+    </div>
+    <div class="job small">
+      <span class="logo"><img src="assets/bd.png" alt=""></span>
+      <div><div class="jh"><p class="jt">CX Designer <span>· Becton Dickinson</span></p><p class="jd">may. 2017 – feb. 2021 · Providencia, Santiago</p></div>
+      <p class="desc">Diseño visual y experiencia de cliente.</p></div>
     </div>
   </section>
 </main>
@@ -219,31 +242,7 @@
 
 <main>
   <section>
-    <h2 class="on">Experiencia anterior</h2>
-    <div class="job small">
-      <span class="logo"><img src="assets/redcapital.png" alt=""></span>
-      <div><div class="jh"><p class="jt">UX/UI Designer <span>· RedCapital (fintech)</span></p><p class="jd">abr. 2022 – may. 2023 · Las Condes, Santiago</p></div>
-      <p class="desc">Diseño de productos financieros web B2B para empresas, pymes y micropymes.</p></div>
-    </div>
-    <div class="job small">
-      <span class="logo"><img src="assets/biba.png" alt=""></span>
-      <div><div class="jh"><p class="jt">UX/UI Designer <span>· Grupo BIBA</span></p><p class="jd">nov. 2021 – abr. 2022 · Recoleta, Santiago</p></div>
-      <p class="desc">Investigación con usuarios y diseño de producto digital.</p></div>
-    </div>
-    <div class="job small">
-      <span class="logo"><img src="assets/dartel.png" alt=""></span>
-      <div><div class="jh"><p class="jt">UX/UI Designer <span>· Dartel</span></p><p class="jd">feb. 2021 – oct. 2021 · San Joaquín, Santiago</p></div>
-      <p class="desc">Diseño de interfaces para productos digitales.</p></div>
-    </div>
-    <div class="job small">
-      <span class="logo"><img src="assets/bd.png" alt=""></span>
-      <div><div class="jh"><p class="jt">CX Designer <span>· Becton Dickinson</span></p><p class="jd">may. 2017 – feb. 2021 · Providencia, Santiago</p></div>
-      <p class="desc">Diseño visual y experiencia de cliente.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Proyectos</h2>
+    <h2 class="on">Proyectos</h2>
     <div class="pj">
       <p class="jt">PidoHora <span>· Proyecto propio · en diseño y validación</span></p>
       <p class="desc">SaaS de reservas para barberías, salones y negocios de servicios, con un modo para el negocio y otro para sus clientes. Definí el modelo de negocio a partir de un benchmark de AgendaPro, Fresha y alternativas locales, prioricé un roadmap por etapas que valida con 3 a 5 negocios antes de crecer, diseñé el design system en Figma conectado al código por MCP y dirijo el desarrollo con IA y QA en cada entrega.</p>
