@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Charly Gourves — Product Designer · CV</title>
+<meta name="author" content="Charly Gourves">
+<style>
+  @font-face { font-family: "Jakarta"; font-weight: 400; src: url(assets/plus-jakarta-sans-latin-400-normal.woff2); }
+  @font-face { font-family: "Jakarta"; font-weight: 500; src: url(assets/plus-jakarta-sans-latin-500-normal.woff2); }
+  @font-face { font-family: "Jakarta"; font-weight: 600; src: url(assets/plus-jakarta-sans-latin-600-normal.woff2); }
+  @font-face { font-family: "Jakarta"; font-weight: 700; src: url(assets/plus-jakarta-sans-latin-700-normal.woff2); }
+  @font-face { font-family: "Jakarta"; font-weight: 800; src: url(assets/plus-jakarta-sans-latin-800-normal.woff2); }
+  @font-face { font-family: "Jakarta"; font-weight: 400; src: url(assets/plus-jakarta-sans-latin-ext-400-normal.woff2); unicode-range: U+0100-024F, U+2000-22FF; }
+  @font-face { font-family: "Jakarta"; font-weight: 600; src: url(assets/plus-jakarta-sans-latin-ext-600-normal.woff2); unicode-range: U+0100-024F, U+2000-22FF; }
+  @font-face { font-family: "Jakarta"; font-weight: 700; src: url(assets/plus-jakarta-sans-latin-ext-700-normal.woff2); unicode-range: U+0100-024F, U+2000-22FF; }
+
+  :root {
+    --ink: #17152B; --text: #45435A; --muted: #7A7890; --line: #E6E3F2;
+    --accent: #6A4CF0; --accent-soft: #F1EEFE; --chip: #ECE8FD; --chip-ink: #5B3FE0;
+    --side: #F7F6FC;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; width: 210mm; font-family: "Jakarta", sans-serif; color: var(--text); font-size: 7.6pt; line-height: 1.42; }
+  b, strong { color: var(--ink); font-weight: 700; }
+  p { margin: 0; }
+  img { display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  .page { display: grid; grid-template-columns: 62mm 1fr; height: 297mm; overflow: hidden; break-after: page; }
+  .page:last-child { break-after: auto; }
+
+  /* Sidebar */
+  aside { background: linear-gradient(180deg, #F3F1FC 0%, #F8F7FC 55%, #F6F5FB 100%); border-right: 0.8pt solid var(--line); padding: 9mm 7mm 7mm 9mm; position: relative; }
+  .photo { width: 25mm; height: 25mm; border-radius: 50%; border: 1.6pt solid #fff; box-shadow: 0 1pt 6pt rgba(40,30,90,.14); object-fit: cover; }
+  h1 { font-size: 21pt; line-height: 1.02; color: var(--ink); font-weight: 700; margin: 5mm 0 1.6mm; letter-spacing: -0.02em; }
+  .title { font-size: 11.2pt; color: var(--accent); font-weight: 700; margin-bottom: 1mm; letter-spacing: -0.01em; }
+  .subtitle { font-size: 7.6pt; color: var(--muted); }
+  .tagline { margin: 4.4mm 0 4.4mm; padding-left: 3.2mm; border-left: 1.4pt solid var(--accent); font-size: 9.6pt; line-height: 1.3; color: var(--ink); font-weight: 500; }
+  .qr { display: flex; gap: 3mm; align-items: center; background: #fff; border: 0.8pt solid var(--line); border-radius: 3mm; padding: 2.6mm; }
+  .qr img { width: 17mm; height: 17mm; flex: none; }
+  .qr .k { color: var(--accent); font-weight: 700; font-size: 8pt; }
+  .qr .s { font-size: 6.6pt; color: var(--muted); margin-top: .6mm; line-height: 1.3; }
+  .qr .u { font-size: 6.6pt; color: var(--ink); font-weight: 600; margin-top: .8mm; }
+  .side-h { font-size: 6.6pt; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 4.2mm 0 2.2mm; }
+  .side-sep { border-top: 0.8pt solid var(--line); margin-top: 3.4mm; }
+  .contact { display: flex; align-items: center; gap: 2.4mm; margin-bottom: 1.8mm; }
+  .ico { width: 6.4mm; height: 6.4mm; border-radius: 50%; background: #ECEAF4; display: grid; place-items: center; flex: none; }
+  .ico svg { width: 3.2mm; height: 3.2mm; stroke: #6B6880; fill: none; stroke-width: 1.8; }
+  .contact .l { font-size: 6.2pt; color: var(--muted); line-height: 1.2; }
+  .contact .v { font-size: 7.8pt; color: var(--ink); font-weight: 500; line-height: 1.25; }
+  .edu { display: flex; gap: 2.6mm; margin-bottom: 2.2mm; }
+  .edu .logo { width: 8mm; height: 8mm; border-radius: 1.6mm; background: #fff; border: 0.6pt solid var(--line); display: grid; place-items: center; flex: none; overflow: hidden; }
+  .edu .logo img { max-width: 6.6mm; max-height: 6.6mm; }
+  .edu .t { color: var(--ink); font-weight: 600; font-size: 7.8pt; line-height: 1.25; }
+  .edu .d { color: var(--muted); font-size: 6.8pt; line-height: 1.3; }
+  .lang { margin-bottom: 2.6mm; }
+  .lang .row { display: flex; justify-content: space-between; font-size: 7.8pt; color: var(--ink); font-weight: 600; }
+  .lang .row span { color: var(--muted); font-weight: 400; font-size: 6.8pt; }
+  .bar { height: 1.1mm; border-radius: 1mm; background: #E4E1F0; margin-top: 1mm; }
+  .bar i { display: block; height: 100%; border-radius: 1mm; background: linear-gradient(90deg, #8B6CFF, #6A4CF0); }
+
+  /* Main */
+  main { padding: 9mm 9mm 6mm 9mm; position: relative; }
+  h2 { font-size: 12pt; color: var(--ink); font-weight: 700; margin: 0 0 1.8mm; letter-spacing: -0.01em; position: relative; }
+  h2::before { content: ""; position: absolute; left: -10.6mm; top: 50%; width: 3.2mm; height: 3.2mm; margin-top: -1.6mm; border-radius: 50%; background: #fff; border: 0.8pt solid var(--line); box-shadow: inset 0 0 0 0.95mm #fff, inset 0 0 0 2mm #B9B5CB; }
+  h2.on::before { box-shadow: inset 0 0 0 0.95mm #fff, inset 0 0 0 2mm var(--accent); }
+  section { margin-bottom: 3mm; }
+  .profile { font-size: 7.9pt; line-height: 1.44; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2mm; margin-top: 2.6mm; }
+  .stat { background: var(--accent-soft); border-radius: 2.6mm; padding: 2mm 2.6mm 2.2mm; }
+  .stat .n { font-size: 14pt; font-weight: 700; color: var(--accent); line-height: 1.1; letter-spacing: -0.01em; }
+  .stat .l { font-size: 6.5pt; color: var(--text); line-height: 1.32; margin-top: 1mm; }
+
+  .job { display: grid; grid-template-columns: 9.6mm 1fr; gap: 3mm; border: 0.8pt solid #EEECF6; background: #FAFAFD; border-radius: 3mm; padding: 2.6mm 3.2mm; margin-bottom: 1.5mm; }
+  .job.main { background: var(--accent-soft); border-color: transparent; }
+  .job .logo { width: 9.6mm; height: 9.6mm; border-radius: 2mm; background: #fff; border: 0.6pt solid var(--line); display: grid; place-items: center; overflow: hidden; }
+  .job .logo img { max-width: 7.4mm; max-height: 7.4mm; }
+  .jh { display: flex; justify-content: space-between; align-items: flex-start; gap: 3mm; }
+  .jt { font-size: 9pt; color: var(--ink); font-weight: 700; line-height: 1.25; }
+  .jt span { color: var(--muted); font-weight: 500; }
+  .jt .r2 { display: block; font-size: 7.6pt; font-weight: 600; color: var(--text); margin-top: .4mm; }
+  .jt .r2 em { font-style: normal; color: var(--muted); font-weight: 400; }
+  .jd { text-align: right; font-size: 6.6pt; color: var(--muted); line-height: 1.35; white-space: nowrap; }
+  .pill { display: inline-block; border: 0.8pt solid #C9BEFB; color: var(--accent); background: #fff; border-radius: 3mm; padding: .2mm 2mm; font-weight: 600; font-size: 6.6pt; margin-bottom: .6mm; }
+  .job ul { margin: 1.6mm 0 0; padding: 0; list-style: none; }
+  .job li { position: relative; padding-left: 3mm; margin-bottom: .5mm; font-size: 7.4pt; line-height: 1.34; }
+  .job li::before { content: ""; position: absolute; left: .4mm; top: 1.55mm; width: 1.1mm; height: 1.1mm; border-radius: 50%; background: var(--accent); }
+  .job .desc { margin-top: 1mm; font-size: 7.5pt; }
+  .job.small { padding: 1.1mm 3.2mm; grid-template-columns: 8mm 1fr; align-items: center; }
+  .job.small .logo { width: 8mm; height: 8mm; }
+  .job.small .logo img { max-width: 6.2mm; max-height: 6.2mm; }
+  .job.small .desc { margin-top: .2mm; }
+  .job.small .jh { align-items: baseline; }
+  .job.small .jt { font-size: 8.4pt; }
+
+  .skills { display: grid; grid-template-columns: 0.85fr 1.45fr 0.8fr; gap: 3mm; }
+  .sk-h { font-size: 7.4pt; color: var(--ink); font-weight: 700; margin-bottom: 1.6mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1mm 1.2mm; }
+  .chip { background: var(--chip); color: var(--chip-ink); border-radius: 3mm; padding: .5mm 2mm; font-size: 6.6pt; font-weight: 500; }
+
+  .tools { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2mm; }
+  .tool { border: 0.8pt solid #EEECF6; background: #FAFAFD; border-radius: 2.6mm; padding: 1.6mm 1mm 1.5mm; text-align: center; }
+  .tool img, .tool .ia { width: 6.2mm; height: 6.2mm; margin: 0 auto 1mm; border-radius: 1.4mm; }
+  .tool .ia { background: linear-gradient(135deg, #8B6CFF, #6A4CF0); color: #fff; font-weight: 700; font-size: 6.4pt; display: grid; place-items: center; }
+  .tool .n { font-size: 7.4pt; color: var(--ink); font-weight: 600; line-height: 1.2; }
+  .tool .d { font-size: 6.2pt; color: var(--muted); }
+  .proj .t { color: var(--ink); font-weight: 600; font-size: 7.8pt; line-height: 1.25; }
+  .proj .t span { color: var(--muted); font-weight: 400; font-size: 6.8pt; }
+  .proj .sub { color: var(--muted); font-size: 6.6pt; margin-top: .3mm; }
+  .proj .d { font-size: 6.7pt; line-height: 1.36; margin-top: .6mm; }
+  .also { display: flex; align-items: center; gap: 1.4mm; margin-top: 1.8mm; font-size: 7pt; color: var(--ink); font-weight: 700; }
+  .also .chip { font-weight: 500; }
+
+  .job li { margin-bottom: 1.3mm; }
+  .p1 .job li { font-size: 8.5pt; line-height: 1.46; margin-bottom: 2.2mm; }
+  .p1 .job ul { margin-top: 2.6mm; }
+  .p1 .job.main { padding: 3.4mm 3.6mm; }
+  .p1 section { margin-bottom: 4.6mm; }
+  .p2 section { margin-bottom: 5.4mm; }
+  .p2 .job.small { padding: 1.8mm 3.2mm; margin-bottom: 2mm; }
+  .p1 .profile { font-size: 8.6pt; line-height: 1.5; }
+  .skills2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.2mm 4mm; }
+  .tools6 { grid-template-columns: repeat(6, 1fr); }
+  .tool .tx { width: 6.2mm; height: 6.2mm; margin: 0 auto 1mm; border-radius: 1.4mm; display: grid; place-items: center; font-weight: 700; font-size: 6.4pt; color: #fff; }
+  .case { display: flex; gap: 3mm; align-items: center; background: var(--accent-soft); border-radius: 3mm; padding: 3mm 3.4mm; }
+  .case .k { color: var(--accent); font-weight: 700; font-size: 8.6pt; }
+  .case .s { font-size: 7.2pt; margin-top: .6mm; }
+  .case .u { font-size: 7.2pt; color: var(--ink); font-weight: 600; margin-top: .8mm; }
+  .mini-name { font-size: 13pt; color: var(--ink); font-weight: 700; letter-spacing: -0.01em; }
+  .mini-title { font-size: 7.8pt; color: var(--accent); font-weight: 600; margin-top: .6mm; }
+  .pj { background: var(--accent-soft); border-radius: 3mm; padding: 3mm 3.4mm; }
+  .pj .desc { font-size: 7.8pt; line-height: 1.45; margin-top: 1.2mm; }
+</style>
+</head>
+<body>
+
+<div class="page p1">
+<aside>
+  <img class="photo" src="assets/foto.png" alt="Foto de Charly Gourves">
+  <h1>Charly<br>Gourves</h1>
+  <p class="title">Product Designer</p>
+  <p class="subtitle">Research · Design Systems · IA aplicada</p>
+
+  <p class="tagline">Conecto lo que necesitan las personas con los objetivos del negocio.</p>
+
+  <a class="qr" href="https://charly-gourves.vercel.app">
+    <img src="assets/qr.png" alt="QR al portafolio">
+    <div>
+      <p class="k" style="white-space:nowrap">Ver portafolio →</p>
+      <p class="s">Casos con métricas reales y un museo 3D interactivo</p>
+      <p class="u">charly-gourves<br>.vercel.app</p>
+    </div>
+  </a>
+
+  <p class="side-h">Contacto</p>
+  <div class="contact"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><p class="l">Email</p><p class="v">gourvestoro@gmail.com</p></div></div>
+  <div class="contact"><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><p class="l">Teléfono</p><p class="v">+56 9 4853 0754</p></div></div>
+  <div class="contact"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 10v7M7 7v.01M11 17v-4a3 3 0 0 1 6 0v4M11 10v7"/></svg></span><div><p class="l">LinkedIn</p><p class="v">in/charlygourves</p></div></div>
+  <div class="contact"><span class="ico"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div><p class="l">Behance</p><p class="v">behance.net/elnido</p></div></div>
+  <div class="contact"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><p class="l">Ubicación</p><p class="v">Santiago, Chile</p><p class="l" style="margin-top:.4mm">Presencial, híbrido o remoto</p></div></div>
+
+</aside>
+
+<main>
+  <section>
+    <h2 class="on">Perfil</h2>
+    <p class="profile">Product Designer con <b>más de 6 años</b> creando productos digitales <b>web y app</b> para seguros, fintech, salud y SaaS B2B. Lidero <b>discovery</b> e investigación con usuarios, convierto los hallazgos en <b>hipótesis</b>, las valido con pruebas de usabilidad y A/B testing, y mido el impacto con <b>métricas de producto</b>. Lideré un <b>Design System multimarca</b> con accesibilidad WCAG y uso <b>IA</b> para investigar, prototipar, documentar y revisar implementación, trabajando en células ágiles con Product Owners, Tech Leads y negocio.</p>
+    <div class="stats">
+      <div class="stat"><p class="n">90%</p><p class="l">de las conversaciones resueltas por el chatbot con IA</p></div>
+      <div class="stat"><p class="n">−20%</p><p class="l">llamadas al call center gracias al chatbot</p></div>
+      <div class="stat"><p class="n">10</p><p class="l">células de producto construyen sobre el Design System</p></div>
+      <div class="stat"><p class="n">−12%</p><p class="l">abandono en el funnel de contratación CSI</p></div>
+    </div>
+  </section>
+
+  <section style="margin-bottom:0">
+    <h2>Experiencia</h2>
+    <div class="job main">
+      <span class="logo"><img src="assets/bice.png" alt=""></span>
+      <div>
+        <div class="jh">
+          <p class="jt">Product Designer <span>· BICE VIDA (seguros)</span>
+            <span class="r2">UX/UI Designer <em>may. 2023 – mar. 2026</em> <br>Product Designer <em>mar. 2026 – oct. 2026</em></span></p>
+          <div class="jd"><span class="pill">may. 2023 – oct. 2026</span><br>Providencia, Santiago · Híbrido</div>
+        </div>
+        <ul>
+          <li><b>Discovery y producto con IA (Roma AI):</b> levanté con las ejecutivas del call center las preguntas que realmente llegaban y todos los flujos posibles, y diseñé e implementé el asistente con desarrollo, negocio, marketing y analítica. Medí cada conversación en un embudo (<b>306 contactos → 248 calificados → 212 con interés en planes</b>). Resuelve el <b>90% sin derivar</b>, con <b>−20% de llamadas</b> y <b>−66% de preguntas repetitivas</b>; hoy está en 2 productos.</li>
+          <li><b>Funnel del Seguro Complementario de Salud:</b> con <b>~15 entrevistas</b> y analítica (GA4, Pendo, Hotjar) vi que casi nadie pasaba del paso 4. Mi hipótesis fue que pedir menos datos al inicio bajaría el abandono: pasé de 10 a 8 pasos, con <b>−12% de abandono</b> y <b>+2% de contratación</b>.</li>
+          <li><b>Landing de viajes:</b> benchmark y hallazgos de Pendo y Hotjar; unifiqué dos seguros en una landing con comparador e iteramos con <b>A/B tests</b> y pruebas con usuarios: <b>+16% de visitas</b> y <b>+2% de contratación</b>.</li>
+          <li><b>Pruebas de usabilidad:</b> planifiqué, recluté participantes desde nuestra base de usuarios, ejecuté y analicé tests moderados y no moderados con Maze y Lyssna, y creé con Claude y Cursor <b>usuarios sintéticos</b> por arquetipo y edad para llegar a las entrevistas con hipótesis concretas.</li>
+          <li><b>Design System y estándares:</b> lideré el primer Design System multimarca (BICE VIDA y Vida Security): <b>89 componentes</b> en Figma y Storybook, reglas DoR/DoD con desarrollo y accesibilidad <b>WCAG AA/AAA</b> en el sistema. Lo usan <b>10 células</b>. Hice evaluaciones heurísticas en la mayoría de los productos (hallazgo, heurística incumplida, gravedad y recomendación) para priorizar mejoras.</li>
+          <li><b>IA aplicada al diseño:</b> creé con Claude <b>dos plugins de Figma</b>, uno de pixel perfect para revisar implementación y otro que genera historias de usuario desde el diseño, y dejé los componentes listos para que una IA los lea vía Figma MCP.</li>
+          <li><b>App Beliv:</b> design sprint de 3 días, de la idea a más de 8 pantallas probadas con usuarios, con workshops con stakeholders y validación en Maze y Lyssna.</li>
+          <li><b>Liderazgo y estrategia:</b> como <b>único diseñador de mi célula</b>, lideré las decisiones de diseño de punta a punta. Trabajé de la mano del PO en backlog, priorización y <b>roadmap</b>, hice seguimiento de KPIs de experiencia y conversión (<b>NPS, CES, ISN, abandono y contratación</b>) y presenté avances y resultados a stakeholders en las sprint reviews mensuales.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<div class="page p2">
+<aside>
+  <p class="mini-name">Charly Gourves</p>
+  <p class="mini-title">Product Designer</p>
+  <div class="side-sep"></div>
+  <p class="side-h">Educación</p>
+  <div class="edu"><span class="logo"><img src="assets/leones.png" alt=""></span><div><p class="t">Diseño Gráfico Publicitario</p><p class="d">Instituto Los Leones<br>2011 – 2015</p></div></div>
+  <div class="edu"><span class="logo"><img src="assets/ixdf.png" alt=""></span><div><p class="t">Más de 5 cursos de UX/UI</p><p class="d">Interaction Design Foundation<br>2024</p></div></div>
+  <div class="edu"><span class="logo"><img src="assets/certiprof.png" alt=""></span><div><p class="t">Certificación Scrum</p><p class="d">CertiProf · 2022</p></div></div>
+
+  <div class="side-sep"></div>
+  <p class="side-h">Idiomas</p>
+  <div class="lang"><p class="row">Español <span>Nativo</span></p><div class="bar"><i style="width:100%"></i></div></div>
+  <div class="lang"><p class="row">Inglés <span>Intermedio</span></p><div class="bar"><i style="width:58%"></i></div></div>
+</aside>
+
+<main>
+  <section>
+    <h2 class="on">Experiencia anterior</h2>
+    <div class="job small">
+      <span class="logo"><img src="assets/redcapital.png" alt=""></span>
+      <div><div class="jh"><p class="jt">UX/UI Designer <span>· RedCapital (fintech)</span></p><p class="jd">abr. 2022 – may. 2023 · Las Condes, Santiago</p></div>
+      <p class="desc">Diseño de productos financieros web B2B para empresas, pymes y micropymes.</p></div>
+    </div>
+    <div class="job small">
+      <span class="logo"><img src="assets/biba.png" alt=""></span>
+      <div><div class="jh"><p class="jt">UX/UI Designer <span>· Grupo BIBA</span></p><p class="jd">nov. 2021 – abr. 2022 · Recoleta, Santiago</p></div>
+      <p class="desc">Investigación con usuarios y diseño de producto digital.</p></div>
+    </div>
+    <div class="job small">
+      <span class="logo"><img src="assets/dartel.png" alt=""></span>
+      <div><div class="jh"><p class="jt">UX/UI Designer <span>· Dartel</span></p><p class="jd">feb. 2021 – oct. 2021 · San Joaquín, Santiago</p></div>
+      <p class="desc">Diseño de interfaces para productos digitales.</p></div>
+    </div>
+    <div class="job small">
+      <span class="logo"><img src="assets/bd.png" alt=""></span>
+      <div><div class="jh"><p class="jt">CX Designer <span>· Becton Dickinson</span></p><p class="jd">may. 2017 – feb. 2021 · Providencia, Santiago</p></div>
+      <p class="desc">Diseño visual y experiencia de cliente.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Proyectos</h2>
+    <div class="pj">
+      <p class="jt">PidoHora <span>· Proyecto propio · en diseño y validación</span></p>
+      <p class="desc">SaaS de reservas para barberías, salones y negocios de servicios, con un modo para el negocio y otro para sus clientes. Definí el modelo de negocio a partir de un benchmark de AgendaPro, Fresha y alternativas locales, prioricé un roadmap por etapas que valida con 3 a 5 negocios antes de crecer, diseñé el design system en Figma conectado al código por MCP y dirijo el desarrollo con IA y QA en cada entrega.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Habilidades</h2>
+    <div class="skills2">
+      <div><p class="sk-h">Producto</p><div class="chips"><span class="chip">Product Discovery</span><span class="chip">Estrategia y priorización</span><span class="chip">Roadmap</span><span class="chip">Métricas de producto (embudos, conversión, abandono)</span><span class="chip">Métricas CX (NPS, ISN, CES)</span><span class="chip">Storytelling</span></div></div>
+      <div><p class="sk-h">Research</p><div class="chips"><span class="chip">Entrevistas</span><span class="chip">Encuestas</span><span class="chip">Benchmark</span><span class="chip">Card sorting</span><span class="chip">Pruebas de usabilidad moderadas y no moderadas</span><span class="chip">A/B testing</span><span class="chip">Evaluación heurística</span><span class="chip">Usuarios sintéticos</span></div></div>
+      <div><p class="sk-h">UI y sistemas</p><div class="chips"><span class="chip">Design Systems</span><span class="chip">Tokens</span><span class="chip">Librerías y variables con modos</span><span class="chip">Dev Mode</span><span class="chip">Accesibilidad WCAG AA/AAA</span><span class="chip">Design Sprints</span></div></div>
+      <div><p class="sk-h">IA aplicada</p><div class="chips"><span class="chip">Chatbots y flujos conversacionales</span><span class="chip">Plugins de Figma creados con Claude</span><span class="chip">Figma MCP</span><span class="chip">Prototipado con IA</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Herramientas</h2>
+    <div class="tools tools6">
+      <div class="tool"><img src="assets/figma.png" alt=""><p class="n">Figma</p><p class="d">UI · prototipado</p></div>
+      <div class="tool"><img src="assets/storybook.png" alt=""><p class="n">Storybook</p><p class="d">Design System</p></div>
+      <div class="tool"><span class="tx" style="background:#1F1F24">zh</span><p class="n">Zeroheight</p><p class="d">Documentación</p></div>
+      <div class="tool"><img src="assets/maze.png" alt=""><p class="n">Maze · Lyssna</p><p class="d">Investigación</p></div>
+      <div class="tool"><img src="assets/jira.png" alt=""><p class="n">Jira · Confluence</p><p class="d">Gestión ágil</p></div>
+      <div class="tool"><span class="ia">IA</span><p class="n">Claude · Cursor</p><p class="d">IA aplicada</p></div>
+    </div>
+    <p class="also">También: <span class="chip">GA4</span><span class="chip">Pendo</span><span class="chip">Hotjar</span><span class="chip">Airtable</span></p>
+  </section>
+
+  <section style="margin-bottom:0">
+    <a class="case" href="https://charly-gourves.vercel.app/casos/chatbot">
+      <div>
+        <p class="k">Ver los casos completos en el portafolio →</p>
+        <p class="s">Chatbot con IA, funnel del seguro de salud, landing de viajes y Design System.</p>
+        <p class="u">charly-gourves.vercel.app</p>
+      </div>
+    </a>
+  </section>
+</main>
+</div>
+
+</body>
+</html>
